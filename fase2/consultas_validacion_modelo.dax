@@ -69,7 +69,7 @@ EVALUATE
     ( "Variación Interanual % (YoY) 2026 vs 2025 (ene–set)",  CALCULATE ( [Variación Interanual % (YoY)], Dim_Calendario[Año] = 2026 ) ),
     ( "Promedio Móvil 3 Meses (último mes: set-2026)",        CALCULATE ( [Promedio Móvil 3 Meses],       Dim_Calendario[AñoMes] = 202609 ) ),
     ( "Control: Devengado YTD en oct-2026 (debe estar en blanco)", CALCULATE ( [Devengado YTD],           Dim_Calendario[AñoMes] = 202610 ) ),
-    ( "Control: _Fecha Corte (debe ser 2026-09-01)",          [_Fecha Corte] )
+    ( "Control: _Fecha Corte (debe ser 46266 = 2026-09-01)",         [_Fecha Corte] )
 }
 
 
