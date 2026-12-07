@@ -60,7 +60,9 @@ table Dim_ClasificadorFuncional
 	partition Dim_ClasificadorFuncional = calculated
 		mode: import
 		source =
-				VAR Claves = DISTINCT ( brz_Gasto_Ica[ClasifFuncKey] )
+				-- SELECTCOLUMNS da a la llave el nombre [ClasifFuncKey]; con DISTINCT(brz_Gasto_Ica[...]) Power BI la nombra
+				-- "brz_Gasto_Ica[ClasifFuncKey]" y la relación falla ("invalid column ID")
+				VAR Claves = DISTINCT ( SELECTCOLUMNS ( brz_Gasto_Ica, "ClasifFuncKey", brz_Gasto_Ica[ClasifFuncKey] ) )
 				VAR ConAtributos =
 				    GENERATE (
 				        Claves,

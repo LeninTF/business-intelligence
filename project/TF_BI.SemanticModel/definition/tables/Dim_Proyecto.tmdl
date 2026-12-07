@@ -96,7 +96,7 @@ table Dim_Proyecto
 		mode: import
 		source =
 				-- Alcance: solo los CUI del gasto de Ica (así quedan fuera las UE del Gobierno Nacional que traía F3)
-				VAR Claves = DISTINCT ( brz_Gasto_Ica[CUI_KEY] )
+				VAR Claves = DISTINCT ( SELECTCOLUMNS ( brz_Gasto_Ica, "CUI_KEY", brz_Gasto_Ica[CUI_KEY] ) )  -- igual que en Dim_ClasificadorFuncional
 				VAR ConAtributos =
 				    GENERATE (
 				        Claves,
