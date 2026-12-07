@@ -1,0 +1,19 @@
+﻿dataset,archivo,tamano_mb,anio_nombre,variante,codificacion,bom,delimitador,comilla,fila_encabezado,num_columnas,num_filas,col_anio,anio_col_min,anio_col_max,anio_col_distintos,filas_anio_igual_nombre,filas_extraidas_ica,estado,errores,alertas
+F1,2021-Gasto-Devengado.csv,2325.0,2021,anual (sin sufijo),UTF-8,no,",","""",1,73,2462065,ANO_EJE,2021,2021,1,2462065,58021,OK,,
+F1,2022-Gasto-Devengado.csv,2480.5,2022,anual (sin sufijo),UTF-8,no,",","""",1,73,2620993,ANO_EJE,2022,2022,1,2620993,63528,OK,,
+F1,2023-Gasto-Devengado.csv,2585.5,2023,anual (sin sufijo),UTF-8,no,",","""",1,73,2739423,ANO_EJE,2023,2023,1,2739423,64749,OK,,
+F1,2024-Gasto-Devengado.csv,2639.2,2024,anual (sin sufijo),UTF-8,no,",","""",1,73,2789756,ANO_EJE,2024,2024,1,2789756,64515,OK,,
+F1,2025-Gasto-Devengado-Mensual.csv,2664.2,2025,Mensual,UTF-8,no,",","""",1,73,2807176,ANO_EJE,2025,2025,1,2807176,64190,OK,,
+F1,2026-Gasto-Devengado-Mensual.csv,2635.8,2026,Mensual,UTF-8,no,",","""",1,73,2782536,ANO_EJE,2026,2026,1,2782536,61171,OK,,
+F2,2021-Ingreso-Recaudado.csv,106.6,2021,anual (sin sufijo),UTF-8,no,",","""",1,49,194542,ANO_DOC,2021,2021,1,194542,5229,OK,,
+F2,2022-Ingreso-Recaudado.csv,98.2,2022,anual (sin sufijo),UTF-8,no,",","""",1,49,179313,ANO_DOC,2022,2022,1,179313,4947,OK,,
+F2,2023-Ingreso-Recaudado.csv,96.2,2023,anual (sin sufijo),UTF-8,no,",","""",1,49,176002,ANO_DOC,2023,2023,1,176002,5007,OK,,
+F2,2024-Ingreso-Recaudado.csv,97.5,2024,anual (sin sufijo),UTF-8,no,",","""",1,49,178457,ANO_DOC,2024,2024,1,178457,5108,OK,,
+F2,2025-Ingreso-Recaudado-Mensual.csv,105.3,2025,Mensual,UTF-8,no,",","""",1,49,192519,ANO_DOC,2025,2025,1,192519,5744,OK,,
+F2,2026-Ingreso-Recaudado-Mensual.csv,101.5,2026,Mensual,UTF-8,no,",","""",1,49,186185,ANO_DOC,2026,2026,1,186185,5582,OK,,
+F3,2021-Seguimiento-PI.csv,282.1,2021,anual (sin sufijo),UTF-8,no,",","""",1,35,654144,ANO_EJE,2005,2021,17,86650,19348,OK,,ANO_EJE trae 17 valores (2005–2021); solo 86650 filas son del año del nombre
+F3,2022-Seguimiento-PI.csv,300.4,2022,anual (sin sufijo),UTF-8,no,",","""",1,35,688879,ANO_EJE,2005,2022,18,93756,21013,OK,,ANO_EJE trae 18 valores (2005–2022); solo 93756 filas son del año del nombre
+F3,2023-Seguimiento-PI.csv,298.5,2023,anual (sin sufijo),UTF-8,no,",","""",1,35,686150,ANO_EJE,2005,2023,19,88285,21990,OK,,ANO_EJE trae 19 valores (2005–2023); solo 88285 filas son del año del nombre
+F3,2024-Seguimiento-PI.csv,317.8,2024,anual (sin sufijo),UTF-8,no,",","""",1,35,722358,ANO_EJE,2005,2024,20,94164,23118,OK,,ANO_EJE trae 20 valores (2005–2024); solo 94164 filas son del año del nombre
+F3,2025-Seguimiento-PI.csv,312.6,2025,anual (sin sufijo),UTF-8,no,",","""",1,35,708068,ANO_EJE,2005,2025,21,87723,22432,OK,,ANO_EJE trae 21 valores (2005–2025); solo 87723 filas son del año del nombre
+F3,2026-Seguimiento-PI.csv,319.9,2026,anual (sin sufijo),UTF-8,no,",","""",1,35,724929,ANO_EJE,2005,2026,22,90629,21943,OK,,ANO_EJE trae 22 valores (2005–2026); solo 90629 filas son del año del nombre

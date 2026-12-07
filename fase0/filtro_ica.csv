@@ -1,0 +1,457 @@
+﻿dataset,archivo,anio,nivel_gobierno,candidata,filas,monto,valores_ica_ue,valores_ica_meta
+F1,2021-Gasto-Devengado.csv,2021,E,UE codigo (DEPARTAMENTO_EJECUTORA),1432,214749036.65,11=ICA,11=ICA
+F1,2021-Gasto-Devengado.csv,2021,E,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),1432,214749036.65,11=ICA,11=ICA
+F1,2021-Gasto-Devengado.csv,2021,E,UE fnEsIca (codigo o nombre) [especificacion],1432,214749036.65,11=ICA,11=ICA
+F1,2021-Gasto-Devengado.csv,2021,E,META codigo (DEPARTAMENTO_META),7172,1358331561.07,11=ICA,11=ICA
+F1,2021-Gasto-Devengado.csv,2021,E,META nombre (DEPARTAMENTO_META_NOMBRE),7172,1358331561.07,11=ICA,11=ICA
+F1,2021-Gasto-Devengado.csv,2021,E,META codigo o nombre,7172,1358331561.07,11=ICA,11=ICA
+F1,2021-Gasto-Devengado.csv,2021,E,UE y META a la vez,1432,214749036.65,11=ICA,11=ICA
+F1,2021-Gasto-Devengado.csv,2021,E,Solo UE (meta fuera de Ica),0,0,11=ICA,11=ICA
+F1,2021-Gasto-Devengado.csv,2021,E,Solo META (UE fuera de Ica),5740,1143582524.42,11=ICA,11=ICA
+F1,2021-Gasto-Devengado.csv,2021,E,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F1,2021-Gasto-Devengado.csv,2021,M,UE codigo (DEPARTAMENTO_EJECUTORA),35465,769057109.95,11=ICA,11=ICA
+F1,2021-Gasto-Devengado.csv,2021,M,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),35465,769057109.95,11=ICA,11=ICA
+F1,2021-Gasto-Devengado.csv,2021,M,UE fnEsIca (codigo o nombre) [especificacion],35465,769057109.95,11=ICA,11=ICA
+F1,2021-Gasto-Devengado.csv,2021,M,META codigo (DEPARTAMENTO_META),35456,768999036.75,11=ICA,11=ICA
+F1,2021-Gasto-Devengado.csv,2021,M,META nombre (DEPARTAMENTO_META_NOMBRE),35456,768999036.75,11=ICA,11=ICA
+F1,2021-Gasto-Devengado.csv,2021,M,META codigo o nombre,35456,768999036.75,11=ICA,11=ICA
+F1,2021-Gasto-Devengado.csv,2021,M,UE y META a la vez,35456,768999036.75,11=ICA,11=ICA
+F1,2021-Gasto-Devengado.csv,2021,M,Solo UE (meta fuera de Ica),9,58073.2,11=ICA,11=ICA
+F1,2021-Gasto-Devengado.csv,2021,M,Solo META (UE fuera de Ica),0,0,11=ICA,11=ICA
+F1,2021-Gasto-Devengado.csv,2021,M,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F1,2021-Gasto-Devengado.csv,2021,R,UE codigo (DEPARTAMENTO_EJECUTORA),15384,1333654472.96,11=ICA,11=ICA
+F1,2021-Gasto-Devengado.csv,2021,R,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),15384,1333654472.96,11=ICA,11=ICA
+F1,2021-Gasto-Devengado.csv,2021,R,UE fnEsIca (codigo o nombre) [especificacion],15384,1333654472.96,11=ICA,11=ICA
+F1,2021-Gasto-Devengado.csv,2021,R,META codigo (DEPARTAMENTO_META),15366,1330876542.96,11=ICA,11=ICA
+F1,2021-Gasto-Devengado.csv,2021,R,META nombre (DEPARTAMENTO_META_NOMBRE),15366,1330876542.96,11=ICA,11=ICA
+F1,2021-Gasto-Devengado.csv,2021,R,META codigo o nombre,15366,1330876542.96,11=ICA,11=ICA
+F1,2021-Gasto-Devengado.csv,2021,R,UE y META a la vez,15366,1330876542.96,11=ICA,11=ICA
+F1,2021-Gasto-Devengado.csv,2021,R,Solo UE (meta fuera de Ica),18,2777930.0,11=ICA,11=ICA
+F1,2021-Gasto-Devengado.csv,2021,R,Solo META (UE fuera de Ica),0,0,11=ICA,11=ICA
+F1,2021-Gasto-Devengado.csv,2021,R,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F1,2022-Gasto-Devengado.csv,2022,E,UE codigo (DEPARTAMENTO_EJECUTORA),1544,235822761.17,11=ICA,11=ICA
+F1,2022-Gasto-Devengado.csv,2022,E,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),1544,235822761.17,11=ICA,11=ICA
+F1,2022-Gasto-Devengado.csv,2022,E,UE fnEsIca (codigo o nombre) [especificacion],1544,235822761.17,11=ICA,11=ICA
+F1,2022-Gasto-Devengado.csv,2022,E,META codigo (DEPARTAMENTO_META),7403,1419591025.99,11=ICA,11=ICA
+F1,2022-Gasto-Devengado.csv,2022,E,META nombre (DEPARTAMENTO_META_NOMBRE),7403,1419591025.99,11=ICA,11=ICA
+F1,2022-Gasto-Devengado.csv,2022,E,META codigo o nombre,7403,1419591025.99,11=ICA,11=ICA
+F1,2022-Gasto-Devengado.csv,2022,E,UE y META a la vez,1544,235822761.17,11=ICA,11=ICA
+F1,2022-Gasto-Devengado.csv,2022,E,Solo UE (meta fuera de Ica),0,0,11=ICA,11=ICA
+F1,2022-Gasto-Devengado.csv,2022,E,Solo META (UE fuera de Ica),5859,1183768264.82,11=ICA,11=ICA
+F1,2022-Gasto-Devengado.csv,2022,E,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F1,2022-Gasto-Devengado.csv,2022,M,UE codigo (DEPARTAMENTO_EJECUTORA),40083,1269187501.02,11=ICA,11=ICA
+F1,2022-Gasto-Devengado.csv,2022,M,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),40083,1269187501.02,11=ICA,11=ICA
+F1,2022-Gasto-Devengado.csv,2022,M,UE fnEsIca (codigo o nombre) [especificacion],40083,1269187501.02,11=ICA,11=ICA
+F1,2022-Gasto-Devengado.csv,2022,M,META codigo (DEPARTAMENTO_META),40077,1269136115.02,11=ICA,11=ICA
+F1,2022-Gasto-Devengado.csv,2022,M,META nombre (DEPARTAMENTO_META_NOMBRE),40077,1269136115.02,11=ICA,11=ICA
+F1,2022-Gasto-Devengado.csv,2022,M,META codigo o nombre,40077,1269136115.02,11=ICA,11=ICA
+F1,2022-Gasto-Devengado.csv,2022,M,UE y META a la vez,40077,1269136115.02,11=ICA,11=ICA
+F1,2022-Gasto-Devengado.csv,2022,M,Solo UE (meta fuera de Ica),6,51386.0,11=ICA,11=ICA
+F1,2022-Gasto-Devengado.csv,2022,M,Solo META (UE fuera de Ica),0,0,11=ICA,11=ICA
+F1,2022-Gasto-Devengado.csv,2022,M,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F1,2022-Gasto-Devengado.csv,2022,R,UE codigo (DEPARTAMENTO_EJECUTORA),16042,1462997471.88,11=ICA,11=ICA
+F1,2022-Gasto-Devengado.csv,2022,R,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),16042,1462997471.88,11=ICA,11=ICA
+F1,2022-Gasto-Devengado.csv,2022,R,UE fnEsIca (codigo o nombre) [especificacion],16042,1462997471.88,11=ICA,11=ICA
+F1,2022-Gasto-Devengado.csv,2022,R,META codigo (DEPARTAMENTO_META),16042,1462997471.88,11=ICA,11=ICA
+F1,2022-Gasto-Devengado.csv,2022,R,META nombre (DEPARTAMENTO_META_NOMBRE),16042,1462997471.88,11=ICA,11=ICA
+F1,2022-Gasto-Devengado.csv,2022,R,META codigo o nombre,16042,1462997471.88,11=ICA,11=ICA
+F1,2022-Gasto-Devengado.csv,2022,R,UE y META a la vez,16042,1462997471.88,11=ICA,11=ICA
+F1,2022-Gasto-Devengado.csv,2022,R,Solo UE (meta fuera de Ica),0,0,11=ICA,11=ICA
+F1,2022-Gasto-Devengado.csv,2022,R,Solo META (UE fuera de Ica),0,0,11=ICA,11=ICA
+F1,2022-Gasto-Devengado.csv,2022,R,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F1,2023-Gasto-Devengado.csv,2023,E,UE codigo (DEPARTAMENTO_EJECUTORA),1455,246805873.76,11=ICA,11=ICA
+F1,2023-Gasto-Devengado.csv,2023,E,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),1455,246805873.76,11=ICA,11=ICA
+F1,2023-Gasto-Devengado.csv,2023,E,UE fnEsIca (codigo o nombre) [especificacion],1455,246805873.76,11=ICA,11=ICA
+F1,2023-Gasto-Devengado.csv,2023,E,META codigo (DEPARTAMENTO_META),6579,1550701442.06,11=ICA,11=ICA
+F1,2023-Gasto-Devengado.csv,2023,E,META nombre (DEPARTAMENTO_META_NOMBRE),6579,1550701442.06,11=ICA,11=ICA
+F1,2023-Gasto-Devengado.csv,2023,E,META codigo o nombre,6579,1550701442.06,11=ICA,11=ICA
+F1,2023-Gasto-Devengado.csv,2023,E,UE y META a la vez,1451,246747504.33,11=ICA,11=ICA
+F1,2023-Gasto-Devengado.csv,2023,E,Solo UE (meta fuera de Ica),4,58369.43,11=ICA,11=ICA
+F1,2023-Gasto-Devengado.csv,2023,E,Solo META (UE fuera de Ica),5128,1303953937.73,11=ICA,11=ICA
+F1,2023-Gasto-Devengado.csv,2023,E,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F1,2023-Gasto-Devengado.csv,2023,M,UE codigo (DEPARTAMENTO_EJECUTORA),41578,1217331426.17,11=ICA,11=ICA
+F1,2023-Gasto-Devengado.csv,2023,M,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),41578,1217331426.17,11=ICA,11=ICA
+F1,2023-Gasto-Devengado.csv,2023,M,UE fnEsIca (codigo o nombre) [especificacion],41578,1217331426.17,11=ICA,11=ICA
+F1,2023-Gasto-Devengado.csv,2023,M,META codigo (DEPARTAMENTO_META),41572,1217280091.17,11=ICA,11=ICA
+F1,2023-Gasto-Devengado.csv,2023,M,META nombre (DEPARTAMENTO_META_NOMBRE),41572,1217280091.17,11=ICA,11=ICA
+F1,2023-Gasto-Devengado.csv,2023,M,META codigo o nombre,41572,1217280091.17,11=ICA,11=ICA
+F1,2023-Gasto-Devengado.csv,2023,M,UE y META a la vez,41572,1217280091.17,11=ICA,11=ICA
+F1,2023-Gasto-Devengado.csv,2023,M,Solo UE (meta fuera de Ica),6,51335.0,11=ICA,11=ICA
+F1,2023-Gasto-Devengado.csv,2023,M,Solo META (UE fuera de Ica),0,0,11=ICA,11=ICA
+F1,2023-Gasto-Devengado.csv,2023,M,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F1,2023-Gasto-Devengado.csv,2023,R,UE codigo (DEPARTAMENTO_EJECUTORA),16588,2097727976.66,11=ICA,11=ICA
+F1,2023-Gasto-Devengado.csv,2023,R,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),16588,2097727976.66,11=ICA,11=ICA
+F1,2023-Gasto-Devengado.csv,2023,R,UE fnEsIca (codigo o nombre) [especificacion],16588,2097727976.66,11=ICA,11=ICA
+F1,2023-Gasto-Devengado.csv,2023,R,META codigo (DEPARTAMENTO_META),16588,2097727976.66,11=ICA,11=ICA
+F1,2023-Gasto-Devengado.csv,2023,R,META nombre (DEPARTAMENTO_META_NOMBRE),16588,2097727976.66,11=ICA,11=ICA
+F1,2023-Gasto-Devengado.csv,2023,R,META codigo o nombre,16588,2097727976.66,11=ICA,11=ICA
+F1,2023-Gasto-Devengado.csv,2023,R,UE y META a la vez,16588,2097727976.66,11=ICA,11=ICA
+F1,2023-Gasto-Devengado.csv,2023,R,Solo UE (meta fuera de Ica),0,0,11=ICA,11=ICA
+F1,2023-Gasto-Devengado.csv,2023,R,Solo META (UE fuera de Ica),0,0,11=ICA,11=ICA
+F1,2023-Gasto-Devengado.csv,2023,R,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F1,2024-Gasto-Devengado.csv,2024,E,UE codigo (DEPARTAMENTO_EJECUTORA),1461,315240043.59,11=ICA,11=ICA
+F1,2024-Gasto-Devengado.csv,2024,E,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),1461,315240043.59,11=ICA,11=ICA
+F1,2024-Gasto-Devengado.csv,2024,E,UE fnEsIca (codigo o nombre) [especificacion],1461,315240043.59,11=ICA,11=ICA
+F1,2024-Gasto-Devengado.csv,2024,E,META codigo (DEPARTAMENTO_META),6830,1991142330.43,11=ICA,11=ICA
+F1,2024-Gasto-Devengado.csv,2024,E,META nombre (DEPARTAMENTO_META_NOMBRE),6830,1991142330.43,11=ICA,11=ICA
+F1,2024-Gasto-Devengado.csv,2024,E,META codigo o nombre,6830,1991142330.43,11=ICA,11=ICA
+F1,2024-Gasto-Devengado.csv,2024,E,UE y META a la vez,1461,315240043.59,11=ICA,11=ICA
+F1,2024-Gasto-Devengado.csv,2024,E,Solo UE (meta fuera de Ica),0,0,11=ICA,11=ICA
+F1,2024-Gasto-Devengado.csv,2024,E,Solo META (UE fuera de Ica),5369,1675902286.84,11=ICA,11=ICA
+F1,2024-Gasto-Devengado.csv,2024,E,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F1,2024-Gasto-Devengado.csv,2024,M,UE codigo (DEPARTAMENTO_EJECUTORA),42311,1376811914.89,11=ICA,11=ICA
+F1,2024-Gasto-Devengado.csv,2024,M,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),42311,1376811914.89,11=ICA,11=ICA
+F1,2024-Gasto-Devengado.csv,2024,M,UE fnEsIca (codigo o nombre) [especificacion],42311,1376811914.89,11=ICA,11=ICA
+F1,2024-Gasto-Devengado.csv,2024,M,META codigo (DEPARTAMENTO_META),42305,1376783414.89,11=ICA,11=ICA
+F1,2024-Gasto-Devengado.csv,2024,M,META nombre (DEPARTAMENTO_META_NOMBRE),42305,1376783414.89,11=ICA,11=ICA
+F1,2024-Gasto-Devengado.csv,2024,M,META codigo o nombre,42305,1376783414.89,11=ICA,11=ICA
+F1,2024-Gasto-Devengado.csv,2024,M,UE y META a la vez,42305,1376783414.89,11=ICA,11=ICA
+F1,2024-Gasto-Devengado.csv,2024,M,Solo UE (meta fuera de Ica),6,28500.0,11=ICA,11=ICA
+F1,2024-Gasto-Devengado.csv,2024,M,Solo META (UE fuera de Ica),0,0,11=ICA,11=ICA
+F1,2024-Gasto-Devengado.csv,2024,M,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F1,2024-Gasto-Devengado.csv,2024,R,UE codigo (DEPARTAMENTO_EJECUTORA),15374,2184866087.07,11=ICA,11=ICA
+F1,2024-Gasto-Devengado.csv,2024,R,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),15374,2184866087.07,11=ICA,11=ICA
+F1,2024-Gasto-Devengado.csv,2024,R,UE fnEsIca (codigo o nombre) [especificacion],15374,2184866087.07,11=ICA,11=ICA
+F1,2024-Gasto-Devengado.csv,2024,R,META codigo (DEPARTAMENTO_META),15374,2184866087.07,11=ICA,11=ICA
+F1,2024-Gasto-Devengado.csv,2024,R,META nombre (DEPARTAMENTO_META_NOMBRE),15374,2184866087.07,11=ICA,11=ICA
+F1,2024-Gasto-Devengado.csv,2024,R,META codigo o nombre,15374,2184866087.07,11=ICA,11=ICA
+F1,2024-Gasto-Devengado.csv,2024,R,UE y META a la vez,15374,2184866087.07,11=ICA,11=ICA
+F1,2024-Gasto-Devengado.csv,2024,R,Solo UE (meta fuera de Ica),0,0,11=ICA,11=ICA
+F1,2024-Gasto-Devengado.csv,2024,R,Solo META (UE fuera de Ica),0,0,11=ICA,11=ICA
+F1,2024-Gasto-Devengado.csv,2024,R,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F1,2025-Gasto-Devengado-Mensual.csv,2025,E,UE codigo (DEPARTAMENTO_EJECUTORA),1350,354052529.48,11=ICA,11=ICA
+F1,2025-Gasto-Devengado-Mensual.csv,2025,E,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),1350,354052529.48,11=ICA,11=ICA
+F1,2025-Gasto-Devengado-Mensual.csv,2025,E,UE fnEsIca (codigo o nombre) [especificacion],1350,354052529.48,11=ICA,11=ICA
+F1,2025-Gasto-Devengado-Mensual.csv,2025,E,META codigo (DEPARTAMENTO_META),7091,1823487408.73,11=ICA,11=ICA
+F1,2025-Gasto-Devengado-Mensual.csv,2025,E,META nombre (DEPARTAMENTO_META_NOMBRE),7091,1823487408.73,11=ICA,11=ICA
+F1,2025-Gasto-Devengado-Mensual.csv,2025,E,META codigo o nombre,7091,1823487408.73,11=ICA,11=ICA
+F1,2025-Gasto-Devengado-Mensual.csv,2025,E,UE y META a la vez,1350,354052529.48,11=ICA,11=ICA
+F1,2025-Gasto-Devengado-Mensual.csv,2025,E,Solo UE (meta fuera de Ica),0,0,11=ICA,11=ICA
+F1,2025-Gasto-Devengado-Mensual.csv,2025,E,Solo META (UE fuera de Ica),5741,1469434879.25,11=ICA,11=ICA
+F1,2025-Gasto-Devengado-Mensual.csv,2025,E,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F1,2025-Gasto-Devengado-Mensual.csv,2025,M,UE codigo (DEPARTAMENTO_EJECUTORA),41482,1480405491.51,11=ICA,11=ICA
+F1,2025-Gasto-Devengado-Mensual.csv,2025,M,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),41482,1480405491.51,11=ICA,11=ICA
+F1,2025-Gasto-Devengado-Mensual.csv,2025,M,UE fnEsIca (codigo o nombre) [especificacion],41482,1480405491.51,11=ICA,11=ICA
+F1,2025-Gasto-Devengado-Mensual.csv,2025,M,META codigo (DEPARTAMENTO_META),41471,1480361491.51,11=ICA,11=ICA
+F1,2025-Gasto-Devengado-Mensual.csv,2025,M,META nombre (DEPARTAMENTO_META_NOMBRE),41471,1480361491.51,11=ICA,11=ICA
+F1,2025-Gasto-Devengado-Mensual.csv,2025,M,META codigo o nombre,41471,1480361491.51,11=ICA,11=ICA
+F1,2025-Gasto-Devengado-Mensual.csv,2025,M,UE y META a la vez,41471,1480361491.51,11=ICA,11=ICA
+F1,2025-Gasto-Devengado-Mensual.csv,2025,M,Solo UE (meta fuera de Ica),11,44000.0,11=ICA,11=ICA
+F1,2025-Gasto-Devengado-Mensual.csv,2025,M,Solo META (UE fuera de Ica),0,0,11=ICA,11=ICA
+F1,2025-Gasto-Devengado-Mensual.csv,2025,M,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F1,2025-Gasto-Devengado-Mensual.csv,2025,R,UE codigo (DEPARTAMENTO_EJECUTORA),15617,2163810695.43,11=ICA,11=ICA
+F1,2025-Gasto-Devengado-Mensual.csv,2025,R,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),15617,2163810695.43,11=ICA,11=ICA
+F1,2025-Gasto-Devengado-Mensual.csv,2025,R,UE fnEsIca (codigo o nombre) [especificacion],15617,2163810695.43,11=ICA,11=ICA
+F1,2025-Gasto-Devengado-Mensual.csv,2025,R,META codigo (DEPARTAMENTO_META),15617,2163810695.43,11=ICA,11=ICA
+F1,2025-Gasto-Devengado-Mensual.csv,2025,R,META nombre (DEPARTAMENTO_META_NOMBRE),15617,2163810695.43,11=ICA,11=ICA
+F1,2025-Gasto-Devengado-Mensual.csv,2025,R,META codigo o nombre,15617,2163810695.43,11=ICA,11=ICA
+F1,2025-Gasto-Devengado-Mensual.csv,2025,R,UE y META a la vez,15617,2163810695.43,11=ICA,11=ICA
+F1,2025-Gasto-Devengado-Mensual.csv,2025,R,Solo UE (meta fuera de Ica),0,0,11=ICA,11=ICA
+F1,2025-Gasto-Devengado-Mensual.csv,2025,R,Solo META (UE fuera de Ica),0,0,11=ICA,11=ICA
+F1,2025-Gasto-Devengado-Mensual.csv,2025,R,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F1,2026-Gasto-Devengado-Mensual.csv,2026,E,UE codigo (DEPARTAMENTO_EJECUTORA),2461,280289625.41,11=ICA,11=ICA
+F1,2026-Gasto-Devengado-Mensual.csv,2026,E,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),2461,280289625.41,11=ICA,11=ICA
+F1,2026-Gasto-Devengado-Mensual.csv,2026,E,UE fnEsIca (codigo o nombre) [especificacion],2461,280289625.41,11=ICA,11=ICA
+F1,2026-Gasto-Devengado-Mensual.csv,2026,E,META codigo (DEPARTAMENTO_META),7729,1596960584.0,11=ICA,11=ICA
+F1,2026-Gasto-Devengado-Mensual.csv,2026,E,META nombre (DEPARTAMENTO_META_NOMBRE),7729,1596960584.0,11=ICA,11=ICA
+F1,2026-Gasto-Devengado-Mensual.csv,2026,E,META codigo o nombre,7729,1596960584.0,11=ICA,11=ICA
+F1,2026-Gasto-Devengado-Mensual.csv,2026,E,UE y META a la vez,2426,280182230.28,11=ICA,11=ICA
+F1,2026-Gasto-Devengado-Mensual.csv,2026,E,Solo UE (meta fuera de Ica),35,107395.13,11=ICA,11=ICA
+F1,2026-Gasto-Devengado-Mensual.csv,2026,E,Solo META (UE fuera de Ica),5303,1316778353.72,11=ICA,11=ICA
+F1,2026-Gasto-Devengado-Mensual.csv,2026,E,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F1,2026-Gasto-Devengado-Mensual.csv,2026,M,UE codigo (DEPARTAMENTO_EJECUTORA),38473,1744179918.62,11=ICA,11=ICA
+F1,2026-Gasto-Devengado-Mensual.csv,2026,M,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),38473,1744179918.62,11=ICA,11=ICA
+F1,2026-Gasto-Devengado-Mensual.csv,2026,M,UE fnEsIca (codigo o nombre) [especificacion],38473,1744179918.62,11=ICA,11=ICA
+F1,2026-Gasto-Devengado-Mensual.csv,2026,M,META codigo (DEPARTAMENTO_META),38467,1744142918.62,11=ICA,11=ICA
+F1,2026-Gasto-Devengado-Mensual.csv,2026,M,META nombre (DEPARTAMENTO_META_NOMBRE),38467,1744142918.62,11=ICA,11=ICA
+F1,2026-Gasto-Devengado-Mensual.csv,2026,M,META codigo o nombre,38467,1744142918.62,11=ICA,11=ICA
+F1,2026-Gasto-Devengado-Mensual.csv,2026,M,UE y META a la vez,38467,1744142918.62,11=ICA,11=ICA
+F1,2026-Gasto-Devengado-Mensual.csv,2026,M,Solo UE (meta fuera de Ica),6,37000.0,11=ICA,11=ICA
+F1,2026-Gasto-Devengado-Mensual.csv,2026,M,Solo META (UE fuera de Ica),0,0,11=ICA,11=ICA
+F1,2026-Gasto-Devengado-Mensual.csv,2026,M,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F1,2026-Gasto-Devengado-Mensual.csv,2026,R,UE codigo (DEPARTAMENTO_EJECUTORA),14934,2268885546.96,11=ICA,11=ICA
+F1,2026-Gasto-Devengado-Mensual.csv,2026,R,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),14934,2268885546.96,11=ICA,11=ICA
+F1,2026-Gasto-Devengado-Mensual.csv,2026,R,UE fnEsIca (codigo o nombre) [especificacion],14934,2268885546.96,11=ICA,11=ICA
+F1,2026-Gasto-Devengado-Mensual.csv,2026,R,META codigo (DEPARTAMENTO_META),14934,2268885546.96,11=ICA,11=ICA
+F1,2026-Gasto-Devengado-Mensual.csv,2026,R,META nombre (DEPARTAMENTO_META_NOMBRE),14934,2268885546.96,11=ICA,11=ICA
+F1,2026-Gasto-Devengado-Mensual.csv,2026,R,META codigo o nombre,14934,2268885546.96,11=ICA,11=ICA
+F1,2026-Gasto-Devengado-Mensual.csv,2026,R,UE y META a la vez,14934,2268885546.96,11=ICA,11=ICA
+F1,2026-Gasto-Devengado-Mensual.csv,2026,R,Solo UE (meta fuera de Ica),0,0,11=ICA,11=ICA
+F1,2026-Gasto-Devengado-Mensual.csv,2026,R,Solo META (UE fuera de Ica),0,0,11=ICA,11=ICA
+F1,2026-Gasto-Devengado-Mensual.csv,2026,R,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F2,2021-Ingreso-Recaudado.csv,2021,E,UE codigo (DEPARTAMENTO_EJECUTORA),96,71004155.15,11=ICA,
+F2,2021-Ingreso-Recaudado.csv,2021,E,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),96,71004155.15,11=ICA,
+F2,2021-Ingreso-Recaudado.csv,2021,E,UE fnEsIca (codigo o nombre) [especificacion],96,71004155.15,11=ICA,
+F2,2021-Ingreso-Recaudado.csv,2021,E,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,
+F2,2021-Ingreso-Recaudado.csv,2021,M,UE codigo (DEPARTAMENTO_EJECUTORA),4447,1127716127.77,11=ICA,
+F2,2021-Ingreso-Recaudado.csv,2021,M,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),4447,1127716127.77,11=ICA,
+F2,2021-Ingreso-Recaudado.csv,2021,M,UE fnEsIca (codigo o nombre) [especificacion],4447,1127716127.77,11=ICA,
+F2,2021-Ingreso-Recaudado.csv,2021,M,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,
+F2,2021-Ingreso-Recaudado.csv,2021,R,UE codigo (DEPARTAMENTO_EJECUTORA),686,501893700.73,11=ICA,
+F2,2021-Ingreso-Recaudado.csv,2021,R,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),686,501893700.73,11=ICA,
+F2,2021-Ingreso-Recaudado.csv,2021,R,UE fnEsIca (codigo o nombre) [especificacion],686,501893700.73,11=ICA,
+F2,2021-Ingreso-Recaudado.csv,2021,R,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,
+F2,2022-Ingreso-Recaudado.csv,2022,E,UE codigo (DEPARTAMENTO_EJECUTORA),114,137932403.73,11=ICA,
+F2,2022-Ingreso-Recaudado.csv,2022,E,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),114,137932403.73,11=ICA,
+F2,2022-Ingreso-Recaudado.csv,2022,E,UE fnEsIca (codigo o nombre) [especificacion],114,137932403.73,11=ICA,
+F2,2022-Ingreso-Recaudado.csv,2022,E,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,
+F2,2022-Ingreso-Recaudado.csv,2022,M,UE codigo (DEPARTAMENTO_EJECUTORA),4186,1891421943.47,11=ICA,
+F2,2022-Ingreso-Recaudado.csv,2022,M,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),4186,1891421943.47,11=ICA,
+F2,2022-Ingreso-Recaudado.csv,2022,M,UE fnEsIca (codigo o nombre) [especificacion],4186,1891421943.47,11=ICA,
+F2,2022-Ingreso-Recaudado.csv,2022,M,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,
+F2,2022-Ingreso-Recaudado.csv,2022,R,UE codigo (DEPARTAMENTO_EJECUTORA),647,853325389.14,11=ICA,
+F2,2022-Ingreso-Recaudado.csv,2022,R,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),647,853325389.14,11=ICA,
+F2,2022-Ingreso-Recaudado.csv,2022,R,UE fnEsIca (codigo o nombre) [especificacion],647,853325389.14,11=ICA,
+F2,2022-Ingreso-Recaudado.csv,2022,R,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,
+F2,2023-Ingreso-Recaudado.csv,2023,E,UE codigo (DEPARTAMENTO_EJECUTORA),110,152877752.83,11=ICA,
+F2,2023-Ingreso-Recaudado.csv,2023,E,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),110,152877752.83,11=ICA,
+F2,2023-Ingreso-Recaudado.csv,2023,E,UE fnEsIca (codigo o nombre) [especificacion],110,152877752.83,11=ICA,
+F2,2023-Ingreso-Recaudado.csv,2023,E,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,
+F2,2023-Ingreso-Recaudado.csv,2023,M,UE codigo (DEPARTAMENTO_EJECUTORA),4330,1834819623.62,11=ICA,
+F2,2023-Ingreso-Recaudado.csv,2023,M,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),4330,1834819623.62,11=ICA,
+F2,2023-Ingreso-Recaudado.csv,2023,M,UE fnEsIca (codigo o nombre) [especificacion],4330,1834819623.62,11=ICA,
+F2,2023-Ingreso-Recaudado.csv,2023,M,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,
+F2,2023-Ingreso-Recaudado.csv,2023,R,UE codigo (DEPARTAMENTO_EJECUTORA),567,961859695.68,11=ICA,
+F2,2023-Ingreso-Recaudado.csv,2023,R,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),567,961859695.68,11=ICA,
+F2,2023-Ingreso-Recaudado.csv,2023,R,UE fnEsIca (codigo o nombre) [especificacion],567,961859695.68,11=ICA,
+F2,2023-Ingreso-Recaudado.csv,2023,R,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,
+F2,2024-Ingreso-Recaudado.csv,2024,E,UE codigo (DEPARTAMENTO_EJECUTORA),125,205032016.86,11=ICA,
+F2,2024-Ingreso-Recaudado.csv,2024,E,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),125,205032016.86,11=ICA,
+F2,2024-Ingreso-Recaudado.csv,2024,E,UE fnEsIca (codigo o nombre) [especificacion],125,205032016.86,11=ICA,
+F2,2024-Ingreso-Recaudado.csv,2024,E,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,
+F2,2024-Ingreso-Recaudado.csv,2024,M,UE codigo (DEPARTAMENTO_EJECUTORA),4400,1889960300.86,11=ICA,
+F2,2024-Ingreso-Recaudado.csv,2024,M,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),4400,1889960300.86,11=ICA,
+F2,2024-Ingreso-Recaudado.csv,2024,M,UE fnEsIca (codigo o nombre) [especificacion],4400,1889960300.86,11=ICA,
+F2,2024-Ingreso-Recaudado.csv,2024,M,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,
+F2,2024-Ingreso-Recaudado.csv,2024,R,UE codigo (DEPARTAMENTO_EJECUTORA),583,856710638.81,11=ICA,
+F2,2024-Ingreso-Recaudado.csv,2024,R,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),583,856710638.81,11=ICA,
+F2,2024-Ingreso-Recaudado.csv,2024,R,UE fnEsIca (codigo o nombre) [especificacion],583,856710638.81,11=ICA,
+F2,2024-Ingreso-Recaudado.csv,2024,R,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,
+F2,2025-Ingreso-Recaudado-Mensual.csv,2025,E,UE codigo (DEPARTAMENTO_EJECUTORA),129,209569165.02,11=ICA,
+F2,2025-Ingreso-Recaudado-Mensual.csv,2025,E,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),129,209569165.02,11=ICA,
+F2,2025-Ingreso-Recaudado-Mensual.csv,2025,E,UE fnEsIca (codigo o nombre) [especificacion],129,209569165.02,11=ICA,
+F2,2025-Ingreso-Recaudado-Mensual.csv,2025,E,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,
+F2,2025-Ingreso-Recaudado-Mensual.csv,2025,M,UE codigo (DEPARTAMENTO_EJECUTORA),4961,1833752614.03,11=ICA,
+F2,2025-Ingreso-Recaudado-Mensual.csv,2025,M,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),4961,1833752614.03,11=ICA,
+F2,2025-Ingreso-Recaudado-Mensual.csv,2025,M,UE fnEsIca (codigo o nombre) [especificacion],4961,1833752614.03,11=ICA,
+F2,2025-Ingreso-Recaudado-Mensual.csv,2025,M,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,
+F2,2025-Ingreso-Recaudado-Mensual.csv,2025,R,UE codigo (DEPARTAMENTO_EJECUTORA),654,748425651.86,11=ICA,
+F2,2025-Ingreso-Recaudado-Mensual.csv,2025,R,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),654,748425651.86,11=ICA,
+F2,2025-Ingreso-Recaudado-Mensual.csv,2025,R,UE fnEsIca (codigo o nombre) [especificacion],654,748425651.86,11=ICA,
+F2,2025-Ingreso-Recaudado-Mensual.csv,2025,R,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,
+F2,2026-Ingreso-Recaudado-Mensual.csv,2026,E,UE codigo (DEPARTAMENTO_EJECUTORA),134,178479826.53,11=ICA,
+F2,2026-Ingreso-Recaudado-Mensual.csv,2026,E,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),134,178479826.53,11=ICA,
+F2,2026-Ingreso-Recaudado-Mensual.csv,2026,E,UE fnEsIca (codigo o nombre) [especificacion],134,178479826.53,11=ICA,
+F2,2026-Ingreso-Recaudado-Mensual.csv,2026,E,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,
+F2,2026-Ingreso-Recaudado-Mensual.csv,2026,M,UE codigo (DEPARTAMENTO_EJECUTORA),4825,1967237355.04,11=ICA,
+F2,2026-Ingreso-Recaudado-Mensual.csv,2026,M,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),4825,1967237355.04,11=ICA,
+F2,2026-Ingreso-Recaudado-Mensual.csv,2026,M,UE fnEsIca (codigo o nombre) [especificacion],4825,1967237355.04,11=ICA,
+F2,2026-Ingreso-Recaudado-Mensual.csv,2026,M,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,
+F2,2026-Ingreso-Recaudado-Mensual.csv,2026,R,UE codigo (DEPARTAMENTO_EJECUTORA),623,780223869.59,11=ICA,
+F2,2026-Ingreso-Recaudado-Mensual.csv,2026,R,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),623,780223869.59,11=ICA,
+F2,2026-Ingreso-Recaudado-Mensual.csv,2026,R,UE fnEsIca (codigo o nombre) [especificacion],623,780223869.59,11=ICA,
+F2,2026-Ingreso-Recaudado-Mensual.csv,2026,R,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,
+F3,2021-Seguimiento-PI.csv,2021,E,UE codigo (DEPARTAMENTO_EJECUTORA),55,11054008.19,11=ICA,11=ICA
+F3,2021-Seguimiento-PI.csv,2021,E,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),55,11054008.19,11=ICA,11=ICA
+F3,2021-Seguimiento-PI.csv,2021,E,UE fnEsIca (codigo o nombre) [especificacion],55,11054008.19,11=ICA,11=ICA
+F3,2021-Seguimiento-PI.csv,2021,E,META codigo (DEPARTAMENTO_META),779,208724914.51,11=ICA,11=ICA
+F3,2021-Seguimiento-PI.csv,2021,E,META nombre (DEPARTAMENTO_META_NOMBRE),779,208724914.51,11=ICA,11=ICA
+F3,2021-Seguimiento-PI.csv,2021,E,META codigo o nombre,779,208724914.51,11=ICA,11=ICA
+F3,2021-Seguimiento-PI.csv,2021,E,UE y META a la vez,54,11054008.19,11=ICA,11=ICA
+F3,2021-Seguimiento-PI.csv,2021,E,Solo UE (meta fuera de Ica),1,0,11=ICA,11=ICA
+F3,2021-Seguimiento-PI.csv,2021,E,Solo META (UE fuera de Ica),725,197670906.32,11=ICA,11=ICA
+F3,2021-Seguimiento-PI.csv,2021,E,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F3,2021-Seguimiento-PI.csv,2021,M,UE codigo (DEPARTAMENTO_EJECUTORA),17909,319350202.02,11=ICA,11=ICA
+F3,2021-Seguimiento-PI.csv,2021,M,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),17909,319350202.02,11=ICA,11=ICA
+F3,2021-Seguimiento-PI.csv,2021,M,UE fnEsIca (codigo o nombre) [especificacion],17909,319350202.02,11=ICA,11=ICA
+F3,2021-Seguimiento-PI.csv,2021,M,META codigo (DEPARTAMENTO_META),17904,319350202.02,11=ICA,11=ICA
+F3,2021-Seguimiento-PI.csv,2021,M,META nombre (DEPARTAMENTO_META_NOMBRE),17904,319350202.02,11=ICA,11=ICA
+F3,2021-Seguimiento-PI.csv,2021,M,META codigo o nombre,17904,319350202.02,11=ICA,11=ICA
+F3,2021-Seguimiento-PI.csv,2021,M,UE y META a la vez,17904,319350202.02,11=ICA,11=ICA
+F3,2021-Seguimiento-PI.csv,2021,M,Solo UE (meta fuera de Ica),5,0,11=ICA,11=ICA
+F3,2021-Seguimiento-PI.csv,2021,M,Solo META (UE fuera de Ica),0,0,11=ICA,11=ICA
+F3,2021-Seguimiento-PI.csv,2021,M,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F3,2021-Seguimiento-PI.csv,2021,R,UE codigo (DEPARTAMENTO_EJECUTORA),653,171124030.69,11=ICA,11=ICA
+F3,2021-Seguimiento-PI.csv,2021,R,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),653,171124030.69,11=ICA,11=ICA
+F3,2021-Seguimiento-PI.csv,2021,R,UE fnEsIca (codigo o nombre) [especificacion],653,171124030.69,11=ICA,11=ICA
+F3,2021-Seguimiento-PI.csv,2021,R,META codigo (DEPARTAMENTO_META),614,168346100.69,11=ICA,11=ICA
+F3,2021-Seguimiento-PI.csv,2021,R,META nombre (DEPARTAMENTO_META_NOMBRE),614,168346100.69,11=ICA,11=ICA
+F3,2021-Seguimiento-PI.csv,2021,R,META codigo o nombre,614,168346100.69,11=ICA,11=ICA
+F3,2021-Seguimiento-PI.csv,2021,R,UE y META a la vez,608,168346100.69,11=ICA,11=ICA
+F3,2021-Seguimiento-PI.csv,2021,R,Solo UE (meta fuera de Ica),45,2777930.0,11=ICA,11=ICA
+F3,2021-Seguimiento-PI.csv,2021,R,Solo META (UE fuera de Ica),6,0,11=ICA,11=ICA
+F3,2021-Seguimiento-PI.csv,2021,R,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F3,2022-Seguimiento-PI.csv,2022,E,UE codigo (DEPARTAMENTO_EJECUTORA),80,14248057.52,11=ICA,11=ICA
+F3,2022-Seguimiento-PI.csv,2022,E,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),80,14248057.52,11=ICA,11=ICA
+F3,2022-Seguimiento-PI.csv,2022,E,UE fnEsIca (codigo o nombre) [especificacion],80,14248057.52,11=ICA,11=ICA
+F3,2022-Seguimiento-PI.csv,2022,E,META codigo (DEPARTAMENTO_META),810,302364337.19,11=ICA,11=ICA
+F3,2022-Seguimiento-PI.csv,2022,E,META nombre (DEPARTAMENTO_META_NOMBRE),810,302364337.19,11=ICA,11=ICA
+F3,2022-Seguimiento-PI.csv,2022,E,META codigo o nombre,810,302364337.19,11=ICA,11=ICA
+F3,2022-Seguimiento-PI.csv,2022,E,UE y META a la vez,79,14248057.52,11=ICA,11=ICA
+F3,2022-Seguimiento-PI.csv,2022,E,Solo UE (meta fuera de Ica),1,0,11=ICA,11=ICA
+F3,2022-Seguimiento-PI.csv,2022,E,Solo META (UE fuera de Ica),731,288116279.67,11=ICA,11=ICA
+F3,2022-Seguimiento-PI.csv,2022,E,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F3,2022-Seguimiento-PI.csv,2022,M,UE codigo (DEPARTAMENTO_EJECUTORA),19408,740183934.92,11=ICA,11=ICA
+F3,2022-Seguimiento-PI.csv,2022,M,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),19408,740183934.92,11=ICA,11=ICA
+F3,2022-Seguimiento-PI.csv,2022,M,UE fnEsIca (codigo o nombre) [especificacion],19408,740183934.92,11=ICA,11=ICA
+F3,2022-Seguimiento-PI.csv,2022,M,META codigo (DEPARTAMENTO_META),19403,740183934.92,11=ICA,11=ICA
+F3,2022-Seguimiento-PI.csv,2022,M,META nombre (DEPARTAMENTO_META_NOMBRE),19403,740183934.92,11=ICA,11=ICA
+F3,2022-Seguimiento-PI.csv,2022,M,META codigo o nombre,19403,740183934.92,11=ICA,11=ICA
+F3,2022-Seguimiento-PI.csv,2022,M,UE y META a la vez,19403,740183934.92,11=ICA,11=ICA
+F3,2022-Seguimiento-PI.csv,2022,M,Solo UE (meta fuera de Ica),5,0,11=ICA,11=ICA
+F3,2022-Seguimiento-PI.csv,2022,M,Solo META (UE fuera de Ica),0,0,11=ICA,11=ICA
+F3,2022-Seguimiento-PI.csv,2022,M,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F3,2022-Seguimiento-PI.csv,2022,R,UE codigo (DEPARTAMENTO_EJECUTORA),788,251004575.15,11=ICA,11=ICA
+F3,2022-Seguimiento-PI.csv,2022,R,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),788,251004575.15,11=ICA,11=ICA
+F3,2022-Seguimiento-PI.csv,2022,R,UE fnEsIca (codigo o nombre) [especificacion],788,251004575.15,11=ICA,11=ICA
+F3,2022-Seguimiento-PI.csv,2022,R,META codigo (DEPARTAMENTO_META),749,251004575.15,11=ICA,11=ICA
+F3,2022-Seguimiento-PI.csv,2022,R,META nombre (DEPARTAMENTO_META_NOMBRE),749,251004575.15,11=ICA,11=ICA
+F3,2022-Seguimiento-PI.csv,2022,R,META codigo o nombre,749,251004575.15,11=ICA,11=ICA
+F3,2022-Seguimiento-PI.csv,2022,R,UE y META a la vez,743,251004575.15,11=ICA,11=ICA
+F3,2022-Seguimiento-PI.csv,2022,R,Solo UE (meta fuera de Ica),45,0,11=ICA,11=ICA
+F3,2022-Seguimiento-PI.csv,2022,R,Solo META (UE fuera de Ica),6,0,11=ICA,11=ICA
+F3,2022-Seguimiento-PI.csv,2022,R,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F3,2023-Seguimiento-PI.csv,2023,E,UE codigo (DEPARTAMENTO_EJECUTORA),89,14551712.42,11=ICA,11=ICA
+F3,2023-Seguimiento-PI.csv,2023,E,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),89,14551712.42,11=ICA,11=ICA
+F3,2023-Seguimiento-PI.csv,2023,E,UE fnEsIca (codigo o nombre) [especificacion],89,14551712.42,11=ICA,11=ICA
+F3,2023-Seguimiento-PI.csv,2023,E,META codigo (DEPARTAMENTO_META),1041,520582047.86,11=ICA,11=ICA
+F3,2023-Seguimiento-PI.csv,2023,E,META nombre (DEPARTAMENTO_META_NOMBRE),1041,520582047.86,11=ICA,11=ICA
+F3,2023-Seguimiento-PI.csv,2023,E,META codigo o nombre,1041,520582047.86,11=ICA,11=ICA
+F3,2023-Seguimiento-PI.csv,2023,E,UE y META a la vez,87,14493342.99,11=ICA,11=ICA
+F3,2023-Seguimiento-PI.csv,2023,E,Solo UE (meta fuera de Ica),2,58369.43,11=ICA,11=ICA
+F3,2023-Seguimiento-PI.csv,2023,E,Solo META (UE fuera de Ica),954,506088704.87,11=ICA,11=ICA
+F3,2023-Seguimiento-PI.csv,2023,E,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F3,2023-Seguimiento-PI.csv,2023,M,UE codigo (DEPARTAMENTO_EJECUTORA),20081,653102557.5,11=ICA,11=ICA
+F3,2023-Seguimiento-PI.csv,2023,M,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),20081,653102557.5,11=ICA,11=ICA
+F3,2023-Seguimiento-PI.csv,2023,M,UE fnEsIca (codigo o nombre) [especificacion],20081,653102557.5,11=ICA,11=ICA
+F3,2023-Seguimiento-PI.csv,2023,M,META codigo (DEPARTAMENTO_META),20076,653102557.5,11=ICA,11=ICA
+F3,2023-Seguimiento-PI.csv,2023,M,META nombre (DEPARTAMENTO_META_NOMBRE),20076,653102557.5,11=ICA,11=ICA
+F3,2023-Seguimiento-PI.csv,2023,M,META codigo o nombre,20076,653102557.5,11=ICA,11=ICA
+F3,2023-Seguimiento-PI.csv,2023,M,UE y META a la vez,20076,653102557.5,11=ICA,11=ICA
+F3,2023-Seguimiento-PI.csv,2023,M,Solo UE (meta fuera de Ica),5,0,11=ICA,11=ICA
+F3,2023-Seguimiento-PI.csv,2023,M,Solo META (UE fuera de Ica),0,0,11=ICA,11=ICA
+F3,2023-Seguimiento-PI.csv,2023,M,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F3,2023-Seguimiento-PI.csv,2023,R,UE codigo (DEPARTAMENTO_EJECUTORA),860,466014249.25,11=ICA,11=ICA
+F3,2023-Seguimiento-PI.csv,2023,R,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),860,466014249.25,11=ICA,11=ICA
+F3,2023-Seguimiento-PI.csv,2023,R,UE fnEsIca (codigo o nombre) [especificacion],860,466014249.25,11=ICA,11=ICA
+F3,2023-Seguimiento-PI.csv,2023,R,META codigo (DEPARTAMENTO_META),821,466014249.25,11=ICA,11=ICA
+F3,2023-Seguimiento-PI.csv,2023,R,META nombre (DEPARTAMENTO_META_NOMBRE),821,466014249.25,11=ICA,11=ICA
+F3,2023-Seguimiento-PI.csv,2023,R,META codigo o nombre,821,466014249.25,11=ICA,11=ICA
+F3,2023-Seguimiento-PI.csv,2023,R,UE y META a la vez,815,466014249.25,11=ICA,11=ICA
+F3,2023-Seguimiento-PI.csv,2023,R,Solo UE (meta fuera de Ica),45,0,11=ICA,11=ICA
+F3,2023-Seguimiento-PI.csv,2023,R,Solo META (UE fuera de Ica),6,0,11=ICA,11=ICA
+F3,2023-Seguimiento-PI.csv,2023,R,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F3,2024-Seguimiento-PI.csv,2024,E,UE codigo (DEPARTAMENTO_EJECUTORA),57,44851266.32,11=ICA,11=ICA
+F3,2024-Seguimiento-PI.csv,2024,E,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),57,44851266.32,11=ICA,11=ICA
+F3,2024-Seguimiento-PI.csv,2024,E,UE fnEsIca (codigo o nombre) [especificacion],57,44851266.32,11=ICA,11=ICA
+F3,2024-Seguimiento-PI.csv,2024,E,META codigo (DEPARTAMENTO_META),1009,920707259.96,11=ICA,11=ICA
+F3,2024-Seguimiento-PI.csv,2024,E,META nombre (DEPARTAMENTO_META_NOMBRE),1009,920707259.96,11=ICA,11=ICA
+F3,2024-Seguimiento-PI.csv,2024,E,META codigo o nombre,1009,920707259.96,11=ICA,11=ICA
+F3,2024-Seguimiento-PI.csv,2024,E,UE y META a la vez,56,44851266.32,11=ICA,11=ICA
+F3,2024-Seguimiento-PI.csv,2024,E,Solo UE (meta fuera de Ica),1,0,11=ICA,11=ICA
+F3,2024-Seguimiento-PI.csv,2024,E,Solo META (UE fuera de Ica),953,875855993.64,11=ICA,11=ICA
+F3,2024-Seguimiento-PI.csv,2024,E,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F3,2024-Seguimiento-PI.csv,2024,M,UE codigo (DEPARTAMENTO_EJECUTORA),21192,776432509.09,11=ICA,11=ICA
+F3,2024-Seguimiento-PI.csv,2024,M,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),21192,776432509.09,11=ICA,11=ICA
+F3,2024-Seguimiento-PI.csv,2024,M,UE fnEsIca (codigo o nombre) [especificacion],21192,776432509.09,11=ICA,11=ICA
+F3,2024-Seguimiento-PI.csv,2024,M,META codigo (DEPARTAMENTO_META),21187,776432509.09,11=ICA,11=ICA
+F3,2024-Seguimiento-PI.csv,2024,M,META nombre (DEPARTAMENTO_META_NOMBRE),21187,776432509.09,11=ICA,11=ICA
+F3,2024-Seguimiento-PI.csv,2024,M,META codigo o nombre,21187,776432509.09,11=ICA,11=ICA
+F3,2024-Seguimiento-PI.csv,2024,M,UE y META a la vez,21187,776432509.09,11=ICA,11=ICA
+F3,2024-Seguimiento-PI.csv,2024,M,Solo UE (meta fuera de Ica),5,0,11=ICA,11=ICA
+F3,2024-Seguimiento-PI.csv,2024,M,Solo META (UE fuera de Ica),0,0,11=ICA,11=ICA
+F3,2024-Seguimiento-PI.csv,2024,M,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F3,2024-Seguimiento-PI.csv,2024,R,UE codigo (DEPARTAMENTO_EJECUTORA),910,504207878.73,11=ICA,11=ICA
+F3,2024-Seguimiento-PI.csv,2024,R,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),910,504207878.73,11=ICA,11=ICA
+F3,2024-Seguimiento-PI.csv,2024,R,UE fnEsIca (codigo o nombre) [especificacion],910,504207878.73,11=ICA,11=ICA
+F3,2024-Seguimiento-PI.csv,2024,R,META codigo (DEPARTAMENTO_META),871,504207878.73,11=ICA,11=ICA
+F3,2024-Seguimiento-PI.csv,2024,R,META nombre (DEPARTAMENTO_META_NOMBRE),871,504207878.73,11=ICA,11=ICA
+F3,2024-Seguimiento-PI.csv,2024,R,META codigo o nombre,871,504207878.73,11=ICA,11=ICA
+F3,2024-Seguimiento-PI.csv,2024,R,UE y META a la vez,865,504207878.73,11=ICA,11=ICA
+F3,2024-Seguimiento-PI.csv,2024,R,Solo UE (meta fuera de Ica),45,0,11=ICA,11=ICA
+F3,2024-Seguimiento-PI.csv,2024,R,Solo META (UE fuera de Ica),6,0,11=ICA,11=ICA
+F3,2024-Seguimiento-PI.csv,2024,R,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F3,2025-Seguimiento-PI.csv,2025,E,UE codigo (DEPARTAMENTO_EJECUTORA),49,30744254.54,11=ICA,11=ICA
+F3,2025-Seguimiento-PI.csv,2025,E,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),49,30744254.54,11=ICA,11=ICA
+F3,2025-Seguimiento-PI.csv,2025,E,UE fnEsIca (codigo o nombre) [especificacion],49,30744254.54,11=ICA,11=ICA
+F3,2025-Seguimiento-PI.csv,2025,E,META codigo (DEPARTAMENTO_META),881,607323730.63,11=ICA,11=ICA
+F3,2025-Seguimiento-PI.csv,2025,E,META nombre (DEPARTAMENTO_META_NOMBRE),881,607323730.63,11=ICA,11=ICA
+F3,2025-Seguimiento-PI.csv,2025,E,META codigo o nombre,881,607323730.63,11=ICA,11=ICA
+F3,2025-Seguimiento-PI.csv,2025,E,UE y META a la vez,48,30744254.54,11=ICA,11=ICA
+F3,2025-Seguimiento-PI.csv,2025,E,Solo UE (meta fuera de Ica),1,0,11=ICA,11=ICA
+F3,2025-Seguimiento-PI.csv,2025,E,Solo META (UE fuera de Ica),833,576579476.09,11=ICA,11=ICA
+F3,2025-Seguimiento-PI.csv,2025,E,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F3,2025-Seguimiento-PI.csv,2025,M,UE codigo (DEPARTAMENTO_EJECUTORA),20672,820785127.28,11=ICA,11=ICA
+F3,2025-Seguimiento-PI.csv,2025,M,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),20672,820785127.28,11=ICA,11=ICA
+F3,2025-Seguimiento-PI.csv,2025,M,UE fnEsIca (codigo o nombre) [especificacion],20672,820785127.28,11=ICA,11=ICA
+F3,2025-Seguimiento-PI.csv,2025,M,META codigo (DEPARTAMENTO_META),20667,820785127.28,11=ICA,11=ICA
+F3,2025-Seguimiento-PI.csv,2025,M,META nombre (DEPARTAMENTO_META_NOMBRE),20667,820785127.28,11=ICA,11=ICA
+F3,2025-Seguimiento-PI.csv,2025,M,META codigo o nombre,20667,820785127.28,11=ICA,11=ICA
+F3,2025-Seguimiento-PI.csv,2025,M,UE y META a la vez,20667,820785127.28,11=ICA,11=ICA
+F3,2025-Seguimiento-PI.csv,2025,M,Solo UE (meta fuera de Ica),5,0,11=ICA,11=ICA
+F3,2025-Seguimiento-PI.csv,2025,M,Solo META (UE fuera de Ica),0,0,11=ICA,11=ICA
+F3,2025-Seguimiento-PI.csv,2025,M,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F3,2025-Seguimiento-PI.csv,2025,R,UE codigo (DEPARTAMENTO_EJECUTORA),872,377633528.87,11=ICA,11=ICA
+F3,2025-Seguimiento-PI.csv,2025,R,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),872,377633528.87,11=ICA,11=ICA
+F3,2025-Seguimiento-PI.csv,2025,R,UE fnEsIca (codigo o nombre) [especificacion],872,377633528.87,11=ICA,11=ICA
+F3,2025-Seguimiento-PI.csv,2025,R,META codigo (DEPARTAMENTO_META),833,377633528.87,11=ICA,11=ICA
+F3,2025-Seguimiento-PI.csv,2025,R,META nombre (DEPARTAMENTO_META_NOMBRE),833,377633528.87,11=ICA,11=ICA
+F3,2025-Seguimiento-PI.csv,2025,R,META codigo o nombre,833,377633528.87,11=ICA,11=ICA
+F3,2025-Seguimiento-PI.csv,2025,R,UE y META a la vez,827,377633528.87,11=ICA,11=ICA
+F3,2025-Seguimiento-PI.csv,2025,R,Solo UE (meta fuera de Ica),45,0,11=ICA,11=ICA
+F3,2025-Seguimiento-PI.csv,2025,R,Solo META (UE fuera de Ica),6,0,11=ICA,11=ICA
+F3,2025-Seguimiento-PI.csv,2025,R,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F3,2026-Seguimiento-PI.csv,2026,E,UE codigo (DEPARTAMENTO_EJECUTORA),56,5787938.47,11=ICA,11=ICA
+F3,2026-Seguimiento-PI.csv,2026,E,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),56,5787938.47,11=ICA,11=ICA
+F3,2026-Seguimiento-PI.csv,2026,E,UE fnEsIca (codigo o nombre) [especificacion],56,5787938.47,11=ICA,11=ICA
+F3,2026-Seguimiento-PI.csv,2026,E,META codigo (DEPARTAMENTO_META),719,430474580.17,11=ICA,11=ICA
+F3,2026-Seguimiento-PI.csv,2026,E,META nombre (DEPARTAMENTO_META_NOMBRE),719,430474580.17,11=ICA,11=ICA
+F3,2026-Seguimiento-PI.csv,2026,E,META codigo o nombre,719,430474580.17,11=ICA,11=ICA
+F3,2026-Seguimiento-PI.csv,2026,E,UE y META a la vez,55,5787938.47,11=ICA,11=ICA
+F3,2026-Seguimiento-PI.csv,2026,E,Solo UE (meta fuera de Ica),1,0,11=ICA,11=ICA
+F3,2026-Seguimiento-PI.csv,2026,E,Solo META (UE fuera de Ica),664,424686641.7,11=ICA,11=ICA
+F3,2026-Seguimiento-PI.csv,2026,E,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F3,2026-Seguimiento-PI.csv,2026,M,UE codigo (DEPARTAMENTO_EJECUTORA),20364,1139570916.58,11=ICA,11=ICA
+F3,2026-Seguimiento-PI.csv,2026,M,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),20364,1139570916.58,11=ICA,11=ICA
+F3,2026-Seguimiento-PI.csv,2026,M,UE fnEsIca (codigo o nombre) [especificacion],20364,1139570916.58,11=ICA,11=ICA
+F3,2026-Seguimiento-PI.csv,2026,M,META codigo (DEPARTAMENTO_META),20359,1139570916.58,11=ICA,11=ICA
+F3,2026-Seguimiento-PI.csv,2026,M,META nombre (DEPARTAMENTO_META_NOMBRE),20359,1139570916.58,11=ICA,11=ICA
+F3,2026-Seguimiento-PI.csv,2026,M,META codigo o nombre,20359,1139570916.58,11=ICA,11=ICA
+F3,2026-Seguimiento-PI.csv,2026,M,UE y META a la vez,20359,1139570916.58,11=ICA,11=ICA
+F3,2026-Seguimiento-PI.csv,2026,M,Solo UE (meta fuera de Ica),5,0,11=ICA,11=ICA
+F3,2026-Seguimiento-PI.csv,2026,M,Solo META (UE fuera de Ica),0,0,11=ICA,11=ICA
+F3,2026-Seguimiento-PI.csv,2026,M,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F3,2026-Seguimiento-PI.csv,2026,R,UE codigo (DEPARTAMENTO_EJECUTORA),853,496730669.44,11=ICA,11=ICA
+F3,2026-Seguimiento-PI.csv,2026,R,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),853,496730669.44,11=ICA,11=ICA
+F3,2026-Seguimiento-PI.csv,2026,R,UE fnEsIca (codigo o nombre) [especificacion],853,496730669.44,11=ICA,11=ICA
+F3,2026-Seguimiento-PI.csv,2026,R,META codigo (DEPARTAMENTO_META),814,496730669.44,11=ICA,11=ICA
+F3,2026-Seguimiento-PI.csv,2026,R,META nombre (DEPARTAMENTO_META_NOMBRE),814,496730669.44,11=ICA,11=ICA
+F3,2026-Seguimiento-PI.csv,2026,R,META codigo o nombre,814,496730669.44,11=ICA,11=ICA
+F3,2026-Seguimiento-PI.csv,2026,R,UE y META a la vez,808,496730669.44,11=ICA,11=ICA
+F3,2026-Seguimiento-PI.csv,2026,R,Solo UE (meta fuera de Ica),45,0,11=ICA,11=ICA
+F3,2026-Seguimiento-PI.csv,2026,R,Solo META (UE fuera de Ica),6,0,11=ICA,11=ICA
+F3,2026-Seguimiento-PI.csv,2026,R,Incoherente: codigo UE Ica pero nombre no,0,0,11=ICA,11=ICA
+F1,TOTAL 2021-2026,,R+M,Incoherente: codigo UE Ica pero nombre no,0,0.0,NO cumple minimo 10 000,
+F1,TOTAL 2021-2026,,R+M,META codigo (DEPARTAMENTO_META),333269,19365867388.92,cumple minimo 10 000,
+F1,TOTAL 2021-2026,,R+M,META codigo o nombre,333269,19365867388.92,cumple minimo 10 000,
+F1,TOTAL 2021-2026,,R+M,META nombre (DEPARTAMENTO_META_NOMBRE),333269,19365867388.92,cumple minimo 10 000,
+F1,TOTAL 2021-2026,,R+M,Solo META (UE fuera de Ica),0,0.0,NO cumple minimo 10 000,
+F1,TOTAL 2021-2026,,R+M,Solo UE (meta fuera de Ica),62,3048224.2,NO cumple minimo 10 000,
+F1,TOTAL 2021-2026,,R+M,UE codigo (DEPARTAMENTO_EJECUTORA),333331,19368915613.12,cumple minimo 10 000,
+F1,TOTAL 2021-2026,,R+M,UE fnEsIca (codigo o nombre) [especificacion],333331,19368915613.12,cumple minimo 10 000,
+F1,TOTAL 2021-2026,,R+M,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),333331,19368915613.12,cumple minimo 10 000,
+F1,TOTAL 2021-2026,,R+M,UE y META a la vez,333269,19365867388.92,cumple minimo 10 000,
+F2,TOTAL 2021-2026,,R+M,Incoherente: codigo UE Ica pero nombre no,0,0.0,NO cumple minimo 10 000,
+F2,TOTAL 2021-2026,,R+M,UE codigo (DEPARTAMENTO_EJECUTORA),30909,15247346910.6,cumple minimo 10 000,
+F2,TOTAL 2021-2026,,R+M,UE fnEsIca (codigo o nombre) [especificacion],30909,15247346910.6,cumple minimo 10 000,
+F2,TOTAL 2021-2026,,R+M,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),30909,15247346910.6,cumple minimo 10 000,
+F3,TOTAL 2021-2026,,R+M,Incoherente: codigo UE Ica pero nombre no,0,0.0,NO cumple minimo 10 000,
+F3,TOTAL 2021-2026,,R+M,META codigo (DEPARTAMENTO_META),124298,6713362249.52,cumple minimo 10 000,
+F3,TOTAL 2021-2026,,R+M,META codigo o nombre,124298,6713362249.52,cumple minimo 10 000,
+F3,TOTAL 2021-2026,,R+M,META nombre (DEPARTAMENTO_META_NOMBRE),124298,6713362249.52,cumple minimo 10 000,
+F3,TOTAL 2021-2026,,R+M,Solo META (UE fuera de Ica),36,0.0,NO cumple minimo 10 000,
+F3,TOTAL 2021-2026,,R+M,Solo UE (meta fuera de Ica),300,2777930.0,NO cumple minimo 10 000,
+F3,TOTAL 2021-2026,,R+M,UE codigo (DEPARTAMENTO_EJECUTORA),124562,6716140179.52,cumple minimo 10 000,
+F3,TOTAL 2021-2026,,R+M,UE fnEsIca (codigo o nombre) [especificacion],124562,6716140179.52,cumple minimo 10 000,
+F3,TOTAL 2021-2026,,R+M,UE nombre (DEPARTAMENTO_EJECUTORA_NOMBRE),124562,6716140179.52,cumple minimo 10 000,
+F3,TOTAL 2021-2026,,R+M,UE y META a la vez,124262,6713362249.52,cumple minimo 10 000,

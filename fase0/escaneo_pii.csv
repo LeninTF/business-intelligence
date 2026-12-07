@@ -1,0 +1,158 @@
+﻿dataset,columna,nombre_sospechoso,ica_valores,ica_dni_8_digitos,ica_correo,ica_telefono,ica_palabra_persona,nac_valores,nac_dni_8_digitos,nac_correo,nac_telefono,nac_palabra_persona,revision
+F1,ANO_EJE,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,NIVEL_GOBIERNO,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,NIVEL_GOBIERNO_NOMBRE,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,SECTOR,,136782,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,SECTOR_NOMBRE,,136782,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,PLIEGO,,136782,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,PLIEGO_NOMBRE,,136782,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,SEC_EJEC,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,EJECUTORA,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,EJECUTORA_NOMBRE,,376174,0,0,0,0,1200000,0,0,0,6530,con coincidencias: revisar a mano
+F1,DEPARTAMENTO_EJECUTORA,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,DEPARTAMENTO_EJECUTORA_NOMBRE,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,PROVINCIA_EJECUTORA,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,PROVINCIA_EJECUTORA_NOMBRE,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,DISTRITO_EJECUTORA,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,DISTRITO_EJECUTORA_NOMBRE,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,PROGRAMA_PPTO,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,PROGRAMA_PPTO_NOMBRE,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,TIPO_ACT_PROY,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,PRODUCTO_PROYECTO,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,PRODUCTO_PROYECTO_NOMBRE,,376174,0,0,5,44,1200000,0,0,0,152,con coincidencias: revisar a mano
+F1,ACTIVIDAD_ACCION_OBRA,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,ACTIVIDAD_ACCION_OBRA_NOMBRE,,376174,0,0,0,163,1200000,0,0,0,0,con coincidencias: revisar a mano
+F1,FUNCION,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,FUNCION_NOMBRE,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,DIVISION_FUNCIONAL,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,DIVISION_FUNCIONAL_NOMBRE,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,GRUPO_FUNCIONAL,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,GRUPO_FUNCIONAL_NOMBRE,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,SEC_FUNC,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,META,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,FINALIDAD,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,META_NOMBRE,,376143,0,0,8,193,1200000,0,0,74,17,con coincidencias: revisar a mano
+F1,DEPARTAMENTO_META,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,DEPARTAMENTO_META_NOMBRE,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,FUENTE_FINANCIAMIENTO,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,FUENTE_FINANCIAMIENTO_NOMBRE,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,RUBRO,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,RUBRO_NOMBRE,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,TIPO_RECURSO,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,TIPO_RECURSO_NOMBRE,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,CATEGORIA_GASTO,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,CATEGORIA_GASTO_NOMBRE,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,TIPO_TRANSACCION,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,TIPO_TRANSACCION_NOMBRE,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,GENERICA,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,GENERICA_NOMBRE,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,SUBGENERICA,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,SUBGENERICA_NOMBRE,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,SUBGENERICA_DET,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,SUBGENERICA_DET_NOMBRE,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,ESPECIFICA,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,ESPECIFICA_NOMBRE,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,ESPECIFICA_DET,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,ESPECIFICA_DET_NOMBRE,,376174,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F1,MONTO_PIA,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F1,MONTO_PIM,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F1,MONTO_CERTIFICADO_ANUAL,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F1,MONTO_COMPROMETIDO_ANUAL,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F1,MONTO_DEVENGADO_ENERO,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F1,MONTO_DEVENGADO_FEBRERO,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F1,MONTO_DEVENGADO_MARZO,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F1,MONTO_DEVENGADO_ABRIL,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F1,MONTO_DEVENGADO_MAYO,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F1,MONTO_DEVENGADO_JUNIO,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F1,MONTO_DEVENGADO_JULIO,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F1,MONTO_DEVENGADO_AGOSTO,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F1,MONTO_DEVENGADO_SEPTIEMBRE,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F1,MONTO_DEVENGADO_OCTUBRE,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F1,MONTO_DEVENGADO_NOVIEMBRE,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F1,MONTO_DEVENGADO_DICIEMBRE,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F1,MONTO_DEVENGADO_ANUAL,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F1,MONTO_GIRADO_ANUAL,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F2,ANO_DOC,,31617,0,0,0,0,1107018,0,0,0,0,sin coincidencias
+F2,NIVEL_GOBIERNO,,31617,0,0,0,0,1107018,0,0,0,0,sin coincidencias
+F2,NIVEL_GOBIERNO_NOMBRE,,31617,0,0,0,0,1107018,0,0,0,0,sin coincidencias
+F2,SECTOR,,4468,0,0,0,0,162009,0,0,0,0,sin coincidencias
+F2,SECTOR_NOMBRE,,4468,0,0,0,0,162009,0,0,0,0,sin coincidencias
+F2,PLIEGO,,4468,0,0,0,0,162009,0,0,0,0,sin coincidencias
+F2,PLIEGO_NOMBRE,,4468,0,0,0,0,162009,0,0,0,0,sin coincidencias
+F2,SEC_EJEC,,31617,0,0,0,0,1107018,0,0,0,0,sin coincidencias
+F2,EJECUTORA,,31617,0,0,0,0,1107018,0,0,0,0,sin coincidencias
+F2,EJECUTORA_NOMBRE,,31617,0,0,0,0,1107018,0,0,0,297,con coincidencias: revisar a mano
+F2,DEPARTAMENTO_EJECUTORA,,31617,0,0,0,0,1107018,0,0,0,0,sin coincidencias
+F2,DEPARTAMENTO_EJECUTORA_NOMBRE,,31617,0,0,0,0,1107018,0,0,0,0,sin coincidencias
+F2,PROVINCIA_EJECUTORA,,31617,0,0,0,0,1107018,0,0,0,0,sin coincidencias
+F2,PROVINCIA_EJECUTORA_NOMBRE,,31617,0,0,0,0,1107018,0,0,0,0,sin coincidencias
+F2,DISTRITO_EJECUTORA,,31617,0,0,0,0,1107018,0,0,0,0,sin coincidencias
+F2,DISTRITO_EJECUTORA_NOMBRE,,31617,0,0,0,0,1107018,0,0,0,0,sin coincidencias
+F2,FUENTE_FINANCIAMIENTO,,31617,0,0,0,0,1107018,0,0,0,0,sin coincidencias
+F2,FUENTE_FINANCIAMIENTO_NOMBRE,,31617,0,0,0,0,1107018,0,0,0,0,sin coincidencias
+F2,RUBRO,,31617,0,0,0,0,1107018,0,0,0,0,sin coincidencias
+F2,RUBRO_NOMBRE,,31617,0,0,0,0,1107018,0,0,0,0,sin coincidencias
+F2,TIPO_RECURSO,,31617,0,0,0,0,1107018,0,0,0,0,sin coincidencias
+F2,TIPO_RECURSO_NOMBRE,,31617,0,0,0,0,1107018,0,0,0,0,sin coincidencias
+F2,TIPO_TRANSACCION,,31617,0,0,0,0,1107018,0,0,0,0,sin coincidencias
+F2,TIPO_TRANSACCION_NOMBRE,,31617,0,0,0,0,1107018,0,0,0,0,sin coincidencias
+F2,GENERICA,,31617,0,0,0,0,1107018,0,0,0,0,sin coincidencias
+F2,GENERICA_NOMBRE,,31617,0,0,0,0,1107018,0,0,0,0,sin coincidencias
+F2,SUBGENERICA,,31617,0,0,0,0,1107018,0,0,0,0,sin coincidencias
+F2,SUBGENERICA_NOMBRE,,31617,0,0,0,0,1107018,0,0,0,0,sin coincidencias
+F2,SUBGENERICA_DET,,31617,0,0,0,0,1107018,0,0,0,0,sin coincidencias
+F2,SUBGENERICA_DET_NOMBRE,,31617,0,0,0,0,1107018,0,0,0,0,sin coincidencias
+F2,ESPECIFICA,,31617,0,0,0,0,1107018,0,0,0,0,sin coincidencias
+F2,ESPECIFICA_NOMBRE,,31617,0,0,0,0,1107018,0,0,0,0,sin coincidencias
+F2,ESPECIFICA_DET,,31617,0,0,0,0,1107018,0,0,0,0,sin coincidencias
+F2,ESPECIFICA_DET_NOMBRE,,31617,0,0,0,0,1107018,0,0,0,0,sin coincidencias
+F2,MONTO_PIA,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F2,MONTO_PIM,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F2,MONTO_RECAUDADO_ENERO,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F2,MONTO_RECAUDADO_FEBRERO,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F2,MONTO_RECAUDADO_MARZO,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F2,MONTO_RECAUDADO_ABRIL,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F2,MONTO_RECAUDADO_MAYO,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F2,MONTO_RECAUDADO_JUNIO,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F2,MONTO_RECAUDADO_JULIO,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F2,MONTO_RECAUDADO_AGOSTO,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F2,MONTO_RECAUDADO_SEPTIEMBRE,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F2,MONTO_RECAUDADO_OCTUBRE,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F2,MONTO_RECAUDADO_NOVIEMBRE,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F2,MONTO_RECAUDADO_DICIEMBRE,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F2,MONTO_RECAUDADO_ANUAL,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F3,ANO_EJE,,129844,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F3,NIVEL_GOBIERNO,,129844,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F3,NIVEL_GOBIERNO_NOMBRE,,129844,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F3,SECTOR,,10218,0,0,0,0,241791,0,0,0,0,sin coincidencias
+F3,SECTOR_NOMBRE,,10218,0,0,0,0,241791,0,0,0,0,sin coincidencias
+F3,PLIEGO,,10218,0,0,0,0,241791,0,0,0,0,sin coincidencias
+F3,PLIEGO_NOMBRE,,10218,0,0,0,0,241791,0,0,0,0,sin coincidencias
+F3,SEC_EJEC,,129844,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F3,EJECUTORA,,129844,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F3,EJECUTORA_NOMBRE,,129844,0,0,0,0,1200000,0,0,0,15,con coincidencias: revisar a mano
+F3,DEPARTAMENTO_EJECUTORA,,129844,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F3,DEPARTAMENTO_EJECUTORA_NOMBRE,,129838,0,0,0,0,1199920,0,0,0,0,sin coincidencias
+F3,PROVINCIA_EJECUTORA,,129844,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F3,PROVINCIA_EJECUTORA_NOMBRE,,129838,0,0,0,0,1199920,0,0,0,0,sin coincidencias
+F3,DISTRITO_EJECUTORA,,129844,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F3,DISTRITO_EJECUTORA_NOMBRE,,129838,0,0,0,0,1199920,0,0,0,15,con coincidencias: revisar a mano
+F3,TIPO_ACT_PROY,,129844,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F3,TIPO_ACT_PROY_NOMBRE,,129844,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F3,PRODUCTO_PROYECTO,,129844,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F3,PRODUCTO_PROYECTO_NOMBRE,,129797,0,0,4,29,1200000,0,0,2,440,con coincidencias: revisar a mano
+F3,FUNCION,,129844,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F3,FUNCION_NOMBRE,,129844,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F3,DEPARTAMENTO_META,,129844,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F3,DEPARTAMENTO_META_NOMBRE,,129838,0,0,0,0,1199875,0,0,0,0,sin coincidencias
+F3,FUENTE_FINANCIAMIENTO,,129844,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F3,FUENTE_FINANCIAMIENTO_NOMBRE,,129844,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F3,RUBRO,,129844,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F3,RUBRO_NOMBRE,,129844,0,0,0,0,1200000,0,0,0,0,sin coincidencias
+F3,COSTO_ACTUAL,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F3,MONTO_EJECUCION_HASTA_HACE_2_ANOS,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F3,MONTO_EJECUCION_ANO_ANTERIOR,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F3,MONTO_PIA,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F3,MONTO_PIM,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F3,MONTO_DEVENGADO_ANO_EJE,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)
+F3,MONTO_EJECUCION_TOTAL,,,,,,,,,,,,no escaneada: columna de montos (un importe de 8 cifras daría falso DNI)

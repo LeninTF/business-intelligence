@@ -1,0 +1,64 @@
+﻿seccion,ambito,indicador,valor,nota
+F1 TIPO_ACT_PROY (Ica R/M),2021,TIPO_ACT_PROY = 'ACTIVIDAD',43714,164 códigos PRODUCTO_PROYECTO distintos; devengado 1612237350.2
+F1 TIPO_ACT_PROY (Ica R/M),2021,TIPO_ACT_PROY = 'PROYECTO',7135,1619 códigos PRODUCTO_PROYECTO distintos; devengado 490474232.71
+F1 TIPO_ACT_PROY (Ica R/M),2022,TIPO_ACT_PROY = 'ACTIVIDAD',45976,171 códigos PRODUCTO_PROYECTO distintos; devengado 1740996462.83
+F1 TIPO_ACT_PROY (Ica R/M),2022,TIPO_ACT_PROY = 'PROYECTO',10149,2303 códigos PRODUCTO_PROYECTO distintos; devengado 991188510.07
+F1 TIPO_ACT_PROY (Ica R/M),2023,TIPO_ACT_PROY = 'ACTIVIDAD',48362,166 códigos PRODUCTO_PROYECTO distintos; devengado 2195942596.08
+F1 TIPO_ACT_PROY (Ica R/M),2023,TIPO_ACT_PROY = 'PROYECTO',9804,2498 códigos PRODUCTO_PROYECTO distintos; devengado 1119116806.75
+F1 TIPO_ACT_PROY (Ica R/M),2024,TIPO_ACT_PROY = 'ACTIVIDAD',47087,170 códigos PRODUCTO_PROYECTO distintos; devengado 2281037614.14
+F1 TIPO_ACT_PROY (Ica R/M),2024,TIPO_ACT_PROY = 'PROYECTO',10598,2711 códigos PRODUCTO_PROYECTO distintos; devengado 1280640387.82
+F1 TIPO_ACT_PROY (Ica R/M),2025,TIPO_ACT_PROY = 'ACTIVIDAD',47565,173 códigos PRODUCTO_PROYECTO distintos; devengado 2445797530.79
+F1 TIPO_ACT_PROY (Ica R/M),2025,TIPO_ACT_PROY = 'PROYECTO',9534,2455 códigos PRODUCTO_PROYECTO distintos; devengado 1198418656.15
+F1 TIPO_ACT_PROY (Ica R/M),2026,TIPO_ACT_PROY = 'ACTIVIDAD',45031,172 códigos PRODUCTO_PROYECTO distintos; devengado 2404247106.38
+F1 TIPO_ACT_PROY (Ica R/M),2026,TIPO_ACT_PROY = 'PROYECTO',8376,1935 códigos PRODUCTO_PROYECTO distintos; devengado 1608818359.2
+F3 TIPO_ACT_PROY (caché Ica),todos,'2' = 'PROYECTO',129844,
+F3 ANO_EJE dentro de cada archivo (UE Ica),2021-Seguimiento-PI.csv,ANO_EJE min–max (distintos),2005–2021 (17),18617 filas; 2170 del año del archivo; 16447 de años anteriores
+F3 ANO_EJE dentro de cada archivo (UE Ica),2022-Seguimiento-PI.csv,ANO_EJE min–max (distintos),2005–2022 (18),20276 filas; 2725 del año del archivo; 17551 de años anteriores
+F3 ANO_EJE dentro de cada archivo (UE Ica),2023-Seguimiento-PI.csv,ANO_EJE min–max (distintos),2005–2023 (19),21030 filas; 2952 del año del archivo; 18078 de años anteriores
+F3 ANO_EJE dentro de cada archivo (UE Ica),2024-Seguimiento-PI.csv,ANO_EJE min–max (distintos),2005–2024 (20),22159 filas; 3103 del año del archivo; 19056 de años anteriores
+F3 ANO_EJE dentro de cada archivo (UE Ica),2025-Seguimiento-PI.csv,ANO_EJE min–max (distintos),2005–2025 (21),21593 filas; 2772 del año del archivo; 18821 de años anteriores
+F3 ANO_EJE dentro de cada archivo (UE Ica),2026-Seguimiento-PI.csv,ANO_EJE min–max (distintos),2005–2026 (22),21273 filas; 2575 del año del archivo; 18698 de años anteriores
+largo del código CUI,F1 proyectos Ica R/M,largo 7,6200,códigos distintos
+largo del código CUI,F3 (UE Ica),largo 7,6433,códigos distintos
+emparejamiento CUI F1 -> F3,2021,CUI de proyectos Ica en F1,1619,
+emparejamiento CUI F1 -> F3,2021,% con pareja en F3 del mismo año (archivo),100.0,1619 CUI
+emparejamiento CUI F1 -> F3,2021,% con pareja en F3 de cualquier año,100.0,1619 CUI
+emparejamiento CUI F1 -> F3,2021,% con pareja mismo año y mismo SEC_EJEC,100.0,1619 CUI
+emparejamiento CUI F1 -> F3,2021,% con pareja mismo año y ANO_EJE = año,100.0,1619 CUI
+emparejamiento CUI F1 -> F3,2022,CUI de proyectos Ica en F1,2303,
+emparejamiento CUI F1 -> F3,2022,% con pareja en F3 del mismo año (archivo),100.0,2303 CUI
+emparejamiento CUI F1 -> F3,2022,% con pareja en F3 de cualquier año,100.0,2303 CUI
+emparejamiento CUI F1 -> F3,2022,% con pareja mismo año y mismo SEC_EJEC,100.0,2303 CUI
+emparejamiento CUI F1 -> F3,2022,% con pareja mismo año y ANO_EJE = año,100.0,2303 CUI
+emparejamiento CUI F1 -> F3,2023,CUI de proyectos Ica en F1,2498,
+emparejamiento CUI F1 -> F3,2023,% con pareja en F3 del mismo año (archivo),100.0,2498 CUI
+emparejamiento CUI F1 -> F3,2023,% con pareja en F3 de cualquier año,100.0,2498 CUI
+emparejamiento CUI F1 -> F3,2023,% con pareja mismo año y mismo SEC_EJEC,100.0,2498 CUI
+emparejamiento CUI F1 -> F3,2023,% con pareja mismo año y ANO_EJE = año,100.0,2498 CUI
+emparejamiento CUI F1 -> F3,2024,CUI de proyectos Ica en F1,2711,
+emparejamiento CUI F1 -> F3,2024,% con pareja en F3 del mismo año (archivo),100.0,2711 CUI
+emparejamiento CUI F1 -> F3,2024,% con pareja en F3 de cualquier año,100.0,2711 CUI
+emparejamiento CUI F1 -> F3,2024,% con pareja mismo año y mismo SEC_EJEC,100.0,2711 CUI
+emparejamiento CUI F1 -> F3,2024,% con pareja mismo año y ANO_EJE = año,100.0,2711 CUI
+emparejamiento CUI F1 -> F3,2025,CUI de proyectos Ica en F1,2455,
+emparejamiento CUI F1 -> F3,2025,% con pareja en F3 del mismo año (archivo),100.0,2455 CUI
+emparejamiento CUI F1 -> F3,2025,% con pareja en F3 de cualquier año,100.0,2455 CUI
+emparejamiento CUI F1 -> F3,2025,% con pareja mismo año y mismo SEC_EJEC,100.0,2455 CUI
+emparejamiento CUI F1 -> F3,2025,% con pareja mismo año y ANO_EJE = año,100.0,2455 CUI
+emparejamiento CUI F1 -> F3,2026,CUI de proyectos Ica en F1,1935,
+emparejamiento CUI F1 -> F3,2026,% con pareja en F3 del mismo año (archivo),100.0,1935 CUI
+emparejamiento CUI F1 -> F3,2026,% con pareja en F3 de cualquier año,100.0,1935 CUI
+emparejamiento CUI F1 -> F3,2026,% con pareja mismo año y mismo SEC_EJEC,100.0,1935 CUI
+emparejamiento CUI F1 -> F3,2026,% con pareja mismo año y ANO_EJE = año,100.0,1935 CUI
+identidad EJECUCION_TOTAL = HACE_2_ANOS + ANO_ANTERIOR + DEVENGADO_ANO_EJE,2021-Seguimiento-PI.csv,filas que cumplen / filas,18617 / 18617,sumas: total 2594905090.0 vs partes 2594905090.0
+identidad EJECUCION_TOTAL = HACE_2_ANOS + ANO_ANTERIOR + DEVENGADO_ANO_EJE,2022-Seguimiento-PI.csv,filas que cumplen / filas,20276 / 20276,sumas: total 3406856708.85 vs partes 3406856708.85
+identidad EJECUCION_TOTAL = HACE_2_ANOS + ANO_ANTERIOR + DEVENGADO_ANO_EJE,2023-Seguimiento-PI.csv,filas que cumplen / filas,21030 / 21030,sumas: total 3907516298.14 vs partes 3907516298.14
+identidad EJECUCION_TOTAL = HACE_2_ANOS + ANO_ANTERIOR + DEVENGADO_ANO_EJE,2024-Seguimiento-PI.csv,filas que cumplen / filas,22159 / 22159,sumas: total 4613216838.25 vs partes 4613216838.25
+identidad EJECUCION_TOTAL = HACE_2_ANOS + ANO_ANTERIOR + DEVENGADO_ANO_EJE,2025-Seguimiento-PI.csv,filas que cumplen / filas,21593 / 21593,sumas: total 4779540967.8 vs partes 4779540967.8
+identidad EJECUCION_TOTAL = HACE_2_ANOS + ANO_ANTERIOR + DEVENGADO_ANO_EJE,2026-Seguimiento-PI.csv,filas que cumplen / filas,21273 / 21273,sumas: total 5627086891.59 vs partes 5627086891.59
+"grano F3 por (ANO_EJE, CUI)",2021-Seguimiento-PI.csv,CUI-año / con varias filas / con varios COSTO_ACTUAL,5359 / 2147 / 0,COSTO_ACTUAL sumando filas 38692424653.0 vs una vez por CUI 17478311903.59
+"grano F3 por (ANO_EJE, CUI)",2022-Seguimiento-PI.csv,CUI-año / con varias filas / con varios COSTO_ACTUAL,6837 / 2239 / 0,COSTO_ACTUAL sumando filas 52821789717.46 vs una vez por CUI 24484682179.77
+"grano F3 por (ANO_EJE, CUI)",2023-Seguimiento-PI.csv,CUI-año / con varias filas / con varios COSTO_ACTUAL,7546 / 2186 / 0,COSTO_ACTUAL sumando filas 63107986263.83 vs una vez por CUI 32124664296.88
+"grano F3 por (ANO_EJE, CUI)",2024-Seguimiento-PI.csv,CUI-año / con varias filas / con varios COSTO_ACTUAL,8488 / 2210 / 0,COSTO_ACTUAL sumando filas 75798259980.46 vs una vez por CUI 38659329086.39
+"grano F3 por (ANO_EJE, CUI)",2025-Seguimiento-PI.csv,CUI-año / con varias filas / con varios COSTO_ACTUAL,8226 / 2057 / 0,COSTO_ACTUAL sumando filas 84634551748.62 vs una vez por CUI 44327409826.7
+"grano F3 por (ANO_EJE, CUI)",2026-Seguimiento-PI.csv,CUI-año / con varias filas / con varios COSTO_ACTUAL,7545 / 2173 / 0,COSTO_ACTUAL sumando filas 94541495966.26 vs una vez por CUI 47394114668.3

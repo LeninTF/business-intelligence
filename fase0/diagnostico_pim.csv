@@ -1,0 +1,187 @@
+﻿dataset,archivo,anio,indicador,valor,nota
+F1,(todos),,formato de meses,"12 columnas, una por mes (meses en columnas)","MONTO_DEVENGADO_ENERO, MONTO_DEVENGADO_FEBRERO, MONTO_DEVENGADO_MARZO, MONTO_DEVENGADO_ABRIL, MONTO_DEVENGADO_MAYO, MONTO_DEVENGADO_JUNIO, MONTO_DEVENGADO_JULIO, MONTO_DEVENGADO_AGOSTO, MONTO_DEVENGADO_SEPTIEMBRE, MONTO_DEVENGADO_OCTUBRE, MONTO_DEVENGADO_NOVIEMBRE, MONTO_DEVENGADO_DICIEMBRE"
+F1,(todos),,columnas de monto,"MONTO_PIA, MONTO_PIM, MONTO_CERTIFICADO_ANUAL, MONTO_COMPROMETIDO_ANUAL, MONTO_DEVENGADO_ENERO, MONTO_DEVENGADO_FEBRERO, MONTO_DEVENGADO_MARZO, MONTO_DEVENGADO_ABRIL, MONTO_DEVENGADO_MAYO, MONTO_DEVENGADO_JUNIO, MONTO_DEVENGADO_JULIO, MONTO_DEVENGADO_AGOSTO, MONTO_DEVENGADO_SEPTIEMBRE, MONTO_DEVENGADO_OCTUBRE, MONTO_DEVENGADO_NOVIEMBRE, MONTO_DEVENGADO_DICIEMBRE, MONTO_DEVENGADO_ANUAL, MONTO_GIRADO_ANUAL",
+F1,(todos),,columnas de detalle usadas para agrupar (ColsDetalle),55,"ANO_EJE, NIVEL_GOBIERNO, NIVEL_GOBIERNO_NOMBRE, SECTOR, SECTOR_NOMBRE, PLIEGO, PLIEGO_NOMBRE, SEC_EJEC, EJECUTORA, EJECUTORA_NOMBRE, DEPARTAMENTO_EJECUTORA, DEPARTAMENTO_EJECUTORA_NOMBRE, PROVINCIA_EJECUTORA, PROVINCIA_EJECUTORA_NOMBRE, DISTRITO_EJECUTORA, DISTRITO_EJECUTORA_NOMBRE, PROGRAMA_PPTO, PROGRAMA_PPTO_NOMBRE, TIPO_ACT_PROY, PRODUCTO_PROYECTO, PRODUCTO_PROYECTO_NOMBRE, ACTIVIDAD_ACCION_OBRA, ACTIVIDAD_ACCION_OBRA_NOMBRE, FUNCION, FUNCION_NOMBRE, DIVISION_FUNCIONAL, DIVISION_FUNCIONAL_NOMBRE, GRUPO_FUNCIONAL, GRUPO_FUNCIONAL_NOMBRE, SEC_FUNC, META, FINALIDAD, META_NOMBRE, DEPARTAMENTO_META, DEPARTAMENTO_META_NOMBRE, FUENTE_FINANCIAMIENTO, FUENTE_FINANCIAMIENTO_NOMBRE, RUBRO, RUBRO_NOMBRE, TIPO_RECURSO, TIPO_RECURSO_NOMBRE, CATEGORIA_GASTO, CATEGORIA_GASTO_NOMBRE, TIPO_TRANSACCION, TIPO_TRANSACCION_NOMBRE, GENERICA, GENERICA_NOMBRE, SUBGENERICA, SUBGENERICA_NOMBRE, SUBGENERICA_DET, SUBGENERICA_DET_NOMBRE, ESPECIFICA, ESPECIFICA_NOMBRE, ESPECIFICA_DET, ESPECIFICA_DET_NOMBRE"
+F1,2021-Gasto-Devengado.csv,2021,filas Ica R/M (filtro de la especificacion),50849,
+F1,2021-Gasto-Devengado.csv,2021,patron f0_DiagnosticoPIM,P0 · meses en columnas: PIM una vez por línea,"50846 líneas (Mes = null en el mapa, así que todas las líneas son P0)"
+F1,2021-Gasto-Devengado.csv,2021,lineas (grupos por ColsDetalle),50846,
+F1,2021-Gasto-Devengado.csv,2021,lineas con mas de una fila,3,Table.Group + fnUltimoNoCero las junta en una sola línea
+F1,2021-Gasto-Devengado.csv,2021,lineas con mas de un PIM distinto de cero,0,fnUltimoNoCero conservaría solo uno: se perdería PIM
+F1,2021-Gasto-Devengado.csv,2021,PIM suma de filas,2689961596.0,
+F1,2021-Gasto-Devengado.csv,2021,PIM tras fnUltimoNoCero por linea,2689961596.0,diferencia = 0.0
+F1,2021-Gasto-Devengado.csv,2021,duplicados exactos (Table.Distinct los borraria),0,
+F1,2021-Gasto-Devengado.csv,2021,PIA suma,1672163229.0,
+F1,2021-Gasto-Devengado.csv,2021,monto suma 12 meses,2102711582.91,
+F1,2021-Gasto-Devengado.csv,2021,MONTO_DEVENGADO_ANUAL suma,2102711582.91,
+F1,2021-Gasto-Devengado.csv,2021,filas donde suma 12 meses <> ANUAL,0,
+F1,2021-Gasto-Devengado.csv,2021,valores de monto no numericos,0,
+F1,2021-Gasto-Devengado.csv,2021,filas con PIM = 0 y monto > 0,16485,
+F1,2021-Gasto-Devengado.csv,2021,filas con PIM negativo,0,
+F1,2022-Gasto-Devengado.csv,2022,filas Ica R/M (filtro de la especificacion),56125,
+F1,2022-Gasto-Devengado.csv,2022,patron f0_DiagnosticoPIM,P0 · meses en columnas: PIM una vez por línea,"56123 líneas (Mes = null en el mapa, así que todas las líneas son P0)"
+F1,2022-Gasto-Devengado.csv,2022,lineas (grupos por ColsDetalle),56123,
+F1,2022-Gasto-Devengado.csv,2022,lineas con mas de una fila,2,Table.Group + fnUltimoNoCero las junta en una sola línea
+F1,2022-Gasto-Devengado.csv,2022,lineas con mas de un PIM distinto de cero,0,fnUltimoNoCero conservaría solo uno: se perdería PIM
+F1,2022-Gasto-Devengado.csv,2022,PIM suma de filas,3801643760.0,
+F1,2022-Gasto-Devengado.csv,2022,PIM tras fnUltimoNoCero por linea,3801643760.0,diferencia = 0.0
+F1,2022-Gasto-Devengado.csv,2022,duplicados exactos (Table.Distinct los borraria),0,
+F1,2022-Gasto-Devengado.csv,2022,PIA suma,2105027173.0,
+F1,2022-Gasto-Devengado.csv,2022,monto suma 12 meses,2732184972.9,
+F1,2022-Gasto-Devengado.csv,2022,MONTO_DEVENGADO_ANUAL suma,2732184972.9,
+F1,2022-Gasto-Devengado.csv,2022,filas donde suma 12 meses <> ANUAL,0,
+F1,2022-Gasto-Devengado.csv,2022,valores de monto no numericos,0,
+F1,2022-Gasto-Devengado.csv,2022,filas con PIM = 0 y monto > 0,18372,
+F1,2022-Gasto-Devengado.csv,2022,filas con PIM negativo,0,
+F1,2023-Gasto-Devengado.csv,2023,filas Ica R/M (filtro de la especificacion),58166,
+F1,2023-Gasto-Devengado.csv,2023,patron f0_DiagnosticoPIM,P0 · meses en columnas: PIM una vez por línea,"58164 líneas (Mes = null en el mapa, así que todas las líneas son P0)"
+F1,2023-Gasto-Devengado.csv,2023,lineas (grupos por ColsDetalle),58164,
+F1,2023-Gasto-Devengado.csv,2023,lineas con mas de una fila,2,Table.Group + fnUltimoNoCero las junta en una sola línea
+F1,2023-Gasto-Devengado.csv,2023,lineas con mas de un PIM distinto de cero,0,fnUltimoNoCero conservaría solo uno: se perdería PIM
+F1,2023-Gasto-Devengado.csv,2023,PIM suma de filas,4282259102.0,
+F1,2023-Gasto-Devengado.csv,2023,PIM tras fnUltimoNoCero por linea,4282259102.0,diferencia = 0.0
+F1,2023-Gasto-Devengado.csv,2023,duplicados exactos (Table.Distinct los borraria),0,
+F1,2023-Gasto-Devengado.csv,2023,PIA suma,2706222334.0,
+F1,2023-Gasto-Devengado.csv,2023,monto suma 12 meses,3315059402.83,
+F1,2023-Gasto-Devengado.csv,2023,MONTO_DEVENGADO_ANUAL suma,3315059402.83,
+F1,2023-Gasto-Devengado.csv,2023,filas donde suma 12 meses <> ANUAL,0,
+F1,2023-Gasto-Devengado.csv,2023,valores de monto no numericos,0,
+F1,2023-Gasto-Devengado.csv,2023,filas con PIM = 0 y monto > 0,18426,
+F1,2023-Gasto-Devengado.csv,2023,filas con PIM negativo,5,
+F1,2024-Gasto-Devengado.csv,2024,filas Ica R/M (filtro de la especificacion),57685,
+F1,2024-Gasto-Devengado.csv,2024,patron f0_DiagnosticoPIM,P0 · meses en columnas: PIM una vez por línea,"57683 líneas (Mes = null en el mapa, así que todas las líneas son P0)"
+F1,2024-Gasto-Devengado.csv,2024,lineas (grupos por ColsDetalle),57683,
+F1,2024-Gasto-Devengado.csv,2024,lineas con mas de una fila,2,Table.Group + fnUltimoNoCero las junta en una sola línea
+F1,2024-Gasto-Devengado.csv,2024,lineas con mas de un PIM distinto de cero,0,fnUltimoNoCero conservaría solo uno: se perdería PIM
+F1,2024-Gasto-Devengado.csv,2024,PIM suma de filas,4246564158.0,
+F1,2024-Gasto-Devengado.csv,2024,PIM tras fnUltimoNoCero por linea,4246564158.0,diferencia = 0.0
+F1,2024-Gasto-Devengado.csv,2024,duplicados exactos (Table.Distinct los borraria),0,
+F1,2024-Gasto-Devengado.csv,2024,PIA suma,2896651542.0,
+F1,2024-Gasto-Devengado.csv,2024,monto suma 12 meses,3561678001.96,
+F1,2024-Gasto-Devengado.csv,2024,MONTO_DEVENGADO_ANUAL suma,3561678001.96,
+F1,2024-Gasto-Devengado.csv,2024,filas donde suma 12 meses <> ANUAL,0,
+F1,2024-Gasto-Devengado.csv,2024,valores de monto no numericos,0,
+F1,2024-Gasto-Devengado.csv,2024,filas con PIM = 0 y monto > 0,18263,
+F1,2024-Gasto-Devengado.csv,2024,filas con PIM negativo,0,
+F1,2025-Gasto-Devengado-Mensual.csv,2025,filas Ica R/M (filtro de la especificacion),57099,
+F1,2025-Gasto-Devengado-Mensual.csv,2025,patron f0_DiagnosticoPIM,P0 · meses en columnas: PIM una vez por línea,"57096 líneas (Mes = null en el mapa, así que todas las líneas son P0)"
+F1,2025-Gasto-Devengado-Mensual.csv,2025,lineas (grupos por ColsDetalle),57096,
+F1,2025-Gasto-Devengado-Mensual.csv,2025,lineas con mas de una fila,3,Table.Group + fnUltimoNoCero las junta en una sola línea
+F1,2025-Gasto-Devengado-Mensual.csv,2025,lineas con mas de un PIM distinto de cero,0,fnUltimoNoCero conservaría solo uno: se perdería PIM
+F1,2025-Gasto-Devengado-Mensual.csv,2025,PIM suma de filas,4311099386.0,
+F1,2025-Gasto-Devengado-Mensual.csv,2025,PIM tras fnUltimoNoCero por linea,4311099386.0,diferencia = 0.0
+F1,2025-Gasto-Devengado-Mensual.csv,2025,duplicados exactos (Table.Distinct los borraria),0,
+F1,2025-Gasto-Devengado-Mensual.csv,2025,PIA suma,2969232139.0,
+F1,2025-Gasto-Devengado-Mensual.csv,2025,monto suma 12 meses,3644216186.94,
+F1,2025-Gasto-Devengado-Mensual.csv,2025,MONTO_DEVENGADO_ANUAL suma,3644216186.94,
+F1,2025-Gasto-Devengado-Mensual.csv,2025,filas donde suma 12 meses <> ANUAL,0,
+F1,2025-Gasto-Devengado-Mensual.csv,2025,valores de monto no numericos,0,
+F1,2025-Gasto-Devengado-Mensual.csv,2025,filas con PIM = 0 y monto > 0,18587,
+F1,2025-Gasto-Devengado-Mensual.csv,2025,filas con PIM negativo,2,
+F1,2026-Gasto-Devengado-Mensual.csv,2026,filas Ica R/M (filtro de la especificacion),53407,
+F1,2026-Gasto-Devengado-Mensual.csv,2026,patron f0_DiagnosticoPIM,P0 · meses en columnas: PIM una vez por línea,"53405 líneas (Mes = null en el mapa, así que todas las líneas son P0)"
+F1,2026-Gasto-Devengado-Mensual.csv,2026,lineas (grupos por ColsDetalle),53405,
+F1,2026-Gasto-Devengado-Mensual.csv,2026,lineas con mas de una fila,2,Table.Group + fnUltimoNoCero las junta en una sola línea
+F1,2026-Gasto-Devengado-Mensual.csv,2026,lineas con mas de un PIM distinto de cero,0,fnUltimoNoCero conservaría solo uno: se perdería PIM
+F1,2026-Gasto-Devengado-Mensual.csv,2026,PIM suma de filas,5166175799.0,
+F1,2026-Gasto-Devengado-Mensual.csv,2026,PIM tras fnUltimoNoCero por linea,5166175799.0,diferencia = 0.0
+F1,2026-Gasto-Devengado-Mensual.csv,2026,duplicados exactos (Table.Distinct los borraria),0,
+F1,2026-Gasto-Devengado-Mensual.csv,2026,PIA suma,3348835688.0,
+F1,2026-Gasto-Devengado-Mensual.csv,2026,monto suma 12 meses,4013065465.58,
+F1,2026-Gasto-Devengado-Mensual.csv,2026,MONTO_DEVENGADO_ANUAL suma,4013065465.58,
+F1,2026-Gasto-Devengado-Mensual.csv,2026,filas donde suma 12 meses <> ANUAL,0,
+F1,2026-Gasto-Devengado-Mensual.csv,2026,valores de monto no numericos,0,
+F1,2026-Gasto-Devengado-Mensual.csv,2026,filas con PIM = 0 y monto > 0,16013,
+F1,2026-Gasto-Devengado-Mensual.csv,2026,filas con PIM negativo,0,
+F2,(todos),,formato de meses,"12 columnas, una por mes (meses en columnas)","MONTO_RECAUDADO_ENERO, MONTO_RECAUDADO_FEBRERO, MONTO_RECAUDADO_MARZO, MONTO_RECAUDADO_ABRIL, MONTO_RECAUDADO_MAYO, MONTO_RECAUDADO_JUNIO, MONTO_RECAUDADO_JULIO, MONTO_RECAUDADO_AGOSTO, MONTO_RECAUDADO_SEPTIEMBRE, MONTO_RECAUDADO_OCTUBRE, MONTO_RECAUDADO_NOVIEMBRE, MONTO_RECAUDADO_DICIEMBRE"
+F2,(todos),,columnas de monto,"MONTO_PIA, MONTO_PIM, MONTO_RECAUDADO_ENERO, MONTO_RECAUDADO_FEBRERO, MONTO_RECAUDADO_MARZO, MONTO_RECAUDADO_ABRIL, MONTO_RECAUDADO_MAYO, MONTO_RECAUDADO_JUNIO, MONTO_RECAUDADO_JULIO, MONTO_RECAUDADO_AGOSTO, MONTO_RECAUDADO_SEPTIEMBRE, MONTO_RECAUDADO_OCTUBRE, MONTO_RECAUDADO_NOVIEMBRE, MONTO_RECAUDADO_DICIEMBRE, MONTO_RECAUDADO_ANUAL",
+F2,(todos),,columnas de detalle usadas para agrupar (ColsDetalle),34,"ANO_DOC, NIVEL_GOBIERNO, NIVEL_GOBIERNO_NOMBRE, SECTOR, SECTOR_NOMBRE, PLIEGO, PLIEGO_NOMBRE, SEC_EJEC, EJECUTORA, EJECUTORA_NOMBRE, DEPARTAMENTO_EJECUTORA, DEPARTAMENTO_EJECUTORA_NOMBRE, PROVINCIA_EJECUTORA, PROVINCIA_EJECUTORA_NOMBRE, DISTRITO_EJECUTORA, DISTRITO_EJECUTORA_NOMBRE, FUENTE_FINANCIAMIENTO, FUENTE_FINANCIAMIENTO_NOMBRE, RUBRO, RUBRO_NOMBRE, TIPO_RECURSO, TIPO_RECURSO_NOMBRE, TIPO_TRANSACCION, TIPO_TRANSACCION_NOMBRE, GENERICA, GENERICA_NOMBRE, SUBGENERICA, SUBGENERICA_NOMBRE, SUBGENERICA_DET, SUBGENERICA_DET_NOMBRE, ESPECIFICA, ESPECIFICA_NOMBRE, ESPECIFICA_DET, ESPECIFICA_DET_NOMBRE"
+F2,2021-Ingreso-Recaudado.csv,2021,filas Ica R/M (filtro de la especificacion),5133,
+F2,2021-Ingreso-Recaudado.csv,2021,patron f0_DiagnosticoPIM,P0 · meses en columnas: PIM una vez por línea,"5133 líneas (Mes = null en el mapa, así que todas las líneas son P0)"
+F2,2021-Ingreso-Recaudado.csv,2021,lineas (grupos por ColsDetalle),5133,
+F2,2021-Ingreso-Recaudado.csv,2021,lineas con mas de una fila,0,Table.Group + fnUltimoNoCero las junta en una sola línea
+F2,2021-Ingreso-Recaudado.csv,2021,lineas con mas de un PIM distinto de cero,0,fnUltimoNoCero conservaría solo uno: se perdería PIM
+F2,2021-Ingreso-Recaudado.csv,2021,PIM suma de filas,1613200878.0,
+F2,2021-Ingreso-Recaudado.csv,2021,PIM tras fnUltimoNoCero por linea,1613200878.0,diferencia = 0.0
+F2,2021-Ingreso-Recaudado.csv,2021,duplicados exactos (Table.Distinct los borraria),0,
+F2,2021-Ingreso-Recaudado.csv,2021,PIA suma,732042093.0,
+F2,2021-Ingreso-Recaudado.csv,2021,monto suma 12 meses,1629609828.5,
+F2,2021-Ingreso-Recaudado.csv,2021,MONTO_RECAUDADO_ANUAL suma,1629609828.5,
+F2,2021-Ingreso-Recaudado.csv,2021,filas donde suma 12 meses <> ANUAL,0,
+F2,2021-Ingreso-Recaudado.csv,2021,valores de monto no numericos,0,
+F2,2021-Ingreso-Recaudado.csv,2021,filas con PIM = 0 y monto > 0,2447,
+F2,2021-Ingreso-Recaudado.csv,2021,filas con PIM negativo,0,
+F2,2022-Ingreso-Recaudado.csv,2022,filas Ica R/M (filtro de la especificacion),4833,
+F2,2022-Ingreso-Recaudado.csv,2022,patron f0_DiagnosticoPIM,P0 · meses en columnas: PIM una vez por línea,"4833 líneas (Mes = null en el mapa, así que todas las líneas son P0)"
+F2,2022-Ingreso-Recaudado.csv,2022,lineas (grupos por ColsDetalle),4833,
+F2,2022-Ingreso-Recaudado.csv,2022,lineas con mas de una fila,0,Table.Group + fnUltimoNoCero las junta en una sola línea
+F2,2022-Ingreso-Recaudado.csv,2022,lineas con mas de un PIM distinto de cero,0,fnUltimoNoCero conservaría solo uno: se perdería PIM
+F2,2022-Ingreso-Recaudado.csv,2022,PIM suma de filas,2664512684.0,
+F2,2022-Ingreso-Recaudado.csv,2022,PIM tras fnUltimoNoCero por linea,2664512684.0,diferencia = 0.0
+F2,2022-Ingreso-Recaudado.csv,2022,duplicados exactos (Table.Distinct los borraria),0,
+F2,2022-Ingreso-Recaudado.csv,2022,PIA suma,1165960553.0,
+F2,2022-Ingreso-Recaudado.csv,2022,monto suma 12 meses,2744747332.61,
+F2,2022-Ingreso-Recaudado.csv,2022,MONTO_RECAUDADO_ANUAL suma,2744747332.61,
+F2,2022-Ingreso-Recaudado.csv,2022,filas donde suma 12 meses <> ANUAL,0,
+F2,2022-Ingreso-Recaudado.csv,2022,valores de monto no numericos,0,
+F2,2022-Ingreso-Recaudado.csv,2022,filas con PIM = 0 y monto > 0,2480,
+F2,2022-Ingreso-Recaudado.csv,2022,filas con PIM negativo,0,
+F2,2023-Ingreso-Recaudado.csv,2023,filas Ica R/M (filtro de la especificacion),4897,
+F2,2023-Ingreso-Recaudado.csv,2023,patron f0_DiagnosticoPIM,P0 · meses en columnas: PIM una vez por línea,"4897 líneas (Mes = null en el mapa, así que todas las líneas son P0)"
+F2,2023-Ingreso-Recaudado.csv,2023,lineas (grupos por ColsDetalle),4897,
+F2,2023-Ingreso-Recaudado.csv,2023,lineas con mas de una fila,0,Table.Group + fnUltimoNoCero las junta en una sola línea
+F2,2023-Ingreso-Recaudado.csv,2023,lineas con mas de un PIM distinto de cero,0,fnUltimoNoCero conservaría solo uno: se perdería PIM
+F2,2023-Ingreso-Recaudado.csv,2023,PIM suma de filas,2740596811.0,
+F2,2023-Ingreso-Recaudado.csv,2023,PIM tras fnUltimoNoCero por linea,2740596811.0,diferencia = 0.0
+F2,2023-Ingreso-Recaudado.csv,2023,duplicados exactos (Table.Distinct los borraria),0,
+F2,2023-Ingreso-Recaudado.csv,2023,PIA suma,1572980639.0,
+F2,2023-Ingreso-Recaudado.csv,2023,monto suma 12 meses,2796679319.3,
+F2,2023-Ingreso-Recaudado.csv,2023,MONTO_RECAUDADO_ANUAL suma,2796679319.3,
+F2,2023-Ingreso-Recaudado.csv,2023,filas donde suma 12 meses <> ANUAL,0,
+F2,2023-Ingreso-Recaudado.csv,2023,valores de monto no numericos,0,
+F2,2023-Ingreso-Recaudado.csv,2023,filas con PIM = 0 y monto > 0,2578,
+F2,2023-Ingreso-Recaudado.csv,2023,filas con PIM negativo,0,
+F2,2024-Ingreso-Recaudado.csv,2024,filas Ica R/M (filtro de la especificacion),4983,
+F2,2024-Ingreso-Recaudado.csv,2024,patron f0_DiagnosticoPIM,P0 · meses en columnas: PIM una vez por línea,"4983 líneas (Mes = null en el mapa, así que todas las líneas son P0)"
+F2,2024-Ingreso-Recaudado.csv,2024,lineas (grupos por ColsDetalle),4983,
+F2,2024-Ingreso-Recaudado.csv,2024,lineas con mas de una fila,0,Table.Group + fnUltimoNoCero las junta en una sola línea
+F2,2024-Ingreso-Recaudado.csv,2024,lineas con mas de un PIM distinto de cero,0,fnUltimoNoCero conservaría solo uno: se perdería PIM
+F2,2024-Ingreso-Recaudado.csv,2024,PIM suma de filas,2736466532.0,
+F2,2024-Ingreso-Recaudado.csv,2024,PIM tras fnUltimoNoCero por linea,2736466532.0,diferencia = 0.0
+F2,2024-Ingreso-Recaudado.csv,2024,duplicados exactos (Table.Distinct los borraria),0,
+F2,2024-Ingreso-Recaudado.csv,2024,PIA suma,1520335745.0,
+F2,2024-Ingreso-Recaudado.csv,2024,monto suma 12 meses,2746670939.67,
+F2,2024-Ingreso-Recaudado.csv,2024,MONTO_RECAUDADO_ANUAL suma,2746670939.67,
+F2,2024-Ingreso-Recaudado.csv,2024,filas donde suma 12 meses <> ANUAL,0,
+F2,2024-Ingreso-Recaudado.csv,2024,valores de monto no numericos,0,
+F2,2024-Ingreso-Recaudado.csv,2024,filas con PIM = 0 y monto > 0,2580,
+F2,2024-Ingreso-Recaudado.csv,2024,filas con PIM negativo,1,
+F2,2025-Ingreso-Recaudado-Mensual.csv,2025,filas Ica R/M (filtro de la especificacion),5615,
+F2,2025-Ingreso-Recaudado-Mensual.csv,2025,patron f0_DiagnosticoPIM,P0 · meses en columnas: PIM una vez por línea,"5615 líneas (Mes = null en el mapa, así que todas las líneas son P0)"
+F2,2025-Ingreso-Recaudado-Mensual.csv,2025,lineas (grupos por ColsDetalle),5615,
+F2,2025-Ingreso-Recaudado-Mensual.csv,2025,lineas con mas de una fila,0,Table.Group + fnUltimoNoCero las junta en una sola línea
+F2,2025-Ingreso-Recaudado-Mensual.csv,2025,lineas con mas de un PIM distinto de cero,0,fnUltimoNoCero conservaría solo uno: se perdería PIM
+F2,2025-Ingreso-Recaudado-Mensual.csv,2025,PIM suma de filas,2743855192.0,
+F2,2025-Ingreso-Recaudado-Mensual.csv,2025,PIM tras fnUltimoNoCero por linea,2743855192.0,diferencia = 0.0
+F2,2025-Ingreso-Recaudado-Mensual.csv,2025,duplicados exactos (Table.Distinct los borraria),0,
+F2,2025-Ingreso-Recaudado-Mensual.csv,2025,PIA suma,1650367941.0,
+F2,2025-Ingreso-Recaudado-Mensual.csv,2025,monto suma 12 meses,2582178265.89,
+F2,2025-Ingreso-Recaudado-Mensual.csv,2025,MONTO_RECAUDADO_ANUAL suma,2582178265.89,
+F2,2025-Ingreso-Recaudado-Mensual.csv,2025,filas donde suma 12 meses <> ANUAL,0,
+F2,2025-Ingreso-Recaudado-Mensual.csv,2025,valores de monto no numericos,0,
+F2,2025-Ingreso-Recaudado-Mensual.csv,2025,filas con PIM = 0 y monto > 0,2845,
+F2,2025-Ingreso-Recaudado-Mensual.csv,2025,filas con PIM negativo,0,
+F2,2026-Ingreso-Recaudado-Mensual.csv,2026,filas Ica R/M (filtro de la especificacion),5448,
+F2,2026-Ingreso-Recaudado-Mensual.csv,2026,patron f0_DiagnosticoPIM,P0 · meses en columnas: PIM una vez por línea,"5448 líneas (Mes = null en el mapa, así que todas las líneas son P0)"
+F2,2026-Ingreso-Recaudado-Mensual.csv,2026,lineas (grupos por ColsDetalle),5448,
+F2,2026-Ingreso-Recaudado-Mensual.csv,2026,lineas con mas de una fila,0,Table.Group + fnUltimoNoCero las junta en una sola línea
+F2,2026-Ingreso-Recaudado-Mensual.csv,2026,lineas con mas de un PIM distinto de cero,0,fnUltimoNoCero conservaría solo uno: se perdería PIM
+F2,2026-Ingreso-Recaudado-Mensual.csv,2026,PIM suma de filas,3261462222.0,
+F2,2026-Ingreso-Recaudado-Mensual.csv,2026,PIM tras fnUltimoNoCero por linea,3261462222.0,diferencia = 0.0
+F2,2026-Ingreso-Recaudado-Mensual.csv,2026,duplicados exactos (Table.Distinct los borraria),0,
+F2,2026-Ingreso-Recaudado-Mensual.csv,2026,PIA suma,1720280787.0,
+F2,2026-Ingreso-Recaudado-Mensual.csv,2026,monto suma 12 meses,2747461224.63,
+F2,2026-Ingreso-Recaudado-Mensual.csv,2026,MONTO_RECAUDADO_ANUAL suma,2747461224.63,
+F2,2026-Ingreso-Recaudado-Mensual.csv,2026,filas donde suma 12 meses <> ANUAL,0,
+F2,2026-Ingreso-Recaudado-Mensual.csv,2026,valores de monto no numericos,0,
+F2,2026-Ingreso-Recaudado-Mensual.csv,2026,filas con PIM = 0 y monto > 0,2808,
+F2,2026-Ingreso-Recaudado-Mensual.csv,2026,filas con PIM negativo,0,
