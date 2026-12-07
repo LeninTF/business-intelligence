@@ -1,0 +1,10 @@
+EVALUATE
+SUMMARIZECOLUMNS (
+    brz_Proyectos_PI[Anio],
+    "filas",                                    COUNTROWS ( brz_Proyectos_PI ),
+    "CUI distintos",                            DISTINCTCOUNT ( brz_Proyectos_PI[CUI] ),
+    "Ejecución total (suma EJECUCION_TOTAL)",   SUM ( brz_Proyectos_PI[EJECUCION_TOTAL] ),
+    "PIM (suma)",                               SUM ( brz_Proyectos_PI[PIM] ),
+    "Devengado del año (suma DEVENGADO_ANIO)",  SUM ( brz_Proyectos_PI[DEVENGADO_ANIO] )
+)
+ORDER BY brz_Proyectos_PI[Anio]

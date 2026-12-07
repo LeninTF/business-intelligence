@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "brz_Gasto_Ica",
+          "nodeLineageTag": "769dbc17-ad53-500f-acf6-556530df29b0",
+          "size": {
+            "height": 1000,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 284,
+            "y": 0
+          },
+          "nodeIndex": "brz_Ingreso_Ica",
+          "nodeLineageTag": "0740f64c-3e01-59d4-9f63-b51579f60fcf",
+          "size": {
+            "height": 574.03052199306228,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 568,
+            "y": 14
+          },
+          "nodeIndex": "brz_Proyectos_PI",
+          "nodeLineageTag": "1c47f684-686d-5c61-801d-8acd1aa371e1",
+          "size": {
+            "height": 284.68399832515,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852,
+            "y": 26
+          },
+          "nodeIndex": "qa_Calidad",
+          "nodeLineageTag": "88216b02-6ae0-5bb3-bf1e-12930dbb2ba6",
+          "size": {
+            "height": 270.54933035582235,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136,
+            "y": 38
+          },
+          "nodeIndex": "qa_Calidad_Resumen",
+          "nodeLineageTag": "f023856d-ae1c-58f5-b295-aa2af2fe654f",
+          "size": {
+            "height": 250.77732979753898,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420,
+            "y": 26
+          },
+          "nodeIndex": "qa_PII",
+          "nodeLineageTag": "3d34d6ea-ea9c-5013-a206-457c71908701",
+          "size": {
+            "height": 264.91199776686676,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 79.553182037699884,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

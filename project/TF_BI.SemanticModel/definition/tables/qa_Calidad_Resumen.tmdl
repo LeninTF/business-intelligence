@@ -55,7 +55,7 @@ table qa_Calidad_Resumen
 
 	partition qa_Calidad_Resumen = m
 		mode: import
-		queryGroup: '04_Calidad'
+		queryGroup: 04_Calidad
 		source =
 				// qa_Calidad_Resumen (CARGA: sí) — el formato que pide la guía (Fuente · Iniciales · Eliminados + motivo · Finales)
 				let
@@ -78,3 +78,4 @@ table qa_Calidad_Resumen
 				    Tipado
 
 	annotation PBI_ResultType = Table
+
