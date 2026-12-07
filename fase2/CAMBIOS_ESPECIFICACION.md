@@ -17,6 +17,7 @@ Un solo comando regenera todo el modelo: `python scripts/fase1/generar_tmdl.py`,
 | Dim_Proyecto | Las claves son **solo los CUI del gasto** (`brz_Gasto_Ica[CUI_KEY]`, incluido `SIN_CUI`), sin unirlas con las de F3. Las filas de F3 se toman por CUI, sin filtrar por UE. `DevengadoAcumulado` = **suma** de `EJECUCION_TOTAL` del último archivo del CUI (antes `DEV_ACUM_ANT + DEVENGADO_ANIO`). | D4. Así salen los CUI de UE del Gobierno Nacional que traía F3. Como el costo es del proyecto completo, el acumulado también: si otra UE ejecuta parte del mismo CUI, su ejecución se suma. Resultado: 6 074 CUI, todos con datos en F3. |
 | Dim_FuenteRubro | Grupo nuevo **"FONCOR"** (rubro 15). Columna nueva **EsTransferencia** (rubros 07, 15 y 18). | D5 (pregunta P5). |
 | Dim_ClasificadorFuncional, Dim_FuenteRubro | Se mantienen los códigos de la §3.4; se comprobaron en `fase0/codigos_*.csv`. | Ya no hace falta "verificar los códigos en los datos". |
+| Dim_ClasificadorFuncional, Dim_Proyecto | La llave se arma con `DISTINCT(SELECTCOLUMNS(brz_Gasto_Ica, "Llave", brz_Gasto_Ica[Llave]))` y no con `DISTINCT(brz_Gasto_Ica[Llave])`, como en las demás dimensiones. | Con `DISTINCT(columna)`, Power BI nombra la columna "brz_Gasto_Ica[Llave]" y la relación no carga: error *"Relationship … uses an invalid column ID"*, que vio el equipo al abrir el `.pbip`. Corregido en el commit `ba9d912`. |
 | Hechos | Todas sus columnas están ocultas; los visuales usan medidas. | Pedido en T2. |
 | Tipos | Los montos son decimales (`double`), no "decimal fijo". | Igual que las `brz_*` (Iteración 2). |
 | Jerarquías | **No se crearon** (Año → Trimestre → Mes; Departamento → Provincia → Distrito; Función → División → Grupo). | No las pedía esta iteración. Se arman en minutos al hacer el tablero (Iteración 4). |
@@ -67,11 +68,11 @@ Son las 10 de la §3.1, sin cambios. No hay ninguna ambigua, así que ninguna qu
 - Los resultados están en `fase2/totales_esperados_modelo.csv`.
 - **Avance 2021–2025 = Fase 0** (78,2 %; 71,9 %; 77,4 %; 83,9 %; 84,5 %). En 2026 el avance es **62,4 %**, no el 77,7 % del reporte de la Fase 0, porque la Fase 0 llegaba a noviembre y el corte ahora es setiembre.
 
-**Por verificar en Power BI:**
-1. Que el TMDL de las tablas calculadas, las medidas y las relaciones cargue sin errores.
-2. Que las consultas de `fase2/consultas_validacion_modelo.dax` den los valores del CSV.
-3. Que la vista de modelo muestre las 10 relaciones como 1 → \* con filtro en una sola dirección.
-4. Que Dim_Calendario figure como tabla de fechas.
+**Verificado en Power BI por el equipo, después de la corrección de `ba9d912`:**
+1. El TMDL de las tablas calculadas, las medidas y las relaciones carga sin errores.
+2. Las consultas de `fase2/consultas_validacion_modelo.dax` dan los valores del CSV.
+
+**Nota sobre la prueba 5:** la fila de control `_Fecha Corte` sale como **46266**, que es el número de serie de la fecha 2026-09-01. Sale como número porque la consulta junta todas las filas en una sola columna y las demás filas son montos. La etiqueta de esa fila ya lo aclara (commit `7bfde09`).
 
 ## 5. Pendientes
 
