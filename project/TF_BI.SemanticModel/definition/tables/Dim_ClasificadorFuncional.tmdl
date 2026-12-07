@@ -1,0 +1,80 @@
+/// Clasificador funcional del MEF (función → división → grupo). Solo filtra el gasto.
+table Dim_ClasificadorFuncional
+	lineageTag: f8b2c409-2ae7-5b4b-a187-efcefbb88b3b
+
+	column ClasifFuncKey
+		dataType: string
+		isHidden
+		lineageTag: 9f5f1e18-693b-5dfd-95eb-b1af8198f813
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [ClasifFuncKey]
+
+		annotation SummarizationSetBy = Automatic
+
+	column FUNCION
+		dataType: string
+		lineageTag: 51320174-340e-518c-afc4-0de307c0f0eb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [FUNCION]
+
+		annotation SummarizationSetBy = Automatic
+
+	column FUNCION_NOMBRE
+		dataType: string
+		lineageTag: a2a367a7-9916-5814-9013-e989fb05adee
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [FUNCION_NOMBRE]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIVISION_NOMBRE
+		dataType: string
+		lineageTag: 7c1c99f6-9764-5dbf-998c-412ddfb006cc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DIVISION_NOMBRE]
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_NOMBRE
+		dataType: string
+		lineageTag: 14aff611-25c4-5c36-b2d6-6243a3cfe26a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [GRUPO_NOMBRE]
+
+		annotation SummarizationSetBy = Automatic
+
+	column EsFuncionSocial
+		dataType: boolean
+		lineageTag: a7331f99-986c-526c-9dd4-89071aa53855
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [EsFuncionSocial]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_ClasificadorFuncional = calculated
+		mode: import
+		source =
+				VAR Claves = DISTINCT ( brz_Gasto_Ica[ClasifFuncKey] )
+				VAR ConAtributos =
+				    GENERATE (
+				        Claves,
+				        VAR k = [ClasifFuncKey]
+				        VAR G = TOPN ( 1, FILTER ( brz_Gasto_Ica, brz_Gasto_Ica[ClasifFuncKey] = k ), brz_Gasto_Ica[Anio], DESC )
+				        RETURN
+				            ROW (
+				                "FUNCION",         MAXX ( G, brz_Gasto_Ica[FUNCION] ),
+				                "FUNCION_NOMBRE",  MAXX ( G, brz_Gasto_Ica[FUNCION_NOMBRE] ),
+				                "DIVISION_NOMBRE", MAXX ( G, brz_Gasto_Ica[DIVISION_FUNCIONAL_NOMBRE] ),
+				                "GRUPO_NOMBRE",    MAXX ( G, brz_Gasto_Ica[GRUPO_FUNCIONAL_NOMBRE] )
+				            )
+				    )
+				RETURN
+				    -- Funciones sociales (KPI K4), códigos verificados en fase0/codigos_funcion.csv:
+				    -- 18 Saneamiento · 20 Salud · 22 Educación · 23 Protección social
+				    ADDCOLUMNS ( ConAtributos, "EsFuncionSocial", [FUNCION] IN { "18", "20", "22", "23" } )

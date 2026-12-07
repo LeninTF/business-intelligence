@@ -1,0 +1,70 @@
+/// Hecho del ingreso (F2). Grano: UE × fuente/rubro × mes. El recaudado puede ser negativo (devoluciones).
+table Fact_IngresoRecaudado
+	lineageTag: f2871b8c-42b9-59ab-b87c-256639b27954
+
+	column Fecha
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: c7a84af1-66b7-5c4d-ac94-ad864a3fd584
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Fecha]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column SEC_EJEC
+		dataType: string
+		isHidden
+		lineageTag: fa93e636-1671-5b34-8077-cd613f5d8224
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [SEC_EJEC]
+
+		annotation SummarizationSetBy = Automatic
+
+	column UBIGEO
+		dataType: string
+		isHidden
+		lineageTag: 2e4809ac-ae2b-5e99-ae6c-5a08ec94d423
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [UBIGEO]
+
+		annotation SummarizationSetBy = Automatic
+
+	column FuenteRubroKey
+		dataType: string
+		isHidden
+		lineageTag: 0c28ffd2-382b-5cf3-9356-7456abc425ec
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [FuenteRubroKey]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Recaudado
+		dataType: double
+		isHidden
+		lineageTag: 64345960-ace3-5057-a3b9-19fd112c6ad5
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Recaudado]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Fact_IngresoRecaudado = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS (
+				    brz_Ingreso_Ica,
+				    "Fecha",          brz_Ingreso_Ica[Fecha],
+				    "SEC_EJEC",       brz_Ingreso_Ica[SEC_EJEC],
+				    "UBIGEO",         brz_Ingreso_Ica[UBIGEO],
+				    "FuenteRubroKey", brz_Ingreso_Ica[FuenteRubroKey],
+				    "Recaudado",      brz_Ingreso_Ica[Recaudado]
+				)

@@ -1,0 +1,388 @@
+/// Tabla vacía que solo guarda las medidas (§4).
+table _Medidas
+	lineageTag: efea31a3-268d-5a64-8d39-9fc16adf5638
+
+	/// Primer día del último mes cerrado que se cargó (2026-09-01). Es el corte común de gasto e ingreso.
+	measure '_Fecha Corte' =
+			CALCULATE (
+			    MAX ( Fact_GastoDevengado[Fecha] ),
+			    REMOVEFILTERS (),
+			    Fact_GastoDevengado[TipoRegistro] = "Ejecución"
+			)
+		formatString: yyyy-mm-dd
+		displayFolder: Auxiliares
+		isHidden
+		lineageTag: 78411644-83c7-5b35-b1bd-44eb19dff264
+
+	/// Numerador del avance: el acumulado del año (YTD) si hay un solo año en contexto; con varios años, el devengado total del rango.
+	measure '_Devengado Acumulado Periodo' =
+			IF (
+			    HASONEVALUE ( Dim_Calendario[Año] ),
+			    [Devengado YTD],
+			    [Devengado Total]
+			)
+		formatString: \S\/\ #,##0
+		displayFolder: Auxiliares
+		isHidden
+		lineageTag: fa29a3af-0d50-5bd6-87ce-f6911bcc6877
+
+	/// Gasto devengado (F1). Suma simple; las filas de "Marco anual" no tienen devengado.
+	measure 'Devengado Total' =
+			SUM ( Fact_GastoDevengado[Devengado] )
+		formatString: \S\/\ #,##0
+		displayFolder: Base
+		lineageTag: cd3363a4-13d2-5362-a9df-1ea2809c1772
+
+	/// Presupuesto institucional modificado (PIM) del año. Semiaditivo: cada mes muestra el PIM anual completo y varios años se suman sin repetirse.
+	measure 'PIM Vigente' =
+			VAR AniosVisibles = VALUES ( Dim_Calendario[Año] )
+			RETURN
+			    CALCULATE (
+			        SUM ( Fact_GastoDevengado[PIM_Anual] ),
+			        REMOVEFILTERS ( Dim_Calendario ),
+			        AniosVisibles
+			    )
+		formatString: \S\/\ #,##0
+		displayFolder: Base
+		lineageTag: 9e7dfa24-cd67-5583-99a8-fe9138ffcd32
+
+	/// Presupuesto institucional de apertura (PIA) del año. Misma lógica semiaditiva que el PIM.
+	measure 'PIA Inicial' =
+			VAR AniosVisibles = VALUES ( Dim_Calendario[Año] )
+			RETURN
+			    CALCULATE (
+			        SUM ( Fact_GastoDevengado[PIA_Anual] ),
+			        REMOVEFILTERS ( Dim_Calendario ),
+			        AniosVisibles
+			    )
+		formatString: \S\/\ #,##0
+		displayFolder: Base
+		lineageTag: e76e86a0-05ed-55d4-a418-0fd68ef1870d
+
+	/// KPI K1. Avance de ejecución: devengado acumulado del periodo / PIM del año.
+	measure '% Avance Ejecución' =
+			DIVIDE ( [_Devengado Acumulado Periodo], [PIM Vigente] )
+		formatString: 0.0 %
+		displayFolder: Base
+		lineageTag: 16a2310d-d868-55f2-83af-d8a97dbf3892
+
+	/// Base del KPI K2. PIM que aún no se devenga en el periodo. En blanco para meses posteriores al corte.
+	measure 'Saldo Presupuestal' =
+			VAR PIM      = [PIM Vigente]
+			VAR FinCorte = EOMONTH ( [_Fecha Corte], 0 )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( PIM ) && MIN ( Dim_Calendario[Fecha] ) <= FinCorte,
+			        PIM - [_Devengado Acumulado Periodo]
+			    )
+		formatString: \S\/\ #,##0
+		displayFolder: Base
+		lineageTag: 44b5b765-ba4c-52d6-937f-741680ea8561
+
+	/// Devengado acumulado del año hasta la última fecha del contexto. En blanco después del corte.
+	measure 'Devengado YTD' =
+			VAR FinCorte = EOMONTH ( [_Fecha Corte], 0 )
+			RETURN
+			    IF (
+			        MIN ( Dim_Calendario[Fecha] ) <= FinCorte,
+			        CALCULATE ( [Devengado Total], DATESYTD ( Dim_Calendario[Fecha] ) )
+			    )
+		formatString: \S\/\ #,##0
+		displayFolder: Tiempo
+		lineageTag: 0fe2f842-6e46-5d25-b466-571b8927a30e
+
+	/// Devengado del mismo periodo del año anterior (un mes → el mismo mes; un año → el año anterior completo).
+	measure 'Devengado PY (Año Anterior)' =
+			CALCULATE ( [Devengado Total], SAMEPERIODLASTYEAR ( Dim_Calendario[Fecha] ) )
+		formatString: \S\/\ #,##0
+		displayFolder: Tiempo
+		lineageTag: 5c64cdb5-f7c7-5032-bfb8-f39c5ee77339
+
+	/// Devengado acumulado del año anterior hasta el MISMO MES del año actual, limitado al corte (compara enero–setiembre con enero–setiembre).
+	measure 'Devengado SPLY YTD' =
+			VAR FechaCorte     = EOMONTH ( [_Fecha Corte], 0 )
+			VAR InicioContexto = MIN ( Dim_Calendario[Fecha] )
+			VAR FinContexto    = MIN ( MAX ( Dim_Calendario[Fecha] ), FechaCorte )
+			VAR FinPY          = EOMONTH ( FinContexto, -12 )
+			VAR InicioPY       = DATE ( YEAR ( FinPY ), 1, 1 )
+			RETURN
+			    IF (
+			        InicioContexto <= FechaCorte,
+			        CALCULATE ( [Devengado Total], DATESBETWEEN ( Dim_Calendario[Fecha], InicioPY, FinPY ) )
+			    )
+		formatString: \S\/\ #,##0
+		displayFolder: Tiempo
+		lineageTag: 5394d29a-3506-5151-802d-cb13c8aec6fb
+
+	/// KPI K6. Variación interanual del devengado acumulado (YTD contra el mismo periodo del año anterior). Solo con un año en contexto.
+	measure 'Variación Interanual % (YoY)' =
+			VAR Actual   = [Devengado YTD]
+			VAR Anterior = [Devengado SPLY YTD]
+			RETURN
+			    IF (
+			        HASONEVALUE ( Dim_Calendario[Año] ) && NOT ISBLANK ( Actual ) && NOT ISBLANK ( Anterior ),
+			        DIVIDE ( Actual - Anterior, Anterior )
+			    )
+		formatString: 0.0 %
+		displayFolder: Tiempo
+		lineageTag: afc14a1f-0fe3-53db-9479-aecdad52eb2e
+
+	/// Promedio del devengado de los últimos 3 meses. Solo da valor si los 3 meses tienen datos (no promedia meses abiertos).
+	measure 'Promedio Móvil 3 Meses' =
+			VAR FinPeriodo    = MAX ( Dim_Calendario[Fecha] )
+			VAR Ventana       = DATESINPERIOD ( Dim_Calendario[Fecha], FinPeriodo, -3, MONTH )
+			VAR Total3M       = CALCULATE ( [Devengado Total], Ventana )
+			VAR MesesConDatos =
+			    CALCULATE (
+			        DISTINCTCOUNT ( Fact_GastoDevengado[Fecha] ),
+			        Ventana,
+			        Fact_GastoDevengado[TipoRegistro] = "Ejecución"
+			    )
+			RETURN
+			    IF ( MesesConDatos = 3, DIVIDE ( Total3M, 3 ) )
+		formatString: \S\/\ #,##0
+		displayFolder: Tiempo
+		lineageTag: 731f9233-1c43-573b-8d0c-2e09379a533c
+
+	/// Ingreso recaudado (F2). Responde a Calendario, Entidad, Ubigeo y Fuente/Rubro.
+	measure 'Recaudación Total' =
+			SUM ( Fact_IngresoRecaudado[Recaudado] )
+		formatString: \S\/\ #,##0
+		displayFolder: Cruce
+		lineageTag: 64029515-2be0-5924-9ae4-a46ca6b2640a
+
+	/// Recaudación / devengado del mismo contexto. Queda en blanco si se filtra Función o Proyecto (el ingreso no tiene esas dimensiones).
+	measure 'Ratio Cobertura Ingreso/Gasto' =
+			IF (
+			    ISFILTERED ( Dim_ClasificadorFuncional ) || ISFILTERED ( Dim_Proyecto ),
+			    BLANK (),
+			    DIVIDE ( [Recaudación Total], [Devengado Total] )
+			)
+		formatString: 0.0 %
+		displayFolder: Cruce
+		lineageTag: 53c9d4fc-baad-5423-8de8-cb4099eb2321
+
+	/// KPI K7. Devengado acumulado de proyectos de inversión (CUI) / PIM de proyectos.
+	measure '% Ejecución Proyectos de Inversión' =
+			VAR DevProyectos = CALCULATE ( [_Devengado Acumulado Periodo], KEEPFILTERS ( Dim_Proyecto[EsProyecto] = TRUE () ) )
+			VAR PIMProyectos = CALCULATE ( [PIM Vigente],                 KEEPFILTERS ( Dim_Proyecto[EsProyecto] = TRUE () ) )
+			RETURN
+			    DIVIDE ( DevProyectos, PIMProyectos )
+		formatString: 0.0 %
+		displayFolder: Cruce
+		lineageTag: ced0641c-cddc-565d-b686-5136b744f0dd
+
+	/// Meta K1. ≥ 40 % a junio y ≥ 90 % al cierre; entre esos puntos la meta crece en línea recta según el último mes del contexto (limitado al corte). Con varios años: 90 %.
+	measure 'Meta K1' =
+			VAR FinCorte = EOMONTH ( [_Fecha Corte], 0 )
+			VAR Mes      = MONTH ( MIN ( MAX ( Dim_Calendario[Fecha] ), FinCorte ) )
+			RETURN
+			    IF (
+			        HASONEVALUE ( Dim_Calendario[Año] ),
+			        IF ( Mes <= 6, 0.40 * Mes / 6, 0.40 + 0.50 * ( Mes - 6 ) / 6 ),
+			        0.90
+			    )
+		formatString: 0.0 %
+		displayFolder: KPI
+		lineageTag: 20b179b0-3feb-5d3a-ac80-afc7a571f0cc
+
+	/// Estado K1 (avance de ejecución): 1 cumple · 0 alerta · −1 no cumple.
+	measure 'Estado K1' =
+			VAR Valor = [% Avance Ejecución]
+			VAR Meta  = [Meta K1]
+			RETURN
+			    IF ( NOT ISBLANK ( Valor ), IF ( Valor >= Meta, 1, IF ( Valor >= Meta - 0.05, 0, -1 ) ) )
+		formatString: 0
+		displayFolder: KPI
+		lineageTag: 9caa4718-60e5-5175-b29f-47eabfd0d411
+
+	/// KPI K2. Saldo no ejecutado sobre el PIM.
+	measure '% Saldo No Ejecutado' =
+			DIVIDE ( [Saldo Presupuestal], [PIM Vigente] )
+		formatString: 0.0 %
+		displayFolder: KPI
+		lineageTag: 31d6f3ec-e9ef-5ad5-8cba-c6198d90d1b9
+
+	/// Meta K2. ≤ 10 % al cierre; durante el año = 1 − Meta K1 (el saldo es el complemento del avance).
+	measure 'Meta K2' =
+			1 - [Meta K1]
+		formatString: 0.0 %
+		displayFolder: KPI
+		lineageTag: 3aa6c96c-072d-588c-a8a8-f678d10f3f3e
+
+	/// Estado K2 (saldo no ejecutado): 1 cumple · 0 alerta · −1 no cumple. Menos es mejor.
+	measure 'Estado K2' =
+			VAR Valor = [% Saldo No Ejecutado]
+			VAR Meta  = [Meta K2]
+			RETURN
+			    IF ( NOT ISBLANK ( Valor ), IF ( Valor <= Meta, 1, IF ( Valor <= Meta + 0.05, 0, -1 ) ) )
+		formatString: 0
+		displayFolder: KPI
+		lineageTag: d850cfb2-c35b-59f8-9b15-b11abaea54ed
+
+	/// KPI K3. Porcentaje de unidades ejecutoras (con PIM) cuyo avance es menor a 70 %.
+	measure '% UE con Avance Bajo' =
+			VAR UEsConPIM = FILTER ( VALUES ( Dim_Entidad_UE[SEC_EJEC] ), [PIM Vigente] > 0 )
+			VAR UEsBajas  = FILTER ( UEsConPIM, [% Avance Ejecución] < 0.70 )
+			RETURN
+			    DIVIDE ( COUNTROWS ( UEsBajas ), COUNTROWS ( UEsConPIM ) )
+		formatString: 0.0 %
+		displayFolder: KPI
+		lineageTag: f4780690-2da9-5117-9f5c-4c536a609289
+
+	/// Meta K3: como máximo 20 % de las unidades ejecutoras con avance < 70 %.
+	measure 'Meta K3' =
+			0.20
+		formatString: 0.0 %
+		displayFolder: KPI
+		lineageTag: 94e7ba30-530c-5c3b-b5d6-dba3e1e01ee9
+
+	/// Estado K3 (UE con avance bajo): 1 cumple · 0 alerta · −1 no cumple. Menos es mejor.
+	measure 'Estado K3' =
+			VAR Valor = [% UE con Avance Bajo]
+			VAR Meta  = [Meta K3]
+			RETURN
+			    IF ( NOT ISBLANK ( Valor ), IF ( Valor <= Meta, 1, IF ( Valor <= Meta + 0.05, 0, -1 ) ) )
+		formatString: 0
+		displayFolder: KPI
+		lineageTag: 1d6ce31b-d94a-56ea-959f-5709409204b2
+
+	/// KPI K4. Participación del gasto en funciones sociales (saneamiento, salud, educación y protección social).
+	measure '% Gasto Social' =
+			DIVIDE (
+			    CALCULATE ( [Devengado Total], Dim_ClasificadorFuncional[EsFuncionSocial] = TRUE () ),
+			    [Devengado Total]
+			)
+		formatString: 0.0 %
+		displayFolder: KPI
+		lineageTag: dc27a17b-2ba5-5042-9340-26c4e59fb3d5
+
+	/// Meta K4 (decisión D7): al menos 45 % del devengado en funciones sociales.
+	measure 'Meta K4' =
+			0.45
+		formatString: 0.0 %
+		displayFolder: KPI
+		lineageTag: 6902a7fa-14e1-5713-9eab-fa57bce1a284
+
+	/// Estado K4 (gasto social): 1 cumple · 0 alerta · −1 no cumple.
+	measure 'Estado K4' =
+			VAR Valor = [% Gasto Social]
+			VAR Meta  = [Meta K4]
+			RETURN
+			    IF ( NOT ISBLANK ( Valor ), IF ( Valor >= Meta, 1, IF ( Valor >= Meta - 0.05, 0, -1 ) ) )
+		formatString: 0
+		displayFolder: KPI
+		lineageTag: e1827bd7-373c-5a6d-8668-52848f8e1955
+
+	/// KPI K5. Parte del devengado anual que se concentra en el 4.º trimestre. Solo años cerrados (antes del año del corte).
+	measure '% Devengado T4' =
+			VAR AnioCorte = YEAR ( [_Fecha Corte] )
+			VAR Cerrados  = FILTER ( VALUES ( Dim_Calendario[Año] ), Dim_Calendario[Año] < AnioCorte )
+			VAR DevT4     = CALCULATE ( [Devengado Total], REMOVEFILTERS ( Dim_Calendario ), Cerrados, Dim_Calendario[Trimestre] = "T4" )
+			VAR DevAnual  = CALCULATE ( [Devengado Total], REMOVEFILTERS ( Dim_Calendario ), Cerrados )
+			RETURN
+			    DIVIDE ( DevT4, DevAnual )
+		formatString: 0.0 %
+		displayFolder: KPI
+		lineageTag: 708ed86c-4637-5034-adc2-6594aff04432
+
+	/// Meta K5: como máximo 35 % del gasto anual en el 4.º trimestre.
+	measure 'Meta K5' =
+			0.35
+		formatString: 0.0 %
+		displayFolder: KPI
+		lineageTag: e520d81a-0125-53f8-9986-4a33e93e3e23
+
+	/// Estado K5 (concentración en el 4.º trimestre): 1 cumple · 0 alerta · −1 no cumple. Menos es mejor.
+	measure 'Estado K5' =
+			VAR Valor = [% Devengado T4]
+			VAR Meta  = [Meta K5]
+			RETURN
+			    IF ( NOT ISBLANK ( Valor ), IF ( Valor <= Meta, 1, IF ( Valor <= Meta + 0.05, 0, -1 ) ) )
+		formatString: 0
+		displayFolder: KPI
+		lineageTag: dd2e68af-44a9-54b2-9122-a9acf4d8a8e4
+
+	/// Meta K6: crecimiento interanual del devengado acumulado de al menos +5 %.
+	measure 'Meta K6' =
+			0.05
+		formatString: 0.0 %
+		displayFolder: KPI
+		lineageTag: 409bc784-4cf3-5d31-a3e5-6c90fbc777d8
+
+	/// Estado K6 (variación interanual): 1 cumple · 0 alerta · −1 no cumple.
+	measure 'Estado K6' =
+			VAR Valor = [Variación Interanual % (YoY)]
+			VAR Meta  = [Meta K6]
+			RETURN
+			    IF ( NOT ISBLANK ( Valor ), IF ( Valor >= Meta, 1, IF ( Valor >= Meta - 0.05, 0, -1 ) ) )
+		formatString: 0
+		displayFolder: KPI
+		lineageTag: d47ca055-86f1-50c9-bf36-3880fde6084f
+
+	/// Meta K7: al menos 80 % de ejecución de proyectos de inversión al cierre del año.
+	measure 'Meta K7' =
+			0.80
+		formatString: 0.0 %
+		displayFolder: KPI
+		lineageTag: c4a44983-14cc-5f5c-85fa-5379fdf2792f
+
+	/// Estado K7 (ejecución de proyectos): 1 cumple · 0 alerta · −1 no cumple. Se lee al cierre del año.
+	measure 'Estado K7' =
+			VAR Valor = [% Ejecución Proyectos de Inversión]
+			VAR Meta  = [Meta K7]
+			RETURN
+			    IF ( NOT ISBLANK ( Valor ), IF ( Valor >= Meta, 1, IF ( Valor >= Meta - 0.05, 0, -1 ) ) )
+		formatString: 0
+		displayFolder: KPI
+		lineageTag: 82b86466-e723-5dc7-b59a-3b502fb160bf
+
+	/// KPI K8. Cobertura de la recaudación propia (impuestos municipales + recursos directamente recaudados) sobre el gasto de esos mismos rubros.
+	measure 'Cobertura Recaudación Propia' =
+			CALCULATE (
+			    [Ratio Cobertura Ingreso/Gasto],
+			    Dim_FuenteRubro[GrupoRecurso] IN { "Impuestos municipales", "Recursos directamente recaudados" }
+			)
+		formatString: 0.0 %
+		displayFolder: KPI
+		lineageTag: c169bf26-c62d-55ab-bf3c-98178f45cd19
+
+	/// Meta K8: línea base 2021–2025 (cobertura de esos 5 años juntos, con los demás filtros del contexto) + 2 puntos porcentuales.
+	measure 'Meta K8' =
+			VAR LineaBase =
+			    CALCULATE (
+			        [Cobertura Recaudación Propia],
+			        REMOVEFILTERS ( Dim_Calendario ),
+			        Dim_Calendario[Año] <= 2025
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( LineaBase ), LineaBase + 0.02 )
+		formatString: 0.0 %
+		displayFolder: KPI
+		lineageTag: 47600bbf-d14d-5bce-8ea2-c8902058e74f
+
+	/// Estado K8 (cobertura de recaudación propia): 1 cumple · 0 alerta · −1 no cumple.
+	measure 'Estado K8' =
+			VAR Valor = [Cobertura Recaudación Propia]
+			VAR Meta  = [Meta K8]
+			RETURN
+			    IF ( NOT ISBLANK ( Valor ) && NOT ISBLANK ( Meta ), IF ( Valor >= Meta, 1, IF ( Valor >= Meta - 0.05, 0, -1 ) ) )
+		formatString: 0
+		displayFolder: KPI
+		lineageTag: 2dc46972-f59e-5d31-85cf-4eda94779981
+
+	column Medidas
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 62e427f3-cfdf-5523-97aa-abb7370ea8bd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Medidas]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas = calculated
+		mode: import
+		source =
+				ROW ( "Medidas", 0 )

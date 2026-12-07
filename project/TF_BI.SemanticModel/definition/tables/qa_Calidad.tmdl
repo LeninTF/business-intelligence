@@ -62,7 +62,7 @@ table qa_Calidad
 
 	partition qa_Calidad = m
 		mode: import
-		queryGroup: 04_Calidad
+		queryGroup: '04_Calidad'
 		source =
 				// qa_Calidad (CARGA: sí) — detalle completo por archivo (anexo del informe); F3 se concilia con DAX (§2.6)
 				let
@@ -79,5 +79,4 @@ table qa_Calidad
 				in
 				    Tipado
 
-	annotation PBI_ResultType = Exception
-
+	annotation PBI_ResultType = Table

@@ -1,0 +1,137 @@
+/// Proyectos de inversión (CUI) que tienen gasto en Ica, con su situación según el ÚLTIMO archivo de F3 en que aparecen (D4). "SIN_CUI" agrupa las actividades.
+table Dim_Proyecto
+	lineageTag: 597ffad5-3fba-58c0-a59e-52f9d1e877c3
+
+	column CUI_KEY
+		dataType: string
+		lineageTag: 2c1f5de0-606b-5c88-a970-0f6674307592
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [CUI_KEY]
+
+		annotation SummarizationSetBy = Automatic
+
+	column EsProyecto
+		dataType: boolean
+		lineageTag: 5dea62e8-5a5b-5de3-9ef8-bfecc5157747
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [EsProyecto]
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreInversion
+		dataType: string
+		lineageTag: d90c2fcd-f076-57c0-8ab7-71e31e7283dc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [NombreInversion]
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnioUltimoReporte
+		dataType: int64
+		formatString: 0
+		lineageTag: 8403d90f-6d37-51d8-8d20-8c51ce71139c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [AnioUltimoReporte]
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostoActualizado
+		dataType: double
+		lineageTag: d0e2bd63-fa1e-5b23-b33c-89b6c0de5c5a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [CostoActualizado]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DevengadoAcumulado
+		dataType: double
+		lineageTag: 3423cbc4-707c-5fc8-9973-5562ff25adc0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [DevengadoAcumulado]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AvanceFinancieroAcum
+		dataType: double
+		lineageTag: 4e32c0f2-a278-5518-a27b-17a22e14f433
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [AvanceFinancieroAcum]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BrechaCostoDevengado
+		dataType: double
+		lineageTag: 69b7a849-0632-5920-a9c7-3f0c7e3b5db4
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [BrechaCostoDevengado]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RangoCosto
+		dataType: string
+		lineageTag: f524faac-ce26-56fe-882d-3c9c2aa33def
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [RangoCosto]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Proyecto = calculated
+		mode: import
+		source =
+				-- Alcance: solo los CUI del gasto de Ica (así quedan fuera las UE del Gobierno Nacional que traía F3)
+				VAR Claves = DISTINCT ( brz_Gasto_Ica[CUI_KEY] )
+				VAR ConAtributos =
+				    GENERATE (
+				        Claves,
+				        VAR k        = [CUI_KEY]
+				        VAR FilasK   = FILTER ( brz_Proyectos_PI, brz_Proyectos_PI[CUI] = k )
+				        -- Cada archivo de F3 es acumulado: se usa solo el último archivo (Anio) en que aparece el CUI
+				        VAR AnioK    = MAXX ( FilasK, brz_Proyectos_PI[Anio] )
+				        VAR FotoK    = FILTER ( FilasK, brz_Proyectos_PI[Anio] = AnioK )
+				        VAR NomF3    = MAXX ( FotoK, brz_Proyectos_PI[NOMBRE_INVERSION] )
+				        VAR NomGasto = MAXX ( FILTER ( brz_Gasto_Ica, brz_Gasto_Ica[CUI_KEY] = k ), brz_Gasto_Ica[CUI_NOMBRE] )
+				        -- El costo se repite en cada fila del CUI: MAX, nunca SUM
+				        VAR Costo    = MAXX ( FotoK, brz_Proyectos_PI[COSTO_ACTUALIZADO] )
+				        -- D4: EJECUCION_TOTAL = hasta hace 2 años + año anterior + devengado del año
+				        VAR DevAcum  = SUMX ( FotoK, brz_Proyectos_PI[EJECUCION_TOTAL] )
+				        RETURN
+				            ROW (
+				                "EsProyecto",           k <> "SIN_CUI",
+				                "NombreInversion",      IF ( k = "SIN_CUI", "Actividades y acciones (no es inversión)", COALESCE ( NomF3, NomGasto, "Sin nombre" ) ),
+				                "AnioUltimoReporte",    AnioK,
+				                "CostoActualizado",     Costo,
+				                "DevengadoAcumulado",   DevAcum,
+				                "AvanceFinancieroAcum", DIVIDE ( DevAcum, Costo ),
+				                "BrechaCostoDevengado", IF ( NOT ISBLANK ( Costo ), Costo - DevAcum )
+				            )
+				    )
+				RETURN
+				    ADDCOLUMNS (
+				        ConAtributos,
+				        "RangoCosto",
+				            SWITCH (
+				                TRUE (),
+				                ISBLANK ( [CostoActualizado] ), "Sin dato",
+				                [CostoActualizado] < 1000000,   "1 · < S/ 1 M",
+				                [CostoActualizado] < 10000000,  "2 · S/ 1–10 M",
+				                [CostoActualizado] < 50000000,  "3 · S/ 10–50 M",
+				                "4 · ≥ S/ 50 M"
+				            )
+				    )

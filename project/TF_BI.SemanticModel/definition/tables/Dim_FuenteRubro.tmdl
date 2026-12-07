@@ -1,0 +1,111 @@
+/// Fuente de financiamiento y rubro. GrupoRecurso agrupa los rubros para P5 y K8. Conformada: filtra gasto e ingreso.
+table Dim_FuenteRubro
+	lineageTag: 9d5c410d-765d-58ea-a805-5c862e7cff26
+
+	column FuenteRubroKey
+		dataType: string
+		isHidden
+		lineageTag: 5e11ff13-9ca6-5a86-a299-db816d5f3dc2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [FuenteRubroKey]
+
+		annotation SummarizationSetBy = Automatic
+
+	column FUENTE
+		dataType: string
+		lineageTag: 78f05762-796f-54a1-b0d4-7912edaa40ea
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [FUENTE]
+
+		annotation SummarizationSetBy = Automatic
+
+	column FUENTE_NOMBRE
+		dataType: string
+		lineageTag: 8c9069d6-ee32-59b0-af57-fcbc7eb00012
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [FUENTE_NOMBRE]
+
+		annotation SummarizationSetBy = Automatic
+
+	column RUBRO
+		dataType: string
+		lineageTag: 092c02b1-4fdc-543d-91d4-b1ff7806e13b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [RUBRO]
+
+		annotation SummarizationSetBy = Automatic
+
+	column RUBRO_NOMBRE
+		dataType: string
+		lineageTag: 83659c31-242a-501f-b3bd-9272f5677c68
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [RUBRO_NOMBRE]
+
+		annotation SummarizationSetBy = Automatic
+
+	column GrupoRecurso
+		dataType: string
+		lineageTag: 8508089c-61e0-5094-b062-d94322916076
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [GrupoRecurso]
+
+		annotation SummarizationSetBy = Automatic
+
+	column EsTransferencia
+		dataType: boolean
+		lineageTag: fda98536-93d2-536f-b02a-fc2ec5f860cd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [EsTransferencia]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_FuenteRubro = calculated
+		mode: import
+		source =
+				VAR Claves =
+				    DISTINCT (
+				        UNION (
+				            SELECTCOLUMNS ( brz_Gasto_Ica,   "FuenteRubroKey", brz_Gasto_Ica[FuenteRubroKey] ),
+				            SELECTCOLUMNS ( brz_Ingreso_Ica, "FuenteRubroKey", brz_Ingreso_Ica[FuenteRubroKey] )
+				        )
+				    )
+				VAR ConAtributos =
+				    GENERATE (
+				        Claves,
+				        VAR k = [FuenteRubroKey]
+				        VAR G = TOPN ( 1, FILTER ( brz_Gasto_Ica,   brz_Gasto_Ica[FuenteRubroKey] = k ),   brz_Gasto_Ica[Anio],   DESC )
+				        VAR I = TOPN ( 1, FILTER ( brz_Ingreso_Ica, brz_Ingreso_Ica[FuenteRubroKey] = k ), brz_Ingreso_Ica[Anio], DESC )
+				        RETURN
+				            ROW (
+				                "FUENTE",        COALESCE ( MAXX ( G, brz_Gasto_Ica[FUENTE] ),        MAXX ( I, brz_Ingreso_Ica[FUENTE] ) ),
+				                "FUENTE_NOMBRE", COALESCE ( MAXX ( G, brz_Gasto_Ica[FUENTE_NOMBRE] ), MAXX ( I, brz_Ingreso_Ica[FUENTE_NOMBRE] ) ),
+				                "RUBRO",         COALESCE ( MAXX ( G, brz_Gasto_Ica[RUBRO] ),         MAXX ( I, brz_Ingreso_Ica[RUBRO] ) ),
+				                "RUBRO_NOMBRE",  COALESCE ( MAXX ( G, brz_Gasto_Ica[RUBRO_NOMBRE] ),  MAXX ( I, brz_Ingreso_Ica[RUBRO_NOMBRE] ) )
+				            )
+				    )
+				VAR ConGrupo =
+				    -- Códigos verificados en fase0/codigos_rubro.csv. D5: el rubro 15 (FONCOR) es un grupo propio
+				    ADDCOLUMNS (
+				        ConAtributos,
+				        "GrupoRecurso",
+				            SWITCH (
+				                [RUBRO],
+				                "00", "Recursos ordinarios",
+				                "07", "FONCOMUN",
+				                "08", "Impuestos municipales",
+				                "09", "Recursos directamente recaudados",
+				                "15", "FONCOR",
+				                "18", "Canon, sobrecanon, regalías y participaciones",
+				                "Otros"
+				            )
+				    )
+				RETURN
+				    -- D5: transferencias para la pregunta P5 = FONCOMUN (07), FONCOR (15) y Canon (18)
+				    ADDCOLUMNS ( ConGrupo, "EsTransferencia", [RUBRO] IN { "07", "15", "18" } )

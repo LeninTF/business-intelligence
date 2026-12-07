@@ -1,0 +1,74 @@
+/// Ubicación (departamento, provincia, distrito) de la sede de la unidad ejecutora. Conformada: filtra gasto e ingreso.
+table Dim_Ubigeo
+	lineageTag: c0ed218a-96a8-53c1-bd1d-5e5ac0e8ebf4
+
+	column UBIGEO
+		dataType: string
+		lineageTag: 55768740-cb86-5161-9eb3-346021440550
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [UBIGEO]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Departamento
+		dataType: string
+		lineageTag: 0570d2d3-6cdf-59a1-9604-6b035102d7ea
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Departamento]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Provincia
+		dataType: string
+		lineageTag: 5724fdff-c3e6-5401-9c39-748973db7b38
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Provincia]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Distrito
+		dataType: string
+		lineageTag: 831edfbd-e303-5c60-91a0-246cb5bd2732
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Distrito]
+
+		annotation SummarizationSetBy = Automatic
+
+	column CodProvincia
+		dataType: string
+		isHidden
+		lineageTag: c3925f4f-ec36-5d92-87b8-942d107f9d86
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [CodProvincia]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Ubigeo = calculated
+		mode: import
+		source =
+				VAR Claves =
+				    DISTINCT (
+				        UNION (
+				            SELECTCOLUMNS ( brz_Gasto_Ica,   "UBIGEO", brz_Gasto_Ica[UBIGEO] ),
+				            SELECTCOLUMNS ( brz_Ingreso_Ica, "UBIGEO", brz_Ingreso_Ica[UBIGEO] )
+				        )
+				    )
+				RETURN
+				    GENERATE (
+				        Claves,
+				        VAR k = [UBIGEO]
+				        VAR G = TOPN ( 1, FILTER ( brz_Gasto_Ica,   brz_Gasto_Ica[UBIGEO] = k ),   brz_Gasto_Ica[Anio],   DESC )
+				        VAR I = TOPN ( 1, FILTER ( brz_Ingreso_Ica, brz_Ingreso_Ica[UBIGEO] = k ), brz_Ingreso_Ica[Anio], DESC )
+				        RETURN
+				            ROW (
+				                "Departamento", COALESCE ( MAXX ( G, brz_Gasto_Ica[DEPTO_UE_NOMBRE] ), MAXX ( I, brz_Ingreso_Ica[DEPTO_UE_NOMBRE] ) ),
+				                "Provincia",    COALESCE ( MAXX ( G, brz_Gasto_Ica[PROV_UE_NOMBRE] ),  MAXX ( I, brz_Ingreso_Ica[PROV_UE_NOMBRE] ) ),
+				                "Distrito",     COALESCE ( MAXX ( G, brz_Gasto_Ica[DIST_UE_NOMBRE] ),  MAXX ( I, brz_Ingreso_Ica[DIST_UE_NOMBRE] ) ),
+				                "CodProvincia", LEFT ( k, 4 )
+				            )
+				    )

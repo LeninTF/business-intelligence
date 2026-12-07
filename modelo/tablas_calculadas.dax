@@ -1,0 +1,290 @@
+-- ============================================================================================
+-- Tablas calculadas del modelo (Iteración 3 · especificación §3.4, adaptada a las columnas reales de las brz_*)
+-- Fuente versionada: scripts/fase1/generar_tmdl.py la escribe en project/TF_BI.SemanticModel (Power BI CERRADO).
+--
+-- Formato de cada bloque (separados por una línea "-- ====="):
+--   /// texto                  descripción de la tabla
+--   -- @col Nombre tipo [oculta] [clave] [ordenar=Columna]
+--        tipo: texto | fecha | entero | decimal | logico     (debe coincidir con lo que devuelve el DAX)
+--   -- @tabla_fechas           marca la tabla como tabla de fechas (la columna "clave" es la fecha)
+--   -- @oculta                 oculta la tabla entera
+--   Nombre =                   y después la expresión DAX
+-- ============================================================================================
+
+-- ============================================================================================
+/// Calendario diario 2021-01-01 → 2027-12-31 (2027 = horizonte del pronóstico). Tabla de fechas marcada.
+-- @tabla_fechas
+-- @col Fecha      fecha  clave
+-- @col Año        entero
+-- @col MesNum     entero oculta
+-- @col MesNombre  texto  ordenar=MesNum
+-- @col FechaMes   fecha
+-- @col AñoMes     entero oculta
+-- @col Trimestre  texto
+-- @col Semestre   texto
+Dim_Calendario =
+VAR FechaInicio = DATE ( 2021, 1, 1 )
+VAR FechaFin    = DATE ( 2027, 12, 31 )
+VAR Base        = SELECTCOLUMNS ( CALENDAR ( FechaInicio, FechaFin ), "Fecha", [Date] )
+RETURN
+    ADDCOLUMNS (
+        Base,
+        "Año",       YEAR ( [Fecha] ),
+        "MesNum",    MONTH ( [Fecha] ),
+        "MesNombre", SWITCH ( MONTH ( [Fecha] ), 1, "Ene", 2, "Feb", 3, "Mar", 4, "Abr", 5, "May", 6, "Jun",
+                                                 7, "Jul", 8, "Ago", 9, "Set", 10, "Oct", 11, "Nov", 12, "Dic" ),
+        "FechaMes",  DATE ( YEAR ( [Fecha] ), MONTH ( [Fecha] ), 1 ),
+        "AñoMes",    YEAR ( [Fecha] ) * 100 + MONTH ( [Fecha] ),
+        "Trimestre", "T" & QUARTER ( [Fecha] ),
+        "Semestre",  IF ( MONTH ( [Fecha] ) <= 6, "S1", "S2" )
+    )
+
+-- ============================================================================================
+/// Hecho del gasto (F1). Grano: UE × función × fuente/rubro × proyecto × mes. Las filas "Marco anual" llevan PIA/PIM (una por clave y año).
+-- @col Fecha           fecha   oculta
+-- @col SEC_EJEC        texto   oculta
+-- @col UBIGEO          texto   oculta
+-- @col ClasifFuncKey   texto   oculta
+-- @col FuenteRubroKey  texto   oculta
+-- @col CUI_KEY         texto   oculta
+-- @col TipoRegistro    texto   oculta
+-- @col Devengado       decimal oculta
+-- @col PIA_Anual       decimal oculta
+-- @col PIM_Anual       decimal oculta
+Fact_GastoDevengado =
+SELECTCOLUMNS (
+    brz_Gasto_Ica,
+    "Fecha",          brz_Gasto_Ica[Fecha],
+    "SEC_EJEC",       brz_Gasto_Ica[SEC_EJEC],
+    "UBIGEO",         brz_Gasto_Ica[UBIGEO],
+    "ClasifFuncKey",  brz_Gasto_Ica[ClasifFuncKey],
+    "FuenteRubroKey", brz_Gasto_Ica[FuenteRubroKey],
+    "CUI_KEY",        brz_Gasto_Ica[CUI_KEY],
+    "TipoRegistro",   brz_Gasto_Ica[TipoRegistro],
+    "Devengado",      brz_Gasto_Ica[Devengado],
+    "PIA_Anual",      brz_Gasto_Ica[PIA_Anual],
+    "PIM_Anual",      brz_Gasto_Ica[PIM_Anual]
+)
+
+-- ============================================================================================
+/// Hecho del ingreso (F2). Grano: UE × fuente/rubro × mes. El recaudado puede ser negativo (devoluciones).
+-- @col Fecha           fecha   oculta
+-- @col SEC_EJEC        texto   oculta
+-- @col UBIGEO          texto   oculta
+-- @col FuenteRubroKey  texto   oculta
+-- @col Recaudado       decimal oculta
+Fact_IngresoRecaudado =
+SELECTCOLUMNS (
+    brz_Ingreso_Ica,
+    "Fecha",          brz_Ingreso_Ica[Fecha],
+    "SEC_EJEC",       brz_Ingreso_Ica[SEC_EJEC],
+    "UBIGEO",         brz_Ingreso_Ica[UBIGEO],
+    "FuenteRubroKey", brz_Ingreso_Ica[FuenteRubroKey],
+    "Recaudado",      brz_Ingreso_Ica[Recaudado]
+)
+
+-- ============================================================================================
+/// Unidades ejecutoras de Ica (17 del GORE + 44 locales). Nombres del año más reciente. Conformada: filtra gasto e ingreso.
+-- @col SEC_EJEC             texto
+-- @col UE_Nombre            texto
+-- @col Pliego_Nombre        texto
+-- @col Sector_Nombre        texto
+-- @col NivelGobierno        texto
+-- @col NivelGobierno_Nombre texto
+-- @col UBIGEO_UE            texto oculta
+-- @col TipoEntidad          texto
+Dim_Entidad_UE =
+VAR Claves =
+    DISTINCT (
+        UNION (
+            SELECTCOLUMNS ( brz_Gasto_Ica,   "SEC_EJEC", brz_Gasto_Ica[SEC_EJEC] ),
+            SELECTCOLUMNS ( brz_Ingreso_Ica, "SEC_EJEC", brz_Ingreso_Ica[SEC_EJEC] )
+        )
+    )
+VAR ConAtributos =
+    GENERATE (
+        Claves,
+        VAR k = [SEC_EJEC]
+        -- Nombre vigente = el del año más reciente (los nombres de las UE cambian a veces entre años)
+        VAR G = TOPN ( 1, FILTER ( brz_Gasto_Ica,   brz_Gasto_Ica[SEC_EJEC] = k ),   brz_Gasto_Ica[Anio],   DESC )
+        VAR I = TOPN ( 1, FILTER ( brz_Ingreso_Ica, brz_Ingreso_Ica[SEC_EJEC] = k ), brz_Ingreso_Ica[Anio], DESC )
+        RETURN
+            ROW (
+                "UE_Nombre",            COALESCE ( MAXX ( G, brz_Gasto_Ica[EJECUTORA_NOMBRE] ), MAXX ( I, brz_Ingreso_Ica[EJECUTORA_NOMBRE] ) ),
+                "Pliego_Nombre",        MAXX ( G, brz_Gasto_Ica[PLIEGO_NOMBRE] ),
+                "Sector_Nombre",        MAXX ( G, brz_Gasto_Ica[SECTOR_NOMBRE] ),
+                "NivelGobierno",        LEFT ( COALESCE ( MAXX ( G, brz_Gasto_Ica[NIVEL_GOBIERNO] ), MAXX ( I, brz_Ingreso_Ica[NIVEL_GOBIERNO] ) ), 1 ),
+                "NivelGobierno_Nombre", MAXX ( G, brz_Gasto_Ica[NIVEL_GOBIERNO_NOMBRE] ),
+                "UBIGEO_UE",            COALESCE ( MAXX ( G, brz_Gasto_Ica[UBIGEO] ), MAXX ( I, brz_Ingreso_Ica[UBIGEO] ) )
+            )
+    )
+RETURN
+    ADDCOLUMNS ( ConAtributos, "TipoEntidad", IF ( [NivelGobierno] = "R", "Gobierno Regional de Ica", "Municipalidad" ) )
+
+-- ============================================================================================
+/// Ubicación (departamento, provincia, distrito) de la sede de la unidad ejecutora. Conformada: filtra gasto e ingreso.
+-- @col UBIGEO        texto
+-- @col Departamento  texto
+-- @col Provincia     texto
+-- @col Distrito      texto
+-- @col CodProvincia  texto oculta
+Dim_Ubigeo =
+VAR Claves =
+    DISTINCT (
+        UNION (
+            SELECTCOLUMNS ( brz_Gasto_Ica,   "UBIGEO", brz_Gasto_Ica[UBIGEO] ),
+            SELECTCOLUMNS ( brz_Ingreso_Ica, "UBIGEO", brz_Ingreso_Ica[UBIGEO] )
+        )
+    )
+RETURN
+    GENERATE (
+        Claves,
+        VAR k = [UBIGEO]
+        VAR G = TOPN ( 1, FILTER ( brz_Gasto_Ica,   brz_Gasto_Ica[UBIGEO] = k ),   brz_Gasto_Ica[Anio],   DESC )
+        VAR I = TOPN ( 1, FILTER ( brz_Ingreso_Ica, brz_Ingreso_Ica[UBIGEO] = k ), brz_Ingreso_Ica[Anio], DESC )
+        RETURN
+            ROW (
+                "Departamento", COALESCE ( MAXX ( G, brz_Gasto_Ica[DEPTO_UE_NOMBRE] ), MAXX ( I, brz_Ingreso_Ica[DEPTO_UE_NOMBRE] ) ),
+                "Provincia",    COALESCE ( MAXX ( G, brz_Gasto_Ica[PROV_UE_NOMBRE] ),  MAXX ( I, brz_Ingreso_Ica[PROV_UE_NOMBRE] ) ),
+                "Distrito",     COALESCE ( MAXX ( G, brz_Gasto_Ica[DIST_UE_NOMBRE] ),  MAXX ( I, brz_Ingreso_Ica[DIST_UE_NOMBRE] ) ),
+                "CodProvincia", LEFT ( k, 4 )
+            )
+    )
+
+-- ============================================================================================
+/// Clasificador funcional del MEF (función → división → grupo). Solo filtra el gasto.
+-- @col ClasifFuncKey    texto oculta
+-- @col FUNCION          texto
+-- @col FUNCION_NOMBRE   texto
+-- @col DIVISION_NOMBRE  texto
+-- @col GRUPO_NOMBRE     texto
+-- @col EsFuncionSocial  logico
+Dim_ClasificadorFuncional =
+VAR Claves = DISTINCT ( brz_Gasto_Ica[ClasifFuncKey] )
+VAR ConAtributos =
+    GENERATE (
+        Claves,
+        VAR k = [ClasifFuncKey]
+        VAR G = TOPN ( 1, FILTER ( brz_Gasto_Ica, brz_Gasto_Ica[ClasifFuncKey] = k ), brz_Gasto_Ica[Anio], DESC )
+        RETURN
+            ROW (
+                "FUNCION",         MAXX ( G, brz_Gasto_Ica[FUNCION] ),
+                "FUNCION_NOMBRE",  MAXX ( G, brz_Gasto_Ica[FUNCION_NOMBRE] ),
+                "DIVISION_NOMBRE", MAXX ( G, brz_Gasto_Ica[DIVISION_FUNCIONAL_NOMBRE] ),
+                "GRUPO_NOMBRE",    MAXX ( G, brz_Gasto_Ica[GRUPO_FUNCIONAL_NOMBRE] )
+            )
+    )
+RETURN
+    -- Funciones sociales (KPI K4), códigos verificados en fase0/codigos_funcion.csv:
+    -- 18 Saneamiento · 20 Salud · 22 Educación · 23 Protección social
+    ADDCOLUMNS ( ConAtributos, "EsFuncionSocial", [FUNCION] IN { "18", "20", "22", "23" } )
+
+-- ============================================================================================
+/// Fuente de financiamiento y rubro. GrupoRecurso agrupa los rubros para P5 y K8. Conformada: filtra gasto e ingreso.
+-- @col FuenteRubroKey   texto oculta
+-- @col FUENTE           texto
+-- @col FUENTE_NOMBRE    texto
+-- @col RUBRO            texto
+-- @col RUBRO_NOMBRE     texto
+-- @col GrupoRecurso     texto
+-- @col EsTransferencia  logico
+Dim_FuenteRubro =
+VAR Claves =
+    DISTINCT (
+        UNION (
+            SELECTCOLUMNS ( brz_Gasto_Ica,   "FuenteRubroKey", brz_Gasto_Ica[FuenteRubroKey] ),
+            SELECTCOLUMNS ( brz_Ingreso_Ica, "FuenteRubroKey", brz_Ingreso_Ica[FuenteRubroKey] )
+        )
+    )
+VAR ConAtributos =
+    GENERATE (
+        Claves,
+        VAR k = [FuenteRubroKey]
+        VAR G = TOPN ( 1, FILTER ( brz_Gasto_Ica,   brz_Gasto_Ica[FuenteRubroKey] = k ),   brz_Gasto_Ica[Anio],   DESC )
+        VAR I = TOPN ( 1, FILTER ( brz_Ingreso_Ica, brz_Ingreso_Ica[FuenteRubroKey] = k ), brz_Ingreso_Ica[Anio], DESC )
+        RETURN
+            ROW (
+                "FUENTE",        COALESCE ( MAXX ( G, brz_Gasto_Ica[FUENTE] ),        MAXX ( I, brz_Ingreso_Ica[FUENTE] ) ),
+                "FUENTE_NOMBRE", COALESCE ( MAXX ( G, brz_Gasto_Ica[FUENTE_NOMBRE] ), MAXX ( I, brz_Ingreso_Ica[FUENTE_NOMBRE] ) ),
+                "RUBRO",         COALESCE ( MAXX ( G, brz_Gasto_Ica[RUBRO] ),         MAXX ( I, brz_Ingreso_Ica[RUBRO] ) ),
+                "RUBRO_NOMBRE",  COALESCE ( MAXX ( G, brz_Gasto_Ica[RUBRO_NOMBRE] ),  MAXX ( I, brz_Ingreso_Ica[RUBRO_NOMBRE] ) )
+            )
+    )
+VAR ConGrupo =
+    -- Códigos verificados en fase0/codigos_rubro.csv. D5: el rubro 15 (FONCOR) es un grupo propio
+    ADDCOLUMNS (
+        ConAtributos,
+        "GrupoRecurso",
+            SWITCH (
+                [RUBRO],
+                "00", "Recursos ordinarios",
+                "07", "FONCOMUN",
+                "08", "Impuestos municipales",
+                "09", "Recursos directamente recaudados",
+                "15", "FONCOR",
+                "18", "Canon, sobrecanon, regalías y participaciones",
+                "Otros"
+            )
+    )
+RETURN
+    -- D5: transferencias para la pregunta P5 = FONCOMUN (07), FONCOR (15) y Canon (18)
+    ADDCOLUMNS ( ConGrupo, "EsTransferencia", [RUBRO] IN { "07", "15", "18" } )
+
+-- ============================================================================================
+/// Proyectos de inversión (CUI) que tienen gasto en Ica, con su situación según el ÚLTIMO archivo de F3 en que aparecen (D4). "SIN_CUI" agrupa las actividades.
+-- @col CUI_KEY               texto
+-- @col EsProyecto            logico
+-- @col NombreInversion       texto
+-- @col AnioUltimoReporte     entero
+-- @col CostoActualizado      decimal
+-- @col DevengadoAcumulado    decimal
+-- @col AvanceFinancieroAcum  decimal
+-- @col BrechaCostoDevengado  decimal
+-- @col RangoCosto            texto
+Dim_Proyecto =
+-- Alcance: solo los CUI del gasto de Ica (así quedan fuera las UE del Gobierno Nacional que traía F3)
+VAR Claves = DISTINCT ( brz_Gasto_Ica[CUI_KEY] )
+VAR ConAtributos =
+    GENERATE (
+        Claves,
+        VAR k        = [CUI_KEY]
+        VAR FilasK   = FILTER ( brz_Proyectos_PI, brz_Proyectos_PI[CUI] = k )
+        -- Cada archivo de F3 es acumulado: se usa solo el último archivo (Anio) en que aparece el CUI
+        VAR AnioK    = MAXX ( FilasK, brz_Proyectos_PI[Anio] )
+        VAR FotoK    = FILTER ( FilasK, brz_Proyectos_PI[Anio] = AnioK )
+        VAR NomF3    = MAXX ( FotoK, brz_Proyectos_PI[NOMBRE_INVERSION] )
+        VAR NomGasto = MAXX ( FILTER ( brz_Gasto_Ica, brz_Gasto_Ica[CUI_KEY] = k ), brz_Gasto_Ica[CUI_NOMBRE] )
+        -- El costo se repite en cada fila del CUI: MAX, nunca SUM
+        VAR Costo    = MAXX ( FotoK, brz_Proyectos_PI[COSTO_ACTUALIZADO] )
+        -- D4: EJECUCION_TOTAL = hasta hace 2 años + año anterior + devengado del año
+        VAR DevAcum  = SUMX ( FotoK, brz_Proyectos_PI[EJECUCION_TOTAL] )
+        RETURN
+            ROW (
+                "EsProyecto",           k <> "SIN_CUI",
+                "NombreInversion",      IF ( k = "SIN_CUI", "Actividades y acciones (no es inversión)", COALESCE ( NomF3, NomGasto, "Sin nombre" ) ),
+                "AnioUltimoReporte",    AnioK,
+                "CostoActualizado",     Costo,
+                "DevengadoAcumulado",   DevAcum,
+                "AvanceFinancieroAcum", DIVIDE ( DevAcum, Costo ),
+                "BrechaCostoDevengado", IF ( NOT ISBLANK ( Costo ), Costo - DevAcum )
+            )
+    )
+RETURN
+    ADDCOLUMNS (
+        ConAtributos,
+        "RangoCosto",
+            SWITCH (
+                TRUE (),
+                ISBLANK ( [CostoActualizado] ), "Sin dato",
+                [CostoActualizado] < 1000000,   "1 · < S/ 1 M",
+                [CostoActualizado] < 10000000,  "2 · S/ 1–10 M",
+                [CostoActualizado] < 50000000,  "3 · S/ 10–50 M",
+                "4 · ≥ S/ 50 M"
+            )
+    )
+
+-- ============================================================================================
+/// Tabla vacía que solo guarda las medidas (§4).
+-- @col Medidas  entero oculta
+_Medidas =
+ROW ( "Medidas", 0 )

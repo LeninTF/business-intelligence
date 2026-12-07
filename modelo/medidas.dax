@@ -1,0 +1,397 @@
+-- ============================================================================================
+-- Medidas del modelo (Iteración 3 · especificación §4 + KPI K1–K8 de la §1.3). Todas viven en la tabla _Medidas.
+-- Fuente versionada: scripts/fase1/generar_tmdl.py la escribe en el .pbip (Power BI CERRADO).
+--
+-- Formato de cada bloque (separados por una línea "-- ====="):
+--   /// texto              descripción (se ve al pasar el mouse en Power BI)
+--   -- @carpeta X         carpeta de visualización: Base, Tiempo, Cruce, KPI o Auxiliares
+--   -- @formato X         cadena de formato (\S\/\ #,##0 · 0.0 % · 0)
+--   -- @oculta            medida auxiliar, oculta
+--   Nombre =              y después la expresión DAX
+--
+-- Corte de datos: el ETL ya truncó en pCorteManual (2026-09). Las medidas de tiempo devuelven BLANK
+-- para meses posteriores al corte, para no mostrarlos como ceros reales.
+-- Estado de un KPI: 1 = cumple · 0 = alerta (a menos de 5 puntos porcentuales de la meta) · −1 = no cumple.
+-- ============================================================================================
+
+
+-- ============================================================================================
+/// Primer día del último mes cerrado que se cargó (2026-09-01). Es el corte común de gasto e ingreso.
+-- @carpeta Auxiliares
+-- @formato yyyy-mm-dd
+-- @oculta
+_Fecha Corte =
+CALCULATE (
+    MAX ( Fact_GastoDevengado[Fecha] ),
+    REMOVEFILTERS (),
+    Fact_GastoDevengado[TipoRegistro] = "Ejecución"
+)
+
+-- ============================================================================================
+/// Numerador del avance: el acumulado del año (YTD) si hay un solo año en contexto; con varios años, el devengado total del rango.
+-- @carpeta Auxiliares
+-- @formato \S\/\ #,##0
+-- @oculta
+_Devengado Acumulado Periodo =
+IF (
+    HASONEVALUE ( Dim_Calendario[Año] ),
+    [Devengado YTD],
+    [Devengado Total]
+)
+
+
+-- ===================================== BASE (§4.2) ==========================================
+
+-- ============================================================================================
+/// Gasto devengado (F1). Suma simple; las filas de "Marco anual" no tienen devengado.
+-- @carpeta Base
+-- @formato \S\/\ #,##0
+Devengado Total =
+SUM ( Fact_GastoDevengado[Devengado] )
+
+-- ============================================================================================
+/// Presupuesto institucional modificado (PIM) del año. Semiaditivo: cada mes muestra el PIM anual completo y varios años se suman sin repetirse.
+-- @carpeta Base
+-- @formato \S\/\ #,##0
+PIM Vigente =
+VAR AniosVisibles = VALUES ( Dim_Calendario[Año] )
+RETURN
+    CALCULATE (
+        SUM ( Fact_GastoDevengado[PIM_Anual] ),
+        REMOVEFILTERS ( Dim_Calendario ),
+        AniosVisibles
+    )
+
+-- ============================================================================================
+/// Presupuesto institucional de apertura (PIA) del año. Misma lógica semiaditiva que el PIM.
+-- @carpeta Base
+-- @formato \S\/\ #,##0
+PIA Inicial =
+VAR AniosVisibles = VALUES ( Dim_Calendario[Año] )
+RETURN
+    CALCULATE (
+        SUM ( Fact_GastoDevengado[PIA_Anual] ),
+        REMOVEFILTERS ( Dim_Calendario ),
+        AniosVisibles
+    )
+
+-- ============================================================================================
+/// KPI K1. Avance de ejecución: devengado acumulado del periodo / PIM del año.
+-- @carpeta Base
+-- @formato 0.0 %
+% Avance Ejecución =
+DIVIDE ( [_Devengado Acumulado Periodo], [PIM Vigente] )
+
+-- ============================================================================================
+/// Base del KPI K2. PIM que aún no se devenga en el periodo. En blanco para meses posteriores al corte.
+-- @carpeta Base
+-- @formato \S\/\ #,##0
+Saldo Presupuestal =
+VAR PIM      = [PIM Vigente]
+VAR FinCorte = EOMONTH ( [_Fecha Corte], 0 )
+RETURN
+    IF (
+        NOT ISBLANK ( PIM ) && MIN ( Dim_Calendario[Fecha] ) <= FinCorte,
+        PIM - [_Devengado Acumulado Periodo]
+    )
+
+
+-- ===================================== TIEMPO (§4.3) ========================================
+
+-- ============================================================================================
+/// Devengado acumulado del año hasta la última fecha del contexto. En blanco después del corte.
+-- @carpeta Tiempo
+-- @formato \S\/\ #,##0
+Devengado YTD =
+VAR FinCorte = EOMONTH ( [_Fecha Corte], 0 )
+RETURN
+    IF (
+        MIN ( Dim_Calendario[Fecha] ) <= FinCorte,
+        CALCULATE ( [Devengado Total], DATESYTD ( Dim_Calendario[Fecha] ) )
+    )
+
+-- ============================================================================================
+/// Devengado del mismo periodo del año anterior (un mes → el mismo mes; un año → el año anterior completo).
+-- @carpeta Tiempo
+-- @formato \S\/\ #,##0
+Devengado PY (Año Anterior) =
+CALCULATE ( [Devengado Total], SAMEPERIODLASTYEAR ( Dim_Calendario[Fecha] ) )
+
+-- ============================================================================================
+/// Devengado acumulado del año anterior hasta el MISMO MES del año actual, limitado al corte (compara enero–setiembre con enero–setiembre).
+-- @carpeta Tiempo
+-- @formato \S\/\ #,##0
+Devengado SPLY YTD =
+VAR FechaCorte     = EOMONTH ( [_Fecha Corte], 0 )
+VAR InicioContexto = MIN ( Dim_Calendario[Fecha] )
+VAR FinContexto    = MIN ( MAX ( Dim_Calendario[Fecha] ), FechaCorte )
+VAR FinPY          = EOMONTH ( FinContexto, -12 )
+VAR InicioPY       = DATE ( YEAR ( FinPY ), 1, 1 )
+RETURN
+    IF (
+        InicioContexto <= FechaCorte,
+        CALCULATE ( [Devengado Total], DATESBETWEEN ( Dim_Calendario[Fecha], InicioPY, FinPY ) )
+    )
+
+-- ============================================================================================
+/// KPI K6. Variación interanual del devengado acumulado (YTD contra el mismo periodo del año anterior). Solo con un año en contexto.
+-- @carpeta Tiempo
+-- @formato 0.0 %
+Variación Interanual % (YoY) =
+VAR Actual   = [Devengado YTD]
+VAR Anterior = [Devengado SPLY YTD]
+RETURN
+    IF (
+        HASONEVALUE ( Dim_Calendario[Año] ) && NOT ISBLANK ( Actual ) && NOT ISBLANK ( Anterior ),
+        DIVIDE ( Actual - Anterior, Anterior )
+    )
+
+-- ============================================================================================
+/// Promedio del devengado de los últimos 3 meses. Solo da valor si los 3 meses tienen datos (no promedia meses abiertos).
+-- @carpeta Tiempo
+-- @formato \S\/\ #,##0
+Promedio Móvil 3 Meses =
+VAR FinPeriodo    = MAX ( Dim_Calendario[Fecha] )
+VAR Ventana       = DATESINPERIOD ( Dim_Calendario[Fecha], FinPeriodo, -3, MONTH )
+VAR Total3M       = CALCULATE ( [Devengado Total], Ventana )
+VAR MesesConDatos =
+    CALCULATE (
+        DISTINCTCOUNT ( Fact_GastoDevengado[Fecha] ),
+        Ventana,
+        Fact_GastoDevengado[TipoRegistro] = "Ejecución"
+    )
+RETURN
+    IF ( MesesConDatos = 3, DIVIDE ( Total3M, 3 ) )
+
+
+-- ===================================== CRUCE (§4.4) =========================================
+
+-- ============================================================================================
+/// Ingreso recaudado (F2). Responde a Calendario, Entidad, Ubigeo y Fuente/Rubro.
+-- @carpeta Cruce
+-- @formato \S\/\ #,##0
+Recaudación Total =
+SUM ( Fact_IngresoRecaudado[Recaudado] )
+
+-- ============================================================================================
+/// Recaudación / devengado del mismo contexto. Queda en blanco si se filtra Función o Proyecto (el ingreso no tiene esas dimensiones).
+-- @carpeta Cruce
+-- @formato 0.0 %
+Ratio Cobertura Ingreso/Gasto =
+IF (
+    ISFILTERED ( Dim_ClasificadorFuncional ) || ISFILTERED ( Dim_Proyecto ),
+    BLANK (),
+    DIVIDE ( [Recaudación Total], [Devengado Total] )
+)
+
+-- ============================================================================================
+/// KPI K7. Devengado acumulado de proyectos de inversión (CUI) / PIM de proyectos.
+-- @carpeta Cruce
+-- @formato 0.0 %
+% Ejecución Proyectos de Inversión =
+VAR DevProyectos = CALCULATE ( [_Devengado Acumulado Periodo], KEEPFILTERS ( Dim_Proyecto[EsProyecto] = TRUE () ) )
+VAR PIMProyectos = CALCULATE ( [PIM Vigente],                 KEEPFILTERS ( Dim_Proyecto[EsProyecto] = TRUE () ) )
+RETURN
+    DIVIDE ( DevProyectos, PIMProyectos )
+
+
+-- ===================================== KPI (§1.3) ===========================================
+
+-- ============================================================================================
+/// Meta K1. ≥ 40 % a junio y ≥ 90 % al cierre; entre esos puntos la meta crece en línea recta según el último mes del contexto (limitado al corte). Con varios años: 90 %.
+-- @carpeta KPI
+-- @formato 0.0 %
+Meta K1 =
+VAR FinCorte = EOMONTH ( [_Fecha Corte], 0 )
+VAR Mes      = MONTH ( MIN ( MAX ( Dim_Calendario[Fecha] ), FinCorte ) )
+RETURN
+    IF (
+        HASONEVALUE ( Dim_Calendario[Año] ),
+        IF ( Mes <= 6, 0.40 * Mes / 6, 0.40 + 0.50 * ( Mes - 6 ) / 6 ),
+        0.90
+    )
+
+-- ============================================================================================
+/// Estado K1 (avance de ejecución): 1 cumple · 0 alerta · −1 no cumple.
+-- @carpeta KPI
+-- @formato 0
+Estado K1 =
+VAR Valor = [% Avance Ejecución]
+VAR Meta  = [Meta K1]
+RETURN
+    IF ( NOT ISBLANK ( Valor ), IF ( Valor >= Meta, 1, IF ( Valor >= Meta - 0.05, 0, -1 ) ) )
+
+-- ============================================================================================
+/// KPI K2. Saldo no ejecutado sobre el PIM.
+-- @carpeta KPI
+-- @formato 0.0 %
+% Saldo No Ejecutado =
+DIVIDE ( [Saldo Presupuestal], [PIM Vigente] )
+
+-- ============================================================================================
+/// Meta K2. ≤ 10 % al cierre; durante el año = 1 − Meta K1 (el saldo es el complemento del avance).
+-- @carpeta KPI
+-- @formato 0.0 %
+Meta K2 =
+1 - [Meta K1]
+
+-- ============================================================================================
+/// Estado K2 (saldo no ejecutado): 1 cumple · 0 alerta · −1 no cumple. Menos es mejor.
+-- @carpeta KPI
+-- @formato 0
+Estado K2 =
+VAR Valor = [% Saldo No Ejecutado]
+VAR Meta  = [Meta K2]
+RETURN
+    IF ( NOT ISBLANK ( Valor ), IF ( Valor <= Meta, 1, IF ( Valor <= Meta + 0.05, 0, -1 ) ) )
+
+-- ============================================================================================
+/// KPI K3. Porcentaje de unidades ejecutoras (con PIM) cuyo avance es menor a 70 %.
+-- @carpeta KPI
+-- @formato 0.0 %
+% UE con Avance Bajo =
+VAR UEsConPIM = FILTER ( VALUES ( Dim_Entidad_UE[SEC_EJEC] ), [PIM Vigente] > 0 )
+VAR UEsBajas  = FILTER ( UEsConPIM, [% Avance Ejecución] < 0.70 )
+RETURN
+    DIVIDE ( COUNTROWS ( UEsBajas ), COUNTROWS ( UEsConPIM ) )
+
+-- ============================================================================================
+/// Meta K3: como máximo 20 % de las unidades ejecutoras con avance < 70 %.
+-- @carpeta KPI
+-- @formato 0.0 %
+Meta K3 =
+0.20
+
+-- ============================================================================================
+/// Estado K3 (UE con avance bajo): 1 cumple · 0 alerta · −1 no cumple. Menos es mejor.
+-- @carpeta KPI
+-- @formato 0
+Estado K3 =
+VAR Valor = [% UE con Avance Bajo]
+VAR Meta  = [Meta K3]
+RETURN
+    IF ( NOT ISBLANK ( Valor ), IF ( Valor <= Meta, 1, IF ( Valor <= Meta + 0.05, 0, -1 ) ) )
+
+-- ============================================================================================
+/// KPI K4. Participación del gasto en funciones sociales (saneamiento, salud, educación y protección social).
+-- @carpeta KPI
+-- @formato 0.0 %
+% Gasto Social =
+DIVIDE (
+    CALCULATE ( [Devengado Total], Dim_ClasificadorFuncional[EsFuncionSocial] = TRUE () ),
+    [Devengado Total]
+)
+
+-- ============================================================================================
+/// Meta K4 (decisión D7): al menos 45 % del devengado en funciones sociales.
+-- @carpeta KPI
+-- @formato 0.0 %
+Meta K4 =
+0.45
+
+-- ============================================================================================
+/// Estado K4 (gasto social): 1 cumple · 0 alerta · −1 no cumple.
+-- @carpeta KPI
+-- @formato 0
+Estado K4 =
+VAR Valor = [% Gasto Social]
+VAR Meta  = [Meta K4]
+RETURN
+    IF ( NOT ISBLANK ( Valor ), IF ( Valor >= Meta, 1, IF ( Valor >= Meta - 0.05, 0, -1 ) ) )
+
+-- ============================================================================================
+/// KPI K5. Parte del devengado anual que se concentra en el 4.º trimestre. Solo años cerrados (antes del año del corte).
+-- @carpeta KPI
+-- @formato 0.0 %
+% Devengado T4 =
+VAR AnioCorte = YEAR ( [_Fecha Corte] )
+VAR Cerrados  = FILTER ( VALUES ( Dim_Calendario[Año] ), Dim_Calendario[Año] < AnioCorte )
+VAR DevT4     = CALCULATE ( [Devengado Total], REMOVEFILTERS ( Dim_Calendario ), Cerrados, Dim_Calendario[Trimestre] = "T4" )
+VAR DevAnual  = CALCULATE ( [Devengado Total], REMOVEFILTERS ( Dim_Calendario ), Cerrados )
+RETURN
+    DIVIDE ( DevT4, DevAnual )
+
+-- ============================================================================================
+/// Meta K5: como máximo 35 % del gasto anual en el 4.º trimestre.
+-- @carpeta KPI
+-- @formato 0.0 %
+Meta K5 =
+0.35
+
+-- ============================================================================================
+/// Estado K5 (concentración en el 4.º trimestre): 1 cumple · 0 alerta · −1 no cumple. Menos es mejor.
+-- @carpeta KPI
+-- @formato 0
+Estado K5 =
+VAR Valor = [% Devengado T4]
+VAR Meta  = [Meta K5]
+RETURN
+    IF ( NOT ISBLANK ( Valor ), IF ( Valor <= Meta, 1, IF ( Valor <= Meta + 0.05, 0, -1 ) ) )
+
+-- ============================================================================================
+/// Meta K6: crecimiento interanual del devengado acumulado de al menos +5 %.
+-- @carpeta KPI
+-- @formato 0.0 %
+Meta K6 =
+0.05
+
+-- ============================================================================================
+/// Estado K6 (variación interanual): 1 cumple · 0 alerta · −1 no cumple.
+-- @carpeta KPI
+-- @formato 0
+Estado K6 =
+VAR Valor = [Variación Interanual % (YoY)]
+VAR Meta  = [Meta K6]
+RETURN
+    IF ( NOT ISBLANK ( Valor ), IF ( Valor >= Meta, 1, IF ( Valor >= Meta - 0.05, 0, -1 ) ) )
+
+-- ============================================================================================
+/// Meta K7: al menos 80 % de ejecución de proyectos de inversión al cierre del año.
+-- @carpeta KPI
+-- @formato 0.0 %
+Meta K7 =
+0.80
+
+-- ============================================================================================
+/// Estado K7 (ejecución de proyectos): 1 cumple · 0 alerta · −1 no cumple. Se lee al cierre del año.
+-- @carpeta KPI
+-- @formato 0
+Estado K7 =
+VAR Valor = [% Ejecución Proyectos de Inversión]
+VAR Meta  = [Meta K7]
+RETURN
+    IF ( NOT ISBLANK ( Valor ), IF ( Valor >= Meta, 1, IF ( Valor >= Meta - 0.05, 0, -1 ) ) )
+
+-- ============================================================================================
+/// KPI K8. Cobertura de la recaudación propia (impuestos municipales + recursos directamente recaudados) sobre el gasto de esos mismos rubros.
+-- @carpeta KPI
+-- @formato 0.0 %
+Cobertura Recaudación Propia =
+CALCULATE (
+    [Ratio Cobertura Ingreso/Gasto],
+    Dim_FuenteRubro[GrupoRecurso] IN { "Impuestos municipales", "Recursos directamente recaudados" }
+)
+
+-- ============================================================================================
+/// Meta K8: línea base 2021–2025 (cobertura de esos 5 años juntos, con los demás filtros del contexto) + 2 puntos porcentuales.
+-- @carpeta KPI
+-- @formato 0.0 %
+Meta K8 =
+VAR LineaBase =
+    CALCULATE (
+        [Cobertura Recaudación Propia],
+        REMOVEFILTERS ( Dim_Calendario ),
+        Dim_Calendario[Año] <= 2025
+    )
+RETURN
+    IF ( NOT ISBLANK ( LineaBase ), LineaBase + 0.02 )
+
+-- ============================================================================================
+/// Estado K8 (cobertura de recaudación propia): 1 cumple · 0 alerta · −1 no cumple.
+-- @carpeta KPI
+-- @formato 0
+Estado K8 =
+VAR Valor = [Cobertura Recaudación Propia]
+VAR Meta  = [Meta K8]
+RETURN
+    IF ( NOT ISBLANK ( Valor ) && NOT ISBLANK ( Meta ), IF ( Valor >= Meta, 1, IF ( Valor >= Meta - 0.05, 0, -1 ) ) )

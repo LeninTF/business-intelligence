@@ -52,7 +52,13 @@ def nnum(expr):
     return f"TRY_CAST(NULLIF(trim({expr}), '') AS DOUBLE)"
 
 
-def procesar_mef(con, ds, carpeta, mapa, con_marco, res, ue_sets, control):
+def guardar(con, origen, destino, anio, where="true"):
+    """Acumula una tabla temporal del año en una tabla persistente (la usa scripts/fase2)."""
+    con.execute(f"CREATE TABLE IF NOT EXISTS {destino} AS SELECT {anio} AS anio, * FROM {origen} WHERE false")
+    con.execute(f"INSERT INTO {destino} SELECT {anio}, * FROM {origen} WHERE {where}")
+
+
+def procesar_mef(con, ds, carpeta, mapa, con_marco, res, ue_sets, control, acumular=False):
     keys = claves(mapa)
     prefijo = valor(mapa, "PrefijoMensual")
     for ruta in sorted((DATOS / carpeta).glob("*.csv")):
@@ -87,6 +93,8 @@ def procesar_mef(con, ds, carpeta, mapa, con_marco, res, ue_sets, control):
         n_ejec, monto = con.execute(f"SELECT count(*), sum(monto) FROM e WHERE {cond_corte}").fetchone()
         r = res.setdefault((ds, anio), {})
         r.update(filas_ejecucion=n_ejec, monto=monto or 0.0)
+        if acumular:
+            guardar(con, "e", f"{ds}_ejec", anio, cond_corte)
         if ds == "F2":
             for mes, tot in con.execute(f"SELECT mes, sum(monto) FROM e WHERE {cond_corte} GROUP BY 1 ORDER BY 1").fetchall():
                 r[f"mes_{mes:02d}"] = tot
@@ -103,6 +111,8 @@ def procesar_mef(con, ds, carpeta, mapa, con_marco, res, ue_sets, control):
                     FROM (SELECT *, {nnum(q(pia))} AS pia_n, {nnum(q(pim))} AS pim_n FROM g) GROUP BY ALL)
                 GROUP BY ALL HAVING sum(coalesce(pia, 0)) <> 0 OR sum(coalesce(pim, 0)) <> 0""")
             r.update(zip(["filas_marco", "pia", "pim"], con.execute("SELECT count(*), sum(pia), sum(pim) FROM mk").fetchone()))
+            if acumular:
+                guardar(con, "mk", f"{ds}_marco", anio)
             ue_sets[ds] |= set(con.execute("SELECT DISTINCT NIVEL_GOBIERNO, SEC_EJEC FROM mk").fetchall())
 
 

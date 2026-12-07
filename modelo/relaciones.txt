@@ -1,0 +1,18 @@
+# Relaciones del modelo (Iteración 3 · especificación §3.1)
+# Una por línea:  Dimension[Columna] -> Hecho[Columna]   [inactiva]
+# Todas son 1 → * (la dimensión es el lado "uno"), con filtro en UNA sola dirección: de la dimensión al hecho.
+# Las líneas que empiezan con # son comentarios.
+
+# Dimensiones conformadas: filtran a los DOS hechos
+Dim_Calendario[Fecha]               -> Fact_GastoDevengado[Fecha]
+Dim_Calendario[Fecha]               -> Fact_IngresoRecaudado[Fecha]
+Dim_Entidad_UE[SEC_EJEC]            -> Fact_GastoDevengado[SEC_EJEC]
+Dim_Entidad_UE[SEC_EJEC]            -> Fact_IngresoRecaudado[SEC_EJEC]
+Dim_Ubigeo[UBIGEO]                  -> Fact_GastoDevengado[UBIGEO]
+Dim_Ubigeo[UBIGEO]                  -> Fact_IngresoRecaudado[UBIGEO]
+Dim_FuenteRubro[FuenteRubroKey]     -> Fact_GastoDevengado[FuenteRubroKey]
+Dim_FuenteRubro[FuenteRubroKey]     -> Fact_IngresoRecaudado[FuenteRubroKey]
+
+# Solo el gasto tiene función y proyecto
+Dim_ClasificadorFuncional[ClasifFuncKey] -> Fact_GastoDevengado[ClasifFuncKey]
+Dim_Proyecto[CUI_KEY]               -> Fact_GastoDevengado[CUI_KEY]

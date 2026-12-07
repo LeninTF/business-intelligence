@@ -1,0 +1,129 @@
+/// Hecho del gasto (F1). Grano: UE × función × fuente/rubro × proyecto × mes. Las filas "Marco anual" llevan PIA/PIM (una por clave y año).
+table Fact_GastoDevengado
+	lineageTag: fe04d830-891c-53a8-9823-c03e77a4e354
+
+	column Fecha
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: bd8bee42-86ad-50ac-b9d6-009e991399be
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Fecha]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column SEC_EJEC
+		dataType: string
+		isHidden
+		lineageTag: 0314630a-1b6b-59c5-918a-561488293bd9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [SEC_EJEC]
+
+		annotation SummarizationSetBy = Automatic
+
+	column UBIGEO
+		dataType: string
+		isHidden
+		lineageTag: d6430d5b-3d9b-5e04-8346-b8db81cfb2b0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [UBIGEO]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClasifFuncKey
+		dataType: string
+		isHidden
+		lineageTag: e589f9c9-fa52-5a5b-b64c-3bfaaea9b858
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [ClasifFuncKey]
+
+		annotation SummarizationSetBy = Automatic
+
+	column FuenteRubroKey
+		dataType: string
+		isHidden
+		lineageTag: abe71461-8826-5220-b948-85e25fae3cb7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [FuenteRubroKey]
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUI_KEY
+		dataType: string
+		isHidden
+		lineageTag: 8b507820-58b3-59a5-adfd-e4071ce30301
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [CUI_KEY]
+
+		annotation SummarizationSetBy = Automatic
+
+	column TipoRegistro
+		dataType: string
+		isHidden
+		lineageTag: f93f37cb-109b-5c85-95c3-63850b678909
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [TipoRegistro]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Devengado
+		dataType: double
+		isHidden
+		lineageTag: 5bf1eb91-0245-5a32-889b-795d89c43f93
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Devengado]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PIA_Anual
+		dataType: double
+		isHidden
+		lineageTag: a11259be-b5b3-544d-b613-f1ec1f9103e6
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [PIA_Anual]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PIM_Anual
+		dataType: double
+		isHidden
+		lineageTag: 19d12599-e2f9-54be-b4db-37639e2b76e2
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [PIM_Anual]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Fact_GastoDevengado = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS (
+				    brz_Gasto_Ica,
+				    "Fecha",          brz_Gasto_Ica[Fecha],
+				    "SEC_EJEC",       brz_Gasto_Ica[SEC_EJEC],
+				    "UBIGEO",         brz_Gasto_Ica[UBIGEO],
+				    "ClasifFuncKey",  brz_Gasto_Ica[ClasifFuncKey],
+				    "FuenteRubroKey", brz_Gasto_Ica[FuenteRubroKey],
+				    "CUI_KEY",        brz_Gasto_Ica[CUI_KEY],
+				    "TipoRegistro",   brz_Gasto_Ica[TipoRegistro],
+				    "Devengado",      brz_Gasto_Ica[Devengado],
+				    "PIA_Anual",      brz_Gasto_Ica[PIA_Anual],
+				    "PIM_Anual",      brz_Gasto_Ica[PIM_Anual]
+				)

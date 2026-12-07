@@ -162,7 +162,7 @@ table brz_Ingreso_Ica
 
 	partition brz_Ingreso_Ica = m
 		mode: import
-		queryGroup: 03_Bronce
+		queryGroup: '03_Bronce'
 		source =
 				// brz_Ingreso_Ica (CARGA: sí · oculta) — mismo corte; el recaudado puede ser negativo (devoluciones) y se conserva
 				let
@@ -186,4 +186,3 @@ table brz_Ingreso_Ica
 				    Tipado
 
 	annotation PBI_ResultType = Table
-

@@ -1,0 +1,135 @@
+// ============================================================================================
+// Iteración 3 · T5 — Consultas de validación del MODELO (no son medidas)
+// Dónde: Power BI Desktop → Vista de consultas DAX → pegar UNA consulta (desde EVALUATE) → Ejecutar.
+// Comparar con fase2/totales_esperados_modelo.csv: el número de cada consulta = columna "prueba"
+// y el nombre de cada columna = columna "indicador". Diferencia aceptable: < 0,0001 en porcentajes
+// y < 0,01 en soles. Si algo no cuadra: enviar la consulta, el valor de Power BI y el del CSV.
+// ============================================================================================
+
+
+// ---- 1 Devengado Total, PIM Vigente y avance por año (2021–2025 = Fase 0; 2026 = ene–set) ----
+EVALUATE
+SUMMARIZECOLUMNS (
+    Dim_Calendario[Año],
+    "Devengado Total",    [Devengado Total],
+    "PIM Vigente",        [PIM Vigente],
+    "% Avance Ejecución", [% Avance Ejecución]
+)
+ORDER BY Dim_Calendario[Año]
+
+
+// ---- 2 Prueba semiaditiva: el PIM de cada mes es el PIM del año (no se multiplica por 12) ----
+EVALUATE
+ADDCOLUMNS (
+    FILTER ( VALUES ( Dim_Calendario[Año] ), Dim_Calendario[Año] <= 2026 ),
+    "PIM Vigente del año",                   [PIM Vigente],
+    "PIM Vigente mínimo entre los 12 meses", MINX ( VALUES ( Dim_Calendario[MesNum] ), [PIM Vigente] ),
+    "PIM Vigente máximo entre los 12 meses", MAXX ( VALUES ( Dim_Calendario[MesNum] ), [PIM Vigente] )
+)
+ORDER BY Dim_Calendario[Año]
+
+
+// ---- 3 Integridad: filas de cada hecho sin pareja en cada dimensión (todas deben ser 0) ----
+EVALUATE
+{
+    ( "Fact_GastoDevengado → Dim_Calendario",            COUNTROWS ( FILTER ( Fact_GastoDevengado,   ISBLANK ( RELATED ( Dim_Calendario[Fecha] ) ) ) ) + 0 ),
+    ( "Fact_GastoDevengado → Dim_Entidad_UE",            COUNTROWS ( FILTER ( Fact_GastoDevengado,   ISBLANK ( RELATED ( Dim_Entidad_UE[SEC_EJEC] ) ) ) ) + 0 ),
+    ( "Fact_GastoDevengado → Dim_Ubigeo",                COUNTROWS ( FILTER ( Fact_GastoDevengado,   ISBLANK ( RELATED ( Dim_Ubigeo[UBIGEO] ) ) ) ) + 0 ),
+    ( "Fact_GastoDevengado → Dim_FuenteRubro",           COUNTROWS ( FILTER ( Fact_GastoDevengado,   ISBLANK ( RELATED ( Dim_FuenteRubro[FuenteRubroKey] ) ) ) ) + 0 ),
+    ( "Fact_GastoDevengado → Dim_ClasificadorFuncional", COUNTROWS ( FILTER ( Fact_GastoDevengado,   ISBLANK ( RELATED ( Dim_ClasificadorFuncional[ClasifFuncKey] ) ) ) ) + 0 ),
+    ( "Fact_GastoDevengado → Dim_Proyecto",              COUNTROWS ( FILTER ( Fact_GastoDevengado,   ISBLANK ( RELATED ( Dim_Proyecto[CUI_KEY] ) ) ) ) + 0 ),
+    ( "Fact_IngresoRecaudado → Dim_Calendario",          COUNTROWS ( FILTER ( Fact_IngresoRecaudado, ISBLANK ( RELATED ( Dim_Calendario[Fecha] ) ) ) ) + 0 ),
+    ( "Fact_IngresoRecaudado → Dim_Entidad_UE",          COUNTROWS ( FILTER ( Fact_IngresoRecaudado, ISBLANK ( RELATED ( Dim_Entidad_UE[SEC_EJEC] ) ) ) ) + 0 ),
+    ( "Fact_IngresoRecaudado → Dim_Ubigeo",              COUNTROWS ( FILTER ( Fact_IngresoRecaudado, ISBLANK ( RELATED ( Dim_Ubigeo[UBIGEO] ) ) ) ) + 0 ),
+    ( "Fact_IngresoRecaudado → Dim_FuenteRubro",         COUNTROWS ( FILTER ( Fact_IngresoRecaudado, ISBLANK ( RELATED ( Dim_FuenteRubro[FuenteRubroKey] ) ) ) ) + 0 )
+}
+
+
+// ---- 4 Filas de cada tabla del modelo (hechos = filas de las brz_*) ---------------------------
+EVALUATE
+{
+    ( "Fact_GastoDevengado",       COUNTROWS ( Fact_GastoDevengado ),       COUNTROWS ( brz_Gasto_Ica ) ),
+    ( "Fact_IngresoRecaudado",     COUNTROWS ( Fact_IngresoRecaudado ),     COUNTROWS ( brz_Ingreso_Ica ) ),
+    ( "Dim_Calendario",            COUNTROWS ( Dim_Calendario ),            BLANK () ),
+    ( "Dim_Entidad_UE",            COUNTROWS ( Dim_Entidad_UE ),            BLANK () ),
+    ( "Dim_Ubigeo",                COUNTROWS ( Dim_Ubigeo ),                BLANK () ),
+    ( "Dim_ClasificadorFuncional", COUNTROWS ( Dim_ClasificadorFuncional ), BLANK () ),
+    ( "Dim_FuenteRubro",           COUNTROWS ( Dim_FuenteRubro ),           BLANK () ),
+    ( "Dim_Proyecto",              COUNTROWS ( Dim_Proyecto ),              BLANK () )
+}
+// Columnas: tabla · filas en el modelo · filas en la brz_* de origen (solo hechos; deben ser iguales)
+
+
+// ---- 5 Inteligencia de tiempo al corte (2026-09) ---------------------------------------------
+EVALUATE
+{
+    ( "Devengado YTD a set-2026 (año 2026)",                  CALCULATE ( [Devengado YTD],                Dim_Calendario[Año] = 2026 ) ),
+    ( "Variación Interanual % (YoY) 2025 vs 2024",            CALCULATE ( [Variación Interanual % (YoY)], Dim_Calendario[Año] = 2025 ) ),
+    ( "Devengado SPLY YTD (2025 ene–set)",                    CALCULATE ( [Devengado SPLY YTD],           Dim_Calendario[Año] = 2026 ) ),
+    ( "Variación Interanual % (YoY) 2026 vs 2025 (ene–set)",  CALCULATE ( [Variación Interanual % (YoY)], Dim_Calendario[Año] = 2026 ) ),
+    ( "Promedio Móvil 3 Meses (último mes: set-2026)",        CALCULATE ( [Promedio Móvil 3 Meses],       Dim_Calendario[AñoMes] = 202609 ) ),
+    ( "Control: Devengado YTD en oct-2026 (debe estar en blanco)", CALCULATE ( [Devengado YTD],           Dim_Calendario[AñoMes] = 202610 ) ),
+    ( "Control: _Fecha Corte (debe ser 2026-09-01)",          [_Fecha Corte] )
+}
+
+
+// ---- 6 Cobertura ingreso/gasto por año (hasta el corte) --------------------------------------
+EVALUATE
+SUMMARIZECOLUMNS (
+    Dim_Calendario[Año],
+    "Recaudación Total",             [Recaudación Total],
+    "Ratio Cobertura Ingreso/Gasto", [Ratio Cobertura Ingreso/Gasto]
+)
+ORDER BY Dim_Calendario[Año]
+
+
+// ---- 7 Dim_Proyecto y % Ejecución Proyectos de Inversión ------------------------------------
+// 7a Totales
+EVALUATE
+{
+    ( "CUI (EsProyecto = verdadero)",                          CALCULATE ( COUNTROWS ( Dim_Proyecto ), Dim_Proyecto[EsProyecto] = TRUE () ) ),
+    ( "Costo total: suma de CostoActualizado (MAX por CUI)",  SUM ( Dim_Proyecto[CostoActualizado] ) ),
+    ( "Devengado acumulado: suma de DevengadoAcumulado",      SUM ( Dim_Proyecto[DevengadoAcumulado] ) ),
+    ( "CUI con datos en F3",                                  CALCULATE ( COUNTROWS ( Dim_Proyecto ), NOT ISBLANK ( Dim_Proyecto[AnioUltimoReporte] ) ) ),
+    ( "% Ejecución Proyectos de Inversión (todos los años juntos)", [% Ejecución Proyectos de Inversión] )
+}
+
+// 7b Por año
+EVALUATE
+SUMMARIZECOLUMNS ( Dim_Calendario[Año], "% Ejecución Proyectos de Inversión", [% Ejecución Proyectos de Inversión] )
+ORDER BY Dim_Calendario[Año]
+
+
+// ---- 8 K4 (gasto social) por año y su estado frente a la meta de 45 % -----------------------
+EVALUATE
+SUMMARIZECOLUMNS (
+    Dim_Calendario[Año],
+    FILTER ( VALUES ( Dim_Calendario[Año] ), Dim_Calendario[Año] <= 2026 ),
+    "% Gasto Social", [% Gasto Social],
+    "Meta K4",        [Meta K4],
+    "Estado K4",      [Estado K4]
+)
+ORDER BY Dim_Calendario[Año]
+
+
+// ---- 9 P5: participación de FONCOMUN, FONCOR y Canon en el devengado ------------------------
+// 9a Todos los años juntos
+EVALUATE
+ADDCOLUMNS (
+    FILTER ( VALUES ( Dim_FuenteRubro[GrupoRecurso] ),
+             Dim_FuenteRubro[GrupoRecurso] IN { "FONCOMUN", "FONCOR", "Canon, sobrecanon, regalías y participaciones" } ),
+    "participación en el devengado",
+        DIVIDE ( [Devengado Total], CALCULATE ( [Devengado Total], REMOVEFILTERS ( Dim_FuenteRubro ) ) )
+)
+
+// 9b Por año
+EVALUATE
+SUMMARIZECOLUMNS (
+    Dim_Calendario[Año],
+    Dim_FuenteRubro[GrupoRecurso],
+    TREATAS ( { "FONCOMUN", "FONCOR", "Canon, sobrecanon, regalías y participaciones" }, Dim_FuenteRubro[GrupoRecurso] ),
+    "participación en el devengado",
+        DIVIDE ( [Devengado Total], CALCULATE ( [Devengado Total], REMOVEFILTERS ( Dim_FuenteRubro ) ) )
+)
+ORDER BY Dim_FuenteRubro[GrupoRecurso], Dim_Calendario[Año]
+// Nota: los años sin FONCOR (2021 y 2022) no aparecen en 9b; en el CSV figuran con 0.

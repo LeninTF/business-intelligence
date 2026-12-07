@@ -1,0 +1,106 @@
+/// Unidades ejecutoras de Ica (17 del GORE + 44 locales). Nombres del año más reciente. Conformada: filtra gasto e ingreso.
+table Dim_Entidad_UE
+	lineageTag: dcd8557a-3249-5d64-98dc-fb9be85f6fdf
+
+	column SEC_EJEC
+		dataType: string
+		lineageTag: e354b3e5-ee1e-59db-ae90-59a9c9a4fd50
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [SEC_EJEC]
+
+		annotation SummarizationSetBy = Automatic
+
+	column UE_Nombre
+		dataType: string
+		lineageTag: 2b8cf168-b3b9-5c27-8cfa-6947a6d73469
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [UE_Nombre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pliego_Nombre
+		dataType: string
+		lineageTag: 646c6d5e-fc04-5fa3-9aff-ce7f51b3226a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Pliego_Nombre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sector_Nombre
+		dataType: string
+		lineageTag: ba892b94-330d-5b25-a74c-539bb4a2c66d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Sector_Nombre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column NivelGobierno
+		dataType: string
+		lineageTag: 49b7f6c1-3233-5558-bac3-6c45814cda46
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [NivelGobierno]
+
+		annotation SummarizationSetBy = Automatic
+
+	column NivelGobierno_Nombre
+		dataType: string
+		lineageTag: 4336e9cb-a87b-5258-9ce1-f0c3ac8eb957
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [NivelGobierno_Nombre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column UBIGEO_UE
+		dataType: string
+		isHidden
+		lineageTag: 756f2988-d266-5d7b-a97c-585c293f188c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [UBIGEO_UE]
+
+		annotation SummarizationSetBy = Automatic
+
+	column TipoEntidad
+		dataType: string
+		lineageTag: 6698d1c9-368f-5177-a2ac-c6a47b9bb934
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [TipoEntidad]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Entidad_UE = calculated
+		mode: import
+		source =
+				VAR Claves =
+				    DISTINCT (
+				        UNION (
+				            SELECTCOLUMNS ( brz_Gasto_Ica,   "SEC_EJEC", brz_Gasto_Ica[SEC_EJEC] ),
+				            SELECTCOLUMNS ( brz_Ingreso_Ica, "SEC_EJEC", brz_Ingreso_Ica[SEC_EJEC] )
+				        )
+				    )
+				VAR ConAtributos =
+				    GENERATE (
+				        Claves,
+				        VAR k = [SEC_EJEC]
+				        -- Nombre vigente = el del año más reciente (los nombres de las UE cambian a veces entre años)
+				        VAR G = TOPN ( 1, FILTER ( brz_Gasto_Ica,   brz_Gasto_Ica[SEC_EJEC] = k ),   brz_Gasto_Ica[Anio],   DESC )
+				        VAR I = TOPN ( 1, FILTER ( brz_Ingreso_Ica, brz_Ingreso_Ica[SEC_EJEC] = k ), brz_Ingreso_Ica[Anio], DESC )
+				        RETURN
+				            ROW (
+				                "UE_Nombre",            COALESCE ( MAXX ( G, brz_Gasto_Ica[EJECUTORA_NOMBRE] ), MAXX ( I, brz_Ingreso_Ica[EJECUTORA_NOMBRE] ) ),
+				                "Pliego_Nombre",        MAXX ( G, brz_Gasto_Ica[PLIEGO_NOMBRE] ),
+				                "Sector_Nombre",        MAXX ( G, brz_Gasto_Ica[SECTOR_NOMBRE] ),
+				                "NivelGobierno",        LEFT ( COALESCE ( MAXX ( G, brz_Gasto_Ica[NIVEL_GOBIERNO] ), MAXX ( I, brz_Ingreso_Ica[NIVEL_GOBIERNO] ) ), 1 ),
+				                "NivelGobierno_Nombre", MAXX ( G, brz_Gasto_Ica[NIVEL_GOBIERNO_NOMBRE] ),
+				                "UBIGEO_UE",            COALESCE ( MAXX ( G, brz_Gasto_Ica[UBIGEO] ), MAXX ( I, brz_Ingreso_Ica[UBIGEO] ) )
+				            )
+				    )
+				RETURN
+				    ADDCOLUMNS ( ConAtributos, "TipoEntidad", IF ( [NivelGobierno] = "R", "Gobierno Regional de Ica", "Municipalidad" ) )

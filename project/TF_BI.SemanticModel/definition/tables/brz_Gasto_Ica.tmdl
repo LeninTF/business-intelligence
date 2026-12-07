@@ -294,7 +294,7 @@ table brz_Gasto_Ica
 
 	partition brz_Gasto_Ica = m
 		mode: import
-		queryGroup: 03_Bronce
+		queryGroup: '03_Bronce'
 		source =
 				// brz_Gasto_Ica (CARGA: sí · oculta) — consolida los 6 años, corta al último mes cerrado y arma las llaves del modelo
 				let
@@ -336,4 +336,3 @@ table brz_Gasto_Ica
 				    Tipado
 
 	annotation PBI_ResultType = Table
-

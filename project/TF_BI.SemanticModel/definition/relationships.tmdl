@@ -1,0 +1,39 @@
+relationship e1a7fa99-44be-57ee-95da-53b5a3755da5
+	fromColumn: Fact_GastoDevengado.Fecha
+	toColumn: Dim_Calendario.Fecha
+
+relationship 70de37f7-ef73-545c-ab5e-c5befe39b9d2
+	fromColumn: Fact_IngresoRecaudado.Fecha
+	toColumn: Dim_Calendario.Fecha
+
+relationship 7c92ae3f-366e-5210-8135-cba5060ffcfb
+	fromColumn: Fact_GastoDevengado.SEC_EJEC
+	toColumn: Dim_Entidad_UE.SEC_EJEC
+
+relationship 0f3a87e9-2fcd-51da-afe2-7465af9db9b0
+	fromColumn: Fact_IngresoRecaudado.SEC_EJEC
+	toColumn: Dim_Entidad_UE.SEC_EJEC
+
+relationship 65921a3d-dc3b-50c5-b321-7044528eb693
+	fromColumn: Fact_GastoDevengado.UBIGEO
+	toColumn: Dim_Ubigeo.UBIGEO
+
+relationship d00b380f-09a7-52d3-b739-a2535497142a
+	fromColumn: Fact_IngresoRecaudado.UBIGEO
+	toColumn: Dim_Ubigeo.UBIGEO
+
+relationship d7a0bf7b-bdce-54ce-add3-1e3061e0b2a7
+	fromColumn: Fact_GastoDevengado.FuenteRubroKey
+	toColumn: Dim_FuenteRubro.FuenteRubroKey
+
+relationship 8b8bd3b2-be2e-582f-9b11-98c4ddc480f9
+	fromColumn: Fact_IngresoRecaudado.FuenteRubroKey
+	toColumn: Dim_FuenteRubro.FuenteRubroKey
+
+relationship 8588aa29-57d8-5531-af5b-971740256492
+	fromColumn: Fact_GastoDevengado.ClasifFuncKey
+	toColumn: Dim_ClasificadorFuncional.ClasifFuncKey
+
+relationship 2920b3e6-84d6-52fc-a057-138eac8c9e52
+	fromColumn: Fact_GastoDevengado.CUI_KEY
+	toColumn: Dim_Proyecto.CUI_KEY

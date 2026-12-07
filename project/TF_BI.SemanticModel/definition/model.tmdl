@@ -8,31 +8,31 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-queryGroup 00_Parametros
+queryGroup '00_Parametros'
 
 	annotation PBI_QueryGroupOrder = 0
 
-queryGroup 01_Funciones
+queryGroup '01_Funciones'
 
 	annotation PBI_QueryGroupOrder = 1
 
-queryGroup 02_Procesamiento
+queryGroup '02_Procesamiento'
 
 	annotation PBI_QueryGroupOrder = 2
 
-queryGroup 03_Bronce
+queryGroup '03_Bronce'
 
 	annotation PBI_QueryGroupOrder = 3
 
-queryGroup 04_Calidad
+queryGroup '04_Calidad'
 
 	annotation PBI_QueryGroupOrder = 4
+
+annotation PBI_QueryOrder = ["pRutaProyecto", "pOrigenDatos", "pRutaDatos", "pRutaGasto", "pRutaIngreso", "pRutaProyectos", "pAnioInicio", "pAnioFin", "pCodigoDepartamento", "pCodificacion", "pDelimitador", "pFilasMuestra", "pCorteManual", "pPrefijoMontos", "pValorTipoProyecto", "pNivelesGobierno", "pAniosUsarDiario", "pAliasColumnas", "pMapaGasto", "pMapaIngreso", "pMapaPI", "fnNormalizarNombre", "fnLeerCsv", "fnSeleccionarArchivos", "fnTipoInferido", "fnMesDesdeNombre", "fnANumero", "fnUltimoNoCero", "fnEsIca", "fnUbigeo", "fnCorte", "fnRenombrarSeguro", "fnConteosOrigen", "fnStgMef", "fnEscaneoPII", "fnFilasCalidad", "fnEsquemaArchivo", "prc_Gasto", "prc_Ingreso", "prc_Proyectos", "brz_Gasto_Ica", "brz_Ingreso_Ica", "brz_Proyectos_PI", "f0_Esquema", "qa_PII", "qa_Calidad", "qa_Calidad_Resumen"]
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop"]
-
-annotation PBI_QueryOrder = ["pRutaProyecto", "pOrigenDatos", "pRutaDatos", "pRutaGasto", "pRutaIngreso", "pRutaProyectos", "pAnioInicio", "pAnioFin", "pCodigoDepartamento", "pCodificacion", "pDelimitador", "pFilasMuestra", "pCorteManual", "pPrefijoMontos", "pValorTipoProyecto", "pNivelesGobierno", "pAniosUsarDiario", "pAliasColumnas", "pMapaGasto", "pMapaIngreso", "pMapaPI", "fnNormalizarNombre", "fnLeerCsv", "fnSeleccionarArchivos", "fnTipoInferido", "fnMesDesdeNombre", "fnANumero", "fnUltimoNoCero", "fnEsIca", "fnUbigeo", "fnCorte", "fnRenombrarSeguro", "fnConteosOrigen", "fnStgMef", "fnEscaneoPII", "fnFilasCalidad", "fnEsquemaArchivo", "prc_Gasto", "prc_Ingreso", "prc_Proyectos", "brz_Gasto_Ica", "brz_Ingreso_Ica", "brz_Proyectos_PI", "f0_Esquema", "qa_PII", "qa_Calidad", "qa_Calidad_Resumen"]
 
 ref table brz_Gasto_Ica
 ref table brz_Ingreso_Ica
@@ -40,6 +40,14 @@ ref table brz_Proyectos_PI
 ref table qa_PII
 ref table qa_Calidad
 ref table qa_Calidad_Resumen
+ref table Dim_Calendario
+ref table Fact_GastoDevengado
+ref table Fact_IngresoRecaudado
+ref table Dim_Entidad_UE
+ref table Dim_Ubigeo
+ref table Dim_ClasificadorFuncional
+ref table Dim_FuenteRubro
+ref table Dim_Proyecto
+ref table _Medidas
 
 ref cultureInfo en-US
-
