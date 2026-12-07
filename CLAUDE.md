@@ -14,6 +14,24 @@ locales con unidades ejecutoras en el departamento de Ica), **2021–2026**, con
 - Resultados de la Fase 0 (nombres reales de columnas, filtro Ica, corte 2026): `fase0/REPORTE_FASE0.md`
   y `fase0/config_propuesta.pq`. Esos nombres verificados reemplazan los supuestos de la especificación.
 
+## Estructura (desde la Iteración 2)
+- `datos_ica/`: copia filtrada a Ica de `datos/`, generada con `scripts\fase1\run.ps1` (`extraer_ica.py`).
+  Trae `manifiesto.csv` con los conteos nacionales. No se versiona en git.
+- `scripts/fase1/etl.pq`: **fuente única** del código Power Query. `generar_tmdl.py` lo escribe en
+  `project/TF_BI.SemanticModel/definition/`, siempre con Power BI Desktop CERRADO.
+- `project/TF_BI.Report/`: el informe. No se toca desde scripts.
+- `fase1/`: `totales_esperados.csv`, `consultas_validacion.dax` y `CAMBIOS_ESPECIFICACION.md`. Las diferencias con §2 y los pendientes van ahí.
+- Comprobar nombres de columnas: `python scripts/fase0/fase0.py --verificar-config`. Revisa `config_propuesta.pq` y `etl.pq`.
+
+## Decisiones tomadas
+- **D1** Filtro: `DEPARTAMENTO_EJECUTORA = "11"` y `NIVEL_GOBIERNO` en {R, M}. F3 se filtra solo por departamento.
+- **D2** `pCorteManual = "2026-09"`: último mes completo común a F1 y F2.
+- **D3** Ingresos sin marco anual: en `pMapaIngreso`, PIA y PIM valen `null`.
+- **D4** F3: se usa `EJECUCION_TOTAL = MONTO_EJECUCION_TOTAL`; ya no se usa `DEV_ACUM_ANT`. El costo es MAX por CUI, porque se repite en cada fila.
+- **D5** FONCOR (rubro 15): por decidir. **D7** Meta de K4: por decidir.
+- **D6** MANSURLA se queda dentro del filtro de Ica.
+- `pValorTipoProyecto = "PROYECTO"`; `pAliasColumnas = {{"ANO_DOC","ANO_EJE"}}`; UTF-8 (65001), separador coma.
+
 ## Reglas permanentes
 1. **No modificar, mover ni renombrar nada dentro de `datos/`.** Solo lectura.
 2. **No inventar nombres de columnas ni códigos.** Todo nombre usado en M, DAX o scripts debe existir en los

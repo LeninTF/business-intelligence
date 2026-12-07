@@ -1,0 +1,144 @@
+﻿seccion,tabla,anio,mes,nivel,indicador,valor
+1 Filas por tabla,brz_Gasto_Ica,,,,filas,175542
+1 Filas por tabla,brz_Gasto_Ica,,,,filas TipoRegistro = Ejecución,139232
+1 Filas por tabla,brz_Gasto_Ica,,,,filas TipoRegistro = Marco anual,36310
+1 Filas por tabla,brz_Ingreso_Ica,,,,filas,15280
+1 Filas por tabla,brz_Proyectos_PI,,,,filas,124948
+2 Gasto por año,brz_Gasto_Ica,2021,,,filas,26707
+2 Gasto por año,brz_Gasto_Ica,2021,,,PIA (suma PIA_Anual),1672163229.0
+2 Gasto por año,brz_Gasto_Ica,2021,,,PIM (suma PIM_Anual),2689961596.0
+2 Gasto por año,brz_Gasto_Ica,2021,,,"Devengado (suma, hasta el corte)",2102711582.91
+2 Gasto por año,brz_Gasto_Ica,2022,,,filas,29966
+2 Gasto por año,brz_Gasto_Ica,2022,,,PIA (suma PIA_Anual),2105027173.0
+2 Gasto por año,brz_Gasto_Ica,2022,,,PIM (suma PIM_Anual),3801643760.0
+2 Gasto por año,brz_Gasto_Ica,2022,,,"Devengado (suma, hasta el corte)",2732184972.9
+2 Gasto por año,brz_Gasto_Ica,2023,,,filas,29591
+2 Gasto por año,brz_Gasto_Ica,2023,,,PIA (suma PIA_Anual),2706222334.0
+2 Gasto por año,brz_Gasto_Ica,2023,,,PIM (suma PIM_Anual),4282259102.0
+2 Gasto por año,brz_Gasto_Ica,2023,,,"Devengado (suma, hasta el corte)",3315059402.83
+2 Gasto por año,brz_Gasto_Ica,2024,,,filas,32367
+2 Gasto por año,brz_Gasto_Ica,2024,,,PIA (suma PIA_Anual),2896651542.0
+2 Gasto por año,brz_Gasto_Ica,2024,,,PIM (suma PIM_Anual),4246564158.0
+2 Gasto por año,brz_Gasto_Ica,2024,,,"Devengado (suma, hasta el corte)",3561678001.96
+2 Gasto por año,brz_Gasto_Ica,2025,,,filas,32358
+2 Gasto por año,brz_Gasto_Ica,2025,,,PIA (suma PIA_Anual),2969232139.0
+2 Gasto por año,brz_Gasto_Ica,2025,,,PIM (suma PIM_Anual),4311099386.0
+2 Gasto por año,brz_Gasto_Ica,2025,,,"Devengado (suma, hasta el corte)",3644216186.94
+2 Gasto por año,brz_Gasto_Ica,2026,,,filas,24553
+2 Gasto por año,brz_Gasto_Ica,2026,,,PIA (suma PIA_Anual),3348835688.0
+2 Gasto por año,brz_Gasto_Ica,2026,,,PIM (suma PIM_Anual),5166175799.0
+2 Gasto por año,brz_Gasto_Ica,2026,,,"Devengado (suma, hasta el corte)",3224111744.73
+3 Recaudado por año-mes,brz_Ingreso_Ica,2021,1,,Recaudado,350244326.17
+3 Recaudado por año-mes,brz_Ingreso_Ica,2021,2,,Recaudado,86819792.79
+3 Recaudado por año-mes,brz_Ingreso_Ica,2021,3,,Recaudado,83122405.02
+3 Recaudado por año-mes,brz_Ingreso_Ica,2021,4,,Recaudado,113488512.31
+3 Recaudado por año-mes,brz_Ingreso_Ica,2021,5,,Recaudado,52108091.69
+3 Recaudado por año-mes,brz_Ingreso_Ica,2021,6,,Recaudado,61948880.19
+3 Recaudado por año-mes,brz_Ingreso_Ica,2021,7,,Recaudado,320976869.51
+3 Recaudado por año-mes,brz_Ingreso_Ica,2021,8,,Recaudado,55205381.69
+3 Recaudado por año-mes,brz_Ingreso_Ica,2021,9,,Recaudado,70118645.42
+3 Recaudado por año-mes,brz_Ingreso_Ica,2021,10,,Recaudado,174810946.81
+3 Recaudado por año-mes,brz_Ingreso_Ica,2021,11,,Recaudado,79659148.07
+3 Recaudado por año-mes,brz_Ingreso_Ica,2021,12,,Recaudado,181106828.83
+3 Recaudado por año-mes,brz_Ingreso_Ica,2021,,,Recaudado total del año,1629609828.5
+3 Recaudado por año-mes,brz_Ingreso_Ica,2022,1,,Recaudado,951022169.34
+3 Recaudado por año-mes,brz_Ingreso_Ica,2022,2,,Recaudado,105942086.49
+3 Recaudado por año-mes,brz_Ingreso_Ica,2022,3,,Recaudado,138795911.71
+3 Recaudado por año-mes,brz_Ingreso_Ica,2022,4,,Recaudado,200824592.88
+3 Recaudado por año-mes,brz_Ingreso_Ica,2022,5,,Recaudado,78464788.95
+3 Recaudado por año-mes,brz_Ingreso_Ica,2022,6,,Recaudado,81120462.69
+3 Recaudado por año-mes,brz_Ingreso_Ica,2022,7,,Recaudado,637226604.66
+3 Recaudado por año-mes,brz_Ingreso_Ica,2022,8,,Recaudado,124488968.57
+3 Recaudado por año-mes,brz_Ingreso_Ica,2022,9,,Recaudado,89708780.98
+3 Recaudado por año-mes,brz_Ingreso_Ica,2022,10,,Recaudado,167783108.74
+3 Recaudado por año-mes,brz_Ingreso_Ica,2022,11,,Recaudado,84773662.81
+3 Recaudado por año-mes,brz_Ingreso_Ica,2022,12,,Recaudado,84596194.79
+3 Recaudado por año-mes,brz_Ingreso_Ica,2022,,,Recaudado total del año,2744747332.61
+3 Recaudado por año-mes,brz_Ingreso_Ica,2023,1,,Recaudado,967516717.54
+3 Recaudado por año-mes,brz_Ingreso_Ica,2023,2,,Recaudado,267469395.02
+3 Recaudado por año-mes,brz_Ingreso_Ica,2023,3,,Recaudado,130781792.23
+3 Recaudado por año-mes,brz_Ingreso_Ica,2023,4,,Recaudado,177761884.3
+3 Recaudado por año-mes,brz_Ingreso_Ica,2023,5,,Recaudado,92968020.41
+3 Recaudado por año-mes,brz_Ingreso_Ica,2023,6,,Recaudado,68929397.0
+3 Recaudado por año-mes,brz_Ingreso_Ica,2023,7,,Recaudado,634408479.07
+3 Recaudado por año-mes,brz_Ingreso_Ica,2023,8,,Recaudado,80864858.4
+3 Recaudado por año-mes,brz_Ingreso_Ica,2023,9,,Recaudado,51686817.41
+3 Recaudado por año-mes,brz_Ingreso_Ica,2023,10,,Recaudado,164854774.22
+3 Recaudado por año-mes,brz_Ingreso_Ica,2023,11,,Recaudado,79240536.73
+3 Recaudado por año-mes,brz_Ingreso_Ica,2023,12,,Recaudado,80196646.97
+3 Recaudado por año-mes,brz_Ingreso_Ica,2023,,,Recaudado total del año,2796679319.3
+3 Recaudado por año-mes,brz_Ingreso_Ica,2024,1,,Recaudado,1083688824.08
+3 Recaudado por año-mes,brz_Ingreso_Ica,2024,2,,Recaudado,151056889.61
+3 Recaudado por año-mes,brz_Ingreso_Ica,2024,3,,Recaudado,243998440.25
+3 Recaudado por año-mes,brz_Ingreso_Ica,2024,4,,Recaudado,70441052.86
+3 Recaudado por año-mes,brz_Ingreso_Ica,2024,5,,Recaudado,82602845.96
+3 Recaudado por año-mes,brz_Ingreso_Ica,2024,6,,Recaudado,91669946.78
+3 Recaudado por año-mes,brz_Ingreso_Ica,2024,7,,Recaudado,542958972.49
+3 Recaudado por año-mes,brz_Ingreso_Ica,2024,8,,Recaudado,75291831.4
+3 Recaudado por año-mes,brz_Ingreso_Ica,2024,9,,Recaudado,95601745.74
+3 Recaudado por año-mes,brz_Ingreso_Ica,2024,10,,Recaudado,153076139.67
+3 Recaudado por año-mes,brz_Ingreso_Ica,2024,11,,Recaudado,73039535.18
+3 Recaudado por año-mes,brz_Ingreso_Ica,2024,12,,Recaudado,83244715.65
+3 Recaudado por año-mes,brz_Ingreso_Ica,2024,,,Recaudado total del año,2746670939.67
+3 Recaudado por año-mes,brz_Ingreso_Ica,2025,1,,Recaudado,814203888.72
+3 Recaudado por año-mes,brz_Ingreso_Ica,2025,2,,Recaudado,102586554.34
+3 Recaudado por año-mes,brz_Ingreso_Ica,2025,3,,Recaudado,192001817.49
+3 Recaudado por año-mes,brz_Ingreso_Ica,2025,4,,Recaudado,155905291.2
+3 Recaudado por año-mes,brz_Ingreso_Ica,2025,5,,Recaudado,86149221.26
+3 Recaudado por año-mes,brz_Ingreso_Ica,2025,6,,Recaudado,516741464.94
+3 Recaudado por año-mes,brz_Ingreso_Ica,2025,7,,Recaudado,120935690.12
+3 Recaudado por año-mes,brz_Ingreso_Ica,2025,8,,Recaudado,76256667.33
+3 Recaudado por año-mes,brz_Ingreso_Ica,2025,9,,Recaudado,91202379.13
+3 Recaudado por año-mes,brz_Ingreso_Ica,2025,10,,Recaudado,223445052.31
+3 Recaudado por año-mes,brz_Ingreso_Ica,2025,11,,Recaudado,95755090.93
+3 Recaudado por año-mes,brz_Ingreso_Ica,2025,12,,Recaudado,106995148.12
+3 Recaudado por año-mes,brz_Ingreso_Ica,2025,,,Recaudado total del año,2582178265.89
+3 Recaudado por año-mes,brz_Ingreso_Ica,2026,1,,Recaudado,1094744702.3
+3 Recaudado por año-mes,brz_Ingreso_Ica,2026,2,,Recaudado,186855710.17
+3 Recaudado por año-mes,brz_Ingreso_Ica,2026,3,,Recaudado,67168184.26
+3 Recaudado por año-mes,brz_Ingreso_Ica,2026,4,,Recaudado,212144585.08
+3 Recaudado por año-mes,brz_Ingreso_Ica,2026,5,,Recaudado,162352281.79
+3 Recaudado por año-mes,brz_Ingreso_Ica,2026,6,,Recaudado,157402783.46
+3 Recaudado por año-mes,brz_Ingreso_Ica,2026,7,,Recaudado,491992301.16
+3 Recaudado por año-mes,brz_Ingreso_Ica,2026,8,,Recaudado,132280497.03
+3 Recaudado por año-mes,brz_Ingreso_Ica,2026,9,,Recaudado,186094308.08
+3 Recaudado por año-mes,brz_Ingreso_Ica,2026,,,Recaudado total del año,2691035353.33
+4 UE por nivel,brz_Gasto_Ica,,,M,UE distintas (SEC_EJEC),44
+4 UE por nivel,brz_Gasto_Ica,,,R,UE distintas (SEC_EJEC),17
+4 UE por nivel,brz_Gasto_Ica,,,Total,UE distintas (SEC_EJEC),61
+4 UE por nivel,brz_Ingreso_Ica,,,M,UE distintas (SEC_EJEC),44
+4 UE por nivel,brz_Ingreso_Ica,,,R,UE distintas (SEC_EJEC),17
+4 UE por nivel,brz_Ingreso_Ica,,,Total,UE distintas (SEC_EJEC),61
+5 Proyectos,brz_Proyectos_PI,,,,CUI distintos,6433
+5 Proyectos,brz_Proyectos_PI,,,,Costo: suma por CUI de MAX(COSTO_ACTUALIZADO) en su último archivo,20803343392.58
+5 Proyectos,brz_Proyectos_PI,,,,Ejecución acumulada: suma por CUI de EJECUCION_TOTAL en su último archivo,9248922438.24
+5 Proyectos,brz_Proyectos_PI,2021,,,filas,18617
+5 Proyectos,brz_Proyectos_PI,2021,,,CUI distintos,1790
+5 Proyectos,brz_Proyectos_PI,2021,,,Ejecución total (suma EJECUCION_TOTAL),2594905090.0
+5 Proyectos,brz_Proyectos_PI,2021,,,PIM (suma),951250475.0
+5 Proyectos,brz_Proyectos_PI,2021,,,Devengado del año (suma DEVENGADO_ANIO),501528240.9
+5 Proyectos,brz_Proyectos_PI,2022,,,filas,20276
+5 Proyectos,brz_Proyectos_PI,2022,,,CUI distintos,2496
+5 Proyectos,brz_Proyectos_PI,2022,,,Ejecución total (suma EJECUCION_TOTAL),3406856708.85
+5 Proyectos,brz_Proyectos_PI,2022,,,PIM (suma),1923081773.0
+5 Proyectos,brz_Proyectos_PI,2022,,,Devengado del año (suma DEVENGADO_ANIO),1005436567.59
+5 Proyectos,brz_Proyectos_PI,2023,,,filas,21030
+5 Proyectos,brz_Proyectos_PI,2023,,,CUI distintos,2684
+5 Proyectos,brz_Proyectos_PI,2023,,,Ejecución total (suma EJECUCION_TOTAL),3907516298.14
+5 Proyectos,brz_Proyectos_PI,2023,,,PIM (suma),1896851175.0
+5 Proyectos,brz_Proyectos_PI,2023,,,Devengado del año (suma DEVENGADO_ANIO),1133668519.17
+5 Proyectos,brz_Proyectos_PI,2024,,,filas,22159
+5 Proyectos,brz_Proyectos_PI,2024,,,CUI distintos,2893
+5 Proyectos,brz_Proyectos_PI,2024,,,Ejecución total (suma EJECUCION_TOTAL),4613216838.25
+5 Proyectos,brz_Proyectos_PI,2024,,,PIM (suma),1884905570.0
+5 Proyectos,brz_Proyectos_PI,2024,,,Devengado del año (suma DEVENGADO_ANIO),1325491654.14
+5 Proyectos,brz_Proyectos_PI,2025,,,filas,21593
+5 Proyectos,brz_Proyectos_PI,2025,,,CUI distintos,2633
+5 Proyectos,brz_Proyectos_PI,2025,,,Ejecución total (suma EJECUCION_TOTAL),4779540967.8
+5 Proyectos,brz_Proyectos_PI,2025,,,PIM (suma),1748209319.0
+5 Proyectos,brz_Proyectos_PI,2025,,,Devengado del año (suma DEVENGADO_ANIO),1229162910.69
+5 Proyectos,brz_Proyectos_PI,2026,,,filas,21273
+5 Proyectos,brz_Proyectos_PI,2026,,,CUI distintos,2119
+5 Proyectos,brz_Proyectos_PI,2026,,,Ejecución total (suma EJECUCION_TOTAL),5627086891.59
+5 Proyectos,brz_Proyectos_PI,2026,,,PIM (suma),2390934590.0
+5 Proyectos,brz_Proyectos_PI,2026,,,Devengado del año (suma DEVENGADO_ANIO),1642089524.49

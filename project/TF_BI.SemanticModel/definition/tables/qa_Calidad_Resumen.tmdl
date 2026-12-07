@@ -1,0 +1,80 @@
+table qa_Calidad_Resumen
+	lineageTag: f023856d-ae1c-58f5-b295-aa2af2fe654f
+
+	column Fuente
+		dataType: string
+		lineageTag: 44dab01e-35f1-5621-8dc5-fc79b8f04a91
+		summarizeBy: none
+		sourceColumn: Fuente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Registros iniciales'
+		dataType: int64
+		formatString: 0
+		lineageTag: 588acd82-d4ca-5f7d-848b-de1d64bcb56a
+		summarizeBy: sum
+		sourceColumn: Registros iniciales
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Registros eliminados'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b2b36a8-a742-5592-8b1d-0a9391ce9445
+		summarizeBy: sum
+		sourceColumn: Registros eliminados
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Motivo técnico'
+		dataType: string
+		lineageTag: 6d39817c-a274-5c3b-8f14-e03ebaf511b6
+		summarizeBy: none
+		sourceColumn: Motivo técnico
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ajustes estructurales (unpivot, agregación, marco anual)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 76f57bd9-9297-5223-b266-afe25df8507b
+		summarizeBy: sum
+		sourceColumn: Ajustes estructurales (unpivot, agregación, marco anual)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Registros finales'
+		dataType: int64
+		formatString: 0
+		lineageTag: dabd58c0-8ba6-5b27-ad15-a6f104d53c98
+		summarizeBy: sum
+		sourceColumn: Registros finales
+
+		annotation SummarizationSetBy = Automatic
+
+	partition qa_Calidad_Resumen = m
+		mode: import
+		queryGroup: '04_Calidad'
+		source =
+				// qa_Calidad_Resumen (CARGA: sí) — el formato que pide la guía (Fuente · Iniciales · Eliminados + motivo · Finales)
+				let
+				    Resumen = Table.Group(qa_Calidad, {"Fuente"}, {
+				        {"Registros iniciales",  each List.Sum(Table.SelectRows(_, each [Orden] = 1)[Registros]), Int64.Type},
+				        {"Registros eliminados", each -List.Sum(Table.SelectRows(_, each List.Contains({2, 3, 4, 7, 9}, [Orden]))[Registros]), Int64.Type},
+				        {"Motivo técnico",       each Text.Combine(List.Distinct(
+				                                     Table.SelectRows(_, each List.Contains({2, 3, 4, 7, 9}, [Orden]) and [Registros] <> 0)[Motivo]), " · "), type text},
+				        {"Ajustes estructurales (unpivot, agregación, marco anual)",
+				                                 each List.Sum(Table.SelectRows(_, each List.Contains({6, 8, 10}, [Orden]))[Registros]), Int64.Type},
+				        {"Registros finales",    each List.Sum(Table.SelectRows(_, each [Orden] = 11)[Registros]), Int64.Type}}),
+				    // Esquema final: nombre y tipo de cada columna que se carga
+				    Tipos = {
+				        {"Fuente", type text}, {"Registros iniciales", Int64.Type}, {"Registros eliminados", Int64.Type}, {"Motivo técnico", type text},
+				        {"Ajustes estructurales (unpivot, agregación, marco anual)", Int64.Type}, {"Registros finales", Int64.Type}
+				    },
+				    Sel     = Table.SelectColumns(Resumen, List.Transform(Tipos, each _{0})),
+				    Tipado  = Table.TransformColumnTypes(Sel, Tipos)
+				in
+				    Tipado
+
+	annotation PBI_ResultType = Table

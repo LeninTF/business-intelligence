@@ -1,0 +1,188 @@
+table brz_Ingreso_Ica
+	isHidden
+	lineageTag: 0740f64c-3e01-59d4-9f63-b51579f60fcf
+
+	column Fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a9865b5e-9763-5eda-8caa-274b8dcf8bed
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Anio
+		dataType: int64
+		formatString: 0
+		lineageTag: e784b221-5710-5f3c-8612-c372585e6df6
+		summarizeBy: none
+		sourceColumn: Anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column TipoRegistro
+		dataType: string
+		lineageTag: 242a2ac3-817e-58b1-9940-04e3e65c550a
+		summarizeBy: none
+		sourceColumn: TipoRegistro
+
+		annotation SummarizationSetBy = Automatic
+
+	column Recaudado
+		dataType: double
+		lineageTag: 92f3abad-5957-59c1-8f4d-3d7429f3e4cc
+		summarizeBy: sum
+		sourceColumn: Recaudado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SEC_EJEC
+		dataType: string
+		lineageTag: 2a6b8617-dcbb-5917-a7c5-31252df9e53b
+		summarizeBy: none
+		sourceColumn: SEC_EJEC
+
+		annotation SummarizationSetBy = Automatic
+
+	column EJECUTORA_NOMBRE
+		dataType: string
+		lineageTag: 4229f697-3277-5ae7-a96a-5690ba9ed8eb
+		summarizeBy: none
+		sourceColumn: EJECUTORA_NOMBRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column NIVEL_GOBIERNO
+		dataType: string
+		lineageTag: 0a5de145-54d3-587b-ab85-9dedff1478be
+		summarizeBy: none
+		sourceColumn: NIVEL_GOBIERNO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DEPTO_UE
+		dataType: string
+		lineageTag: 7e7afa95-119b-55d3-8a3f-9e7d839651ec
+		summarizeBy: none
+		sourceColumn: DEPTO_UE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DEPTO_UE_NOMBRE
+		dataType: string
+		lineageTag: b7aa3033-794e-5c6c-962f-434fa9f7ba9f
+		summarizeBy: none
+		sourceColumn: DEPTO_UE_NOMBRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROV_UE
+		dataType: string
+		lineageTag: 165d5128-8718-529b-814d-aa53dfef1504
+		summarizeBy: none
+		sourceColumn: PROV_UE
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROV_UE_NOMBRE
+		dataType: string
+		lineageTag: 55d7a29a-15d1-5a6a-b8c4-8e7f597f65b4
+		summarizeBy: none
+		sourceColumn: PROV_UE_NOMBRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIST_UE
+		dataType: string
+		lineageTag: 52ce1ada-99e8-5a4c-ad7d-5bd7d017d61a
+		summarizeBy: none
+		sourceColumn: DIST_UE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIST_UE_NOMBRE
+		dataType: string
+		lineageTag: d8339622-753c-565c-9b7c-8bd0b59abd15
+		summarizeBy: none
+		sourceColumn: DIST_UE_NOMBRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column UBIGEO
+		dataType: string
+		lineageTag: e4072f94-7f03-599d-9883-9acec7a01ae8
+		summarizeBy: none
+		sourceColumn: UBIGEO
+
+		annotation SummarizationSetBy = Automatic
+
+	column FUENTE
+		dataType: string
+		lineageTag: 034e958a-0277-54ca-8ea2-d7cee1c3633f
+		summarizeBy: none
+		sourceColumn: FUENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column FUENTE_NOMBRE
+		dataType: string
+		lineageTag: 5d663121-cdef-54a9-b80d-bdad48469a3e
+		summarizeBy: none
+		sourceColumn: FUENTE_NOMBRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column RUBRO
+		dataType: string
+		lineageTag: 08dc7ca5-841c-5fb7-9ec0-e81cb6ca7e83
+		summarizeBy: none
+		sourceColumn: RUBRO
+
+		annotation SummarizationSetBy = Automatic
+
+	column RUBRO_NOMBRE
+		dataType: string
+		lineageTag: 8c5a6659-b7e4-57f9-8145-340a3b9149ab
+		summarizeBy: none
+		sourceColumn: RUBRO_NOMBRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column FuenteRubroKey
+		dataType: string
+		lineageTag: 2b021c9e-67e5-51c7-ac67-12547a67e8ce
+		summarizeBy: none
+		sourceColumn: FuenteRubroKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition brz_Ingreso_Ica = m
+		mode: import
+		queryGroup: '03_Bronce'
+		source =
+				// brz_Ingreso_Ica (CARGA: sí · oculta) — mismo corte; el recaudado puede ser negativo (devoluciones) y se conserva
+				let
+				    Datos     = Table.Combine(List.Transform(prc_Ingreso[Resultado], each [Datos])),
+				    Corte     = fnCorte(List.Max(Datos[Fecha])),
+				    // F2 llega hasta un octubre 2026 incompleto: se corta en pCorteManual
+				    Truncado  = Table.SelectRows(Datos, each [Fecha] <= Corte),
+				    ConUbigeo = Table.AddColumn(Truncado, "UBIGEO", each fnUbigeo([DEPTO_UE], [PROV_UE]?, [DIST_UE]?), type text),
+				    ConFuente = Table.AddColumn(ConUbigeo, "FuenteRubroKey", each Text.Combine(List.RemoveNulls({[FUENTE], [RUBRO]?}), "|"), type text),
+				    // Esquema final: nombre y tipo de cada columna que se carga
+				    Tipos = {
+				        {"Fecha", type date}, {"Anio", Int64.Type}, {"TipoRegistro", type text}, {"Recaudado", type number},
+				        {"SEC_EJEC", type text}, {"EJECUTORA_NOMBRE", type text}, {"NIVEL_GOBIERNO", type text},
+				        {"DEPTO_UE", type text}, {"DEPTO_UE_NOMBRE", type text}, {"PROV_UE", type text}, {"PROV_UE_NOMBRE", type text},
+				        {"DIST_UE", type text}, {"DIST_UE_NOMBRE", type text}, {"UBIGEO", type text},
+				        {"FUENTE", type text}, {"FUENTE_NOMBRE", type text}, {"RUBRO", type text}, {"RUBRO_NOMBRE", type text}, {"FuenteRubroKey", type text}
+				    },
+				    Sel       = Table.SelectColumns(ConFuente, List.Transform(Tipos, each _{0})),
+				    Tipado    = Table.TransformColumnTypes(Sel, Tipos)
+				in
+				    Tipado
+
+	annotation PBI_ResultType = Table

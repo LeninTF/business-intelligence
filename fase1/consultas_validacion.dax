@@ -1,0 +1,89 @@
+// ============================================================================================
+// Iteración 2 · T5 — Consultas de validación del ETL (NO son medidas del modelo)
+// Dónde: Power BI Desktop → Vista de consultas DAX → pegar UNA consulta (EVALUATE) → Ejecutar.
+// Comparar con fase1/totales_esperados.csv (calculado con DuckDB desde los CSV NACIONALES).
+// El número de cada consulta coincide con la columna "seccion" del CSV. Diferencia aceptable: < 0,01
+// por redondeo. Cualquier otra diferencia → enviar la consulta, el valor de Power BI y el del CSV.
+// ============================================================================================
+
+
+// ---- 1 Filas por tabla ---------------------------------------------------------------------
+EVALUATE
+{
+    ( "brz_Gasto_Ica",    "filas",                            COUNTROWS ( brz_Gasto_Ica ) ),
+    ( "brz_Gasto_Ica",    "filas TipoRegistro = Ejecución",   CALCULATE ( COUNTROWS ( brz_Gasto_Ica ), brz_Gasto_Ica[TipoRegistro] = "Ejecución" ) ),
+    ( "brz_Gasto_Ica",    "filas TipoRegistro = Marco anual", CALCULATE ( COUNTROWS ( brz_Gasto_Ica ), brz_Gasto_Ica[TipoRegistro] = "Marco anual" ) ),
+    ( "brz_Ingreso_Ica",  "filas",                            COUNTROWS ( brz_Ingreso_Ica ) ),
+    ( "brz_Proyectos_PI", "filas",                            COUNTROWS ( brz_Proyectos_PI ) )
+}
+
+
+// ---- 2 Gasto por año (PIA, PIM y devengado hasta el corte pCorteManual) ---------------------
+EVALUATE
+SUMMARIZECOLUMNS (
+    brz_Gasto_Ica[Anio],
+    "filas",                            COUNTROWS ( brz_Gasto_Ica ),
+    "PIA (suma PIA_Anual)",             SUM ( brz_Gasto_Ica[PIA_Anual] ),
+    "PIM (suma PIM_Anual)",             SUM ( brz_Gasto_Ica[PIM_Anual] ),
+    "Devengado (suma, hasta el corte)", SUM ( brz_Gasto_Ica[Devengado] )
+)
+ORDER BY brz_Gasto_Ica[Anio]
+
+
+// ---- 3 Recaudado por año-mes (último mes = pCorteManual) -------------------------------------
+EVALUATE
+ADDCOLUMNS (
+    SUMMARIZECOLUMNS ( brz_Ingreso_Ica[Anio], brz_Ingreso_Ica[Fecha], "Recaudado", SUM ( brz_Ingreso_Ica[Recaudado] ) ),
+    "mes", MONTH ( brz_Ingreso_Ica[Fecha] )
+)
+ORDER BY brz_Ingreso_Ica[Fecha]
+
+// 3b Recaudado total del año
+EVALUATE
+SUMMARIZECOLUMNS ( brz_Ingreso_Ica[Anio], "Recaudado total del año", SUM ( brz_Ingreso_Ica[Recaudado] ) )
+ORDER BY brz_Ingreso_Ica[Anio]
+
+
+// ---- 4 UE por nivel (SEC_EJEC distintos) ------------------------------------------------------
+EVALUATE
+UNION (
+    SELECTCOLUMNS ( SUMMARIZECOLUMNS ( brz_Gasto_Ica[NIVEL_GOBIERNO], "n", DISTINCTCOUNT ( brz_Gasto_Ica[SEC_EJEC] ) ),
+        "tabla", "brz_Gasto_Ica", "nivel", brz_Gasto_Ica[NIVEL_GOBIERNO], "UE distintas (SEC_EJEC)", [n] ),
+    { ( "brz_Gasto_Ica", "Total", DISTINCTCOUNT ( brz_Gasto_Ica[SEC_EJEC] ) ) },
+    SELECTCOLUMNS ( SUMMARIZECOLUMNS ( brz_Ingreso_Ica[NIVEL_GOBIERNO], "n", DISTINCTCOUNT ( brz_Ingreso_Ica[SEC_EJEC] ) ),
+        "tabla", "brz_Ingreso_Ica", "nivel", brz_Ingreso_Ica[NIVEL_GOBIERNO], "UE distintas (SEC_EJEC)", [n] ),
+    { ( "brz_Ingreso_Ica", "Total", DISTINCTCOUNT ( brz_Ingreso_Ica[SEC_EJEC] ) ) }
+)
+
+
+// ---- 5 Proyectos (F3: cada archivo es acumulado; el costo se repite por fila → MAX por CUI) ----
+// 5a Totales: cada CUI se toma de su ÚLTIMO archivo (año más reciente en que aparece)
+EVALUATE
+{
+    ( "CUI distintos", DISTINCTCOUNT ( brz_Proyectos_PI[CUI] ) ),
+    ( "Costo: suma por CUI de MAX(COSTO_ACTUALIZADO) en su último archivo",
+        SUMX ( VALUES ( brz_Proyectos_PI[CUI] ),
+            VAR UltimoAnio = CALCULATE ( MAX ( brz_Proyectos_PI[Anio] ) )
+            RETURN CALCULATE ( MAX ( brz_Proyectos_PI[COSTO_ACTUALIZADO] ), brz_Proyectos_PI[Anio] = UltimoAnio ) ) ),
+    ( "Ejecución acumulada: suma por CUI de EJECUCION_TOTAL en su último archivo",
+        SUMX ( VALUES ( brz_Proyectos_PI[CUI] ),
+            VAR UltimoAnio = CALCULATE ( MAX ( brz_Proyectos_PI[Anio] ) )
+            RETURN CALCULATE ( SUM ( brz_Proyectos_PI[EJECUCION_TOTAL] ), brz_Proyectos_PI[Anio] = UltimoAnio ) ) )
+}
+
+// 5b Por archivo (año)
+EVALUATE
+SUMMARIZECOLUMNS (
+    brz_Proyectos_PI[Anio],
+    "filas",                                    COUNTROWS ( brz_Proyectos_PI ),
+    "CUI distintos",                            DISTINCTCOUNT ( brz_Proyectos_PI[CUI] ),
+    "Ejecución total (suma EJECUCION_TOTAL)",   SUM ( brz_Proyectos_PI[EJECUCION_TOTAL] ),
+    "PIM (suma)",                               SUM ( brz_Proyectos_PI[PIM] ),
+    "Devengado del año (suma DEVENGADO_ANIO)",  SUM ( brz_Proyectos_PI[DEVENGADO_ANIO] )
+)
+ORDER BY brz_Proyectos_PI[Anio]
+
+
+// ---- 6 Calidad: la tabla de control debe cuadrar sola ----------------------------------------
+// Registros iniciales = fuera de Ica + nivel excluido + filas que entran (ver qa_Calidad_Resumen)
+EVALUATE qa_Calidad_Resumen

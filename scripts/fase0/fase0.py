@@ -743,8 +743,8 @@ def t3_esquema(esquema, marcadas):
 # ----------------------------------------------------------------------------------------------
 # Verificación de fase0/config_propuesta.pq contra los encabezados reales
 # ----------------------------------------------------------------------------------------------
-def verificar_config():
-    pq = (SALIDA / "config_propuesta.pq").read_text(encoding="utf-8")
+def verificar_un_pq(ruta):
+    pq = ruta.read_text(encoding="utf-8")
     columnas = {}
     with (SALIDA / "esquema_por_archivo.csv").open(encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
@@ -779,15 +779,50 @@ def verificar_config():
                 if b not in todas:
                     problemas.append(f"pAliasColumnas: estándar '{b}' no existe en ningún archivo")
         elif bloque == "pCorteManual":
-            for v in re.findall(r"\"([^\"]*)\"", codigo):
+            for v in re.findall(r"\"([^\"]*)\"", codigo.split(" meta ", 1)[0]):  # el meta trae Type = "Text"
                 revisados += 1
                 if v and not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", v):
                     problemas.append(f"pCorteManual: '{v}' no tiene formato AAAA-MM")
-    print(f"Valores revisados: {revisados}")
+    print(f"{ruta.relative_to(RAIZ)} — valores de mapas revisados: {revisados}")
+    if ruta.name == "etl.pq":
+        problemas += verificar_literales_etl(pq, columnas, todas)
     for p in problemas:
         print("  PROBLEMA:", p)
     print("OK: todos los nombres existen en los archivos." if not problemas else f"{len(problemas)} problema(s).")
     return 1 if problemas or not revisados else 0
+
+
+# Literales en MAYÚSCULAS del ETL que NO son columnas de los CSV, con su motivo
+NO_SON_COLUMNAS = {
+    "ICA": "valor del filtro territorial (nombre de departamento)",
+    "PROYECTO": "valor de TIPO_ACT_PROY (pValorTipoProyecto)",
+    "SETIEMBRE": "variante de mes que acepta fnMesDesdeNombre",
+    "COLUMNA_MES": "columna temporal del unpivot", "MES": "columna temporal del unpivot",
+    "MONTO": "columna temporal del unpivot", "SIN_CUI": "valor de CUI_KEY para actividades",
+    "UBIGEO": "columna calculada en brz_*", "CUI_KEY": "columna calculada en brz_Gasto_Ica",
+    "COSTO_": "prefijo excluido del escaneo PII", "MONTO_": "prefijo de montos (pPrefijoMontos)",
+}
+
+
+def verificar_literales_etl(pq, columnas, todas):
+    """Cada literal en MAYÚSCULAS del M debe ser columna real, clave canónica de un mapa, mes, patrón PII,
+    prefijo mensual verificado o estar en NO_SON_COLUMNAS (con motivo)."""
+    codigo = "\n".join(l.split("//", 1)[0] for l in pq.splitlines())
+    canonicas = set()
+    for m in re.finditer(r"shared pMapa\w+ =(.*?);\n", codigo, re.S):
+        canonicas |= set(re.findall(r"(\w+)\s*=\s*(?:\"[^\"]*\"|null)", m.group(1)))
+    prefijos = set(re.findall(r"PrefijoMensual\s*=\s*\"([^\"]+)\"", codigo))
+    permitidos = canonicas | prefijos | {m for m, _ in _MESES} | set(PATRONES_PII) | set(NO_SON_COLUMNAS)
+    literales = set(re.findall(r"\"([A-Z][A-Z0-9_]+)\"", codigo))
+    sueltos = sorted(l for l in literales if l not in todas and l not in permitidos)
+    print(f"  literales en MAYÚSCULAS revisados: {len(literales)} "
+          f"({len(literales & todas)} columnas reales, {len(literales - todas)} claves/meses/patrones/internos)")
+    return [f"etl.pq: literal '{l}' no es columna de ningún CSV ni nombre interno conocido" for l in sueltos]
+
+
+def verificar_config():
+    """Revisa la propuesta de la Fase 0 y el ETL de la Fase 1 (fuente única del TMDL del .pbip)."""
+    return max(verificar_un_pq(SALIDA / "config_propuesta.pq"), verificar_un_pq(RAIZ / "scripts" / "fase1" / "etl.pq"))
 
 
 # ----------------------------------------------------------------------------------------------

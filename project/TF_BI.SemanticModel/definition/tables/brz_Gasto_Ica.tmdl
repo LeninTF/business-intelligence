@@ -1,0 +1,338 @@
+table brz_Gasto_Ica
+	isHidden
+	lineageTag: 769dbc17-ad53-500f-acf6-556530df29b0
+
+	column Fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4096bdb5-e7d0-5252-bf62-a050011f47b3
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 53861d95-8b01-55a3-8d33-81d247f1b02b
+		summarizeBy: none
+		sourceColumn: Anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column TipoRegistro
+		dataType: string
+		lineageTag: da590cb2-d2af-57c6-862e-f7eb769a07a1
+		summarizeBy: none
+		sourceColumn: TipoRegistro
+
+		annotation SummarizationSetBy = Automatic
+
+	column Devengado
+		dataType: double
+		lineageTag: 6b92205b-104d-504c-8e5b-c0de3648e3f5
+		summarizeBy: sum
+		sourceColumn: Devengado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PIA_Anual
+		dataType: double
+		lineageTag: 800d55d9-2ec4-540b-ae35-bdf83f1f016e
+		summarizeBy: sum
+		sourceColumn: PIA_Anual
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PIM_Anual
+		dataType: double
+		lineageTag: 7787a300-5850-53d2-a2b2-9f9ea73a4dfc
+		summarizeBy: sum
+		sourceColumn: PIM_Anual
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SEC_EJEC
+		dataType: string
+		lineageTag: 83e5445c-b77a-5a04-9e6c-62429450ecb0
+		summarizeBy: none
+		sourceColumn: SEC_EJEC
+
+		annotation SummarizationSetBy = Automatic
+
+	column EJECUTORA_NOMBRE
+		dataType: string
+		lineageTag: ed7cc0b1-2cb7-534b-83f1-2e3a7b0eab91
+		summarizeBy: none
+		sourceColumn: EJECUTORA_NOMBRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column PLIEGO_NOMBRE
+		dataType: string
+		lineageTag: 0aefadb5-3917-526f-b94b-78452f2f3504
+		summarizeBy: none
+		sourceColumn: PLIEGO_NOMBRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SECTOR_NOMBRE
+		dataType: string
+		lineageTag: 7a6fbd2d-821a-56a4-a75c-566784fc4984
+		summarizeBy: none
+		sourceColumn: SECTOR_NOMBRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column NIVEL_GOBIERNO
+		dataType: string
+		lineageTag: ead7cddc-4bd4-589a-8d6c-be68a14b4e02
+		summarizeBy: none
+		sourceColumn: NIVEL_GOBIERNO
+
+		annotation SummarizationSetBy = Automatic
+
+	column NIVEL_GOBIERNO_NOMBRE
+		dataType: string
+		lineageTag: 22cf79b8-c56c-5fb4-bc20-518f54d2b0af
+		summarizeBy: none
+		sourceColumn: NIVEL_GOBIERNO_NOMBRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DEPTO_UE
+		dataType: string
+		lineageTag: 79fee853-0484-5b6e-a402-469cff9b306f
+		summarizeBy: none
+		sourceColumn: DEPTO_UE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DEPTO_UE_NOMBRE
+		dataType: string
+		lineageTag: 8c5bf884-109a-5d39-affa-7f6f697065c1
+		summarizeBy: none
+		sourceColumn: DEPTO_UE_NOMBRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROV_UE
+		dataType: string
+		lineageTag: 656bc5b9-24dc-5d9d-8062-8a2e062d8fad
+		summarizeBy: none
+		sourceColumn: PROV_UE
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROV_UE_NOMBRE
+		dataType: string
+		lineageTag: cdbf8a26-c213-5a0e-a469-42278ef8e02a
+		summarizeBy: none
+		sourceColumn: PROV_UE_NOMBRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIST_UE
+		dataType: string
+		lineageTag: 20fa8d43-4756-58a2-9836-6465a64a627e
+		summarizeBy: none
+		sourceColumn: DIST_UE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIST_UE_NOMBRE
+		dataType: string
+		lineageTag: 374a5354-93c8-52ab-ba1d-2678f18e09bd
+		summarizeBy: none
+		sourceColumn: DIST_UE_NOMBRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column UBIGEO
+		dataType: string
+		lineageTag: 7e750fb3-ab5b-5d6c-aa93-65445bfebaee
+		summarizeBy: none
+		sourceColumn: UBIGEO
+
+		annotation SummarizationSetBy = Automatic
+
+	column FUNCION
+		dataType: string
+		lineageTag: 90ca4ca4-ac73-5828-a19e-72ab0afeab67
+		summarizeBy: none
+		sourceColumn: FUNCION
+
+		annotation SummarizationSetBy = Automatic
+
+	column FUNCION_NOMBRE
+		dataType: string
+		lineageTag: ff5f5e0e-bcfc-5b9d-8326-bdf11ff140a8
+		summarizeBy: none
+		sourceColumn: FUNCION_NOMBRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIVISION_FUNCIONAL
+		dataType: string
+		lineageTag: 42e5d6d2-111b-5240-b50e-5164c11994b6
+		summarizeBy: none
+		sourceColumn: DIVISION_FUNCIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIVISION_FUNCIONAL_NOMBRE
+		dataType: string
+		lineageTag: 69119364-5afb-5357-ad01-fb1cfd6afa50
+		summarizeBy: none
+		sourceColumn: DIVISION_FUNCIONAL_NOMBRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_FUNCIONAL
+		dataType: string
+		lineageTag: f98dcf78-ae09-57d2-bbe8-d1de3c326513
+		summarizeBy: none
+		sourceColumn: GRUPO_FUNCIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_FUNCIONAL_NOMBRE
+		dataType: string
+		lineageTag: 35708f7b-9176-5ea3-afeb-b4f1c8576221
+		summarizeBy: none
+		sourceColumn: GRUPO_FUNCIONAL_NOMBRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClasifFuncKey
+		dataType: string
+		lineageTag: 428c3d94-f19d-5a59-956e-6d750d34d7f7
+		summarizeBy: none
+		sourceColumn: ClasifFuncKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column FUENTE
+		dataType: string
+		lineageTag: cea9f388-ef64-5fa8-8d31-8249acb88f37
+		summarizeBy: none
+		sourceColumn: FUENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column FUENTE_NOMBRE
+		dataType: string
+		lineageTag: b4ac559d-88d7-5222-9280-7ad8342302c7
+		summarizeBy: none
+		sourceColumn: FUENTE_NOMBRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column RUBRO
+		dataType: string
+		lineageTag: 1704dff8-106e-5817-a918-07d268d92eb9
+		summarizeBy: none
+		sourceColumn: RUBRO
+
+		annotation SummarizationSetBy = Automatic
+
+	column RUBRO_NOMBRE
+		dataType: string
+		lineageTag: 8625898e-0093-524d-a16b-1255999ba03a
+		summarizeBy: none
+		sourceColumn: RUBRO_NOMBRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column FuenteRubroKey
+		dataType: string
+		lineageTag: 92f99f04-8e83-58bd-b532-e8ab712f024a
+		summarizeBy: none
+		sourceColumn: FuenteRubroKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO_ACT_PROY
+		dataType: string
+		lineageTag: 1f829e53-fd4a-5f91-9a6e-3cc3c5aff30d
+		summarizeBy: none
+		sourceColumn: TIPO_ACT_PROY
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUI
+		dataType: string
+		lineageTag: 2e4f04ec-bc4e-57c7-9e2e-acd2ff6c3dc3
+		summarizeBy: none
+		sourceColumn: CUI
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUI_NOMBRE
+		dataType: string
+		lineageTag: 4cab2f70-127c-5a28-b20b-632afa760a47
+		summarizeBy: none
+		sourceColumn: CUI_NOMBRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUI_KEY
+		dataType: string
+		lineageTag: 0bfdf98d-6f9b-5592-a150-716d2d50a8c1
+		summarizeBy: none
+		sourceColumn: CUI_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+	partition brz_Gasto_Ica = m
+		mode: import
+		queryGroup: '03_Bronce'
+		source =
+				// brz_Gasto_Ica (CARGA: sí · oculta) — consolida los 6 años, corta al último mes cerrado y arma las llaves del modelo
+				let
+				    Datos     = Table.Combine(List.Transform(prc_Gasto[Resultado], each [Datos])),
+				    UltimoMes = List.Max(Table.SelectRows(Datos, each [TipoRegistro] = "Ejecución")[Fecha]),
+				    // pCorteManual = "2026-09" → 2026-09-01
+				    Corte     = fnCorte(UltimoMes),
+				    // Se eliminan los meses abiertos posteriores al corte (el marco anual se conserva)
+				    Truncado  = Table.SelectRows(Datos, each [Anio] <= Date.Year(Corte)
+				                    and ([TipoRegistro] = "Marco anual" or [Fecha] <= Corte)),
+				    // El marco anual del año en curso se fecha en el mes de corte (los años cerrados quedan en diciembre)
+				    Redatado  = Table.ReplaceValue(Truncado, each [Fecha],
+				                    each if [TipoRegistro] = "Marco anual" and [Anio] = Date.Year(Corte) then Corte else [Fecha],
+				                    Replacer.ReplaceValue, {"Fecha"}),
+				    // Llaves para las dimensiones de la Iteración 3
+				    ConUbigeo = Table.AddColumn(Redatado, "UBIGEO", each fnUbigeo([DEPTO_UE], [PROV_UE]?, [DIST_UE]?), type text),
+				    ConClasif = Table.AddColumn(ConUbigeo, "ClasifFuncKey", each
+				                    Text.Combine(List.RemoveNulls({[FUNCION], [DIVISION_FUNCIONAL]?, [GRUPO_FUNCIONAL]?}), "|"), type text),
+				    ConFuente = Table.AddColumn(ConClasif, "FuenteRubroKey", each Text.Combine(List.RemoveNulls({[FUENTE], [RUBRO]?}), "|"), type text),
+				    // CUI de 7 dígitos solo para proyectos (TIPO_ACT_PROY = "PROYECTO"); las actividades van a "SIN_CUI"
+				    ConCUI    = Table.AddColumn(ConFuente, "CUI_KEY", each
+				                    if [TIPO_ACT_PROY] = pValorTipoProyecto and [CUI] <> "" then Text.PadStart([CUI], 7, "0") else "SIN_CUI", type text),
+				    // Esquema final: nombre y tipo de cada columna que se carga (el TMDL declara exactamente estas)
+				    Tipos = {
+				        {"Fecha", type date}, {"Anio", Int64.Type}, {"TipoRegistro", type text},
+				        {"Devengado", type number}, {"PIA_Anual", type number}, {"PIM_Anual", type number},
+				        {"SEC_EJEC", type text}, {"EJECUTORA_NOMBRE", type text}, {"PLIEGO_NOMBRE", type text}, {"SECTOR_NOMBRE", type text},
+				        {"NIVEL_GOBIERNO", type text}, {"NIVEL_GOBIERNO_NOMBRE", type text},
+				        {"DEPTO_UE", type text}, {"DEPTO_UE_NOMBRE", type text}, {"PROV_UE", type text}, {"PROV_UE_NOMBRE", type text},
+				        {"DIST_UE", type text}, {"DIST_UE_NOMBRE", type text}, {"UBIGEO", type text},
+				        {"FUNCION", type text}, {"FUNCION_NOMBRE", type text}, {"DIVISION_FUNCIONAL", type text}, {"DIVISION_FUNCIONAL_NOMBRE", type text},
+				        {"GRUPO_FUNCIONAL", type text}, {"GRUPO_FUNCIONAL_NOMBRE", type text}, {"ClasifFuncKey", type text},
+				        {"FUENTE", type text}, {"FUENTE_NOMBRE", type text}, {"RUBRO", type text}, {"RUBRO_NOMBRE", type text}, {"FuenteRubroKey", type text},
+				        {"TIPO_ACT_PROY", type text}, {"CUI", type text}, {"CUI_NOMBRE", type text}, {"CUI_KEY", type text}
+				    },
+				    Sel       = Table.SelectColumns(ConCUI, List.Transform(Tipos, each _{0})),
+				    Tipado    = Table.TransformColumnTypes(Sel, Tipos)
+				in
+				    Tipado
+
+	annotation PBI_ResultType = Table

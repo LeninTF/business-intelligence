@@ -1,0 +1,103 @@
+table brz_Proyectos_PI
+	isHidden
+	lineageTag: 1c47f684-686d-5c61-801d-8acd1aa371e1
+
+	column Anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 588ba6c1-8735-533e-bd0b-1b9a69b80ccc
+		summarizeBy: none
+		sourceColumn: Anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUI
+		dataType: string
+		lineageTag: 078facb7-cc66-50e7-91e7-31449e5cac24
+		summarizeBy: none
+		sourceColumn: CUI
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEC_EJEC
+		dataType: string
+		lineageTag: 0d4d429b-0d2c-5c4a-a5ed-ec1f90835a39
+		summarizeBy: none
+		sourceColumn: SEC_EJEC
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOMBRE_INVERSION
+		dataType: string
+		lineageTag: 15aacdb5-25b4-5763-9123-d3e8d28e857e
+		summarizeBy: none
+		sourceColumn: NOMBRE_INVERSION
+
+		annotation SummarizationSetBy = Automatic
+
+	column COSTO_ACTUALIZADO
+		dataType: double
+		lineageTag: 8de1b42c-5ead-5e49-b987-7275f0002d43
+		summarizeBy: sum
+		sourceColumn: COSTO_ACTUALIZADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PIM
+		dataType: double
+		lineageTag: 09725736-b531-5550-a54b-5db367cfa976
+		summarizeBy: sum
+		sourceColumn: PIM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DEVENGADO_ANIO
+		dataType: double
+		lineageTag: cf34ba38-8e8f-5cac-b580-cbf5721bd73c
+		summarizeBy: sum
+		sourceColumn: DEVENGADO_ANIO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EJECUCION_TOTAL
+		dataType: double
+		lineageTag: f189e208-dd6f-5b37-b1f7-97d4f71fc004
+		summarizeBy: sum
+		sourceColumn: EJECUCION_TOTAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition brz_Proyectos_PI = m
+		mode: import
+		queryGroup: '03_Bronce'
+		source =
+				// brz_Proyectos_PI (CARGA: sí · oculta) — F3 de las UE de Ica; el filtro fino por UE del gasto se aplica en DAX (Dim_Proyecto)
+				let
+				    Datos  = Table.Combine(List.Transform(prc_Proyectos[Resultado], each [Datos])),
+				    // CUI de 7 dígitos y SEC_EJEC sin espacios, para cruzar con brz_Gasto_Ica
+				    Llaves = Table.TransformColumns(Datos, {
+				                 {"CUI",      each Text.PadStart(Text.Trim(Text.From(_ ?? "")), 7, "0"), type text},
+				                 {"SEC_EJEC", each Text.Trim(Text.From(_ ?? "")), type text}}),
+				    Montos = Table.TransformColumns(Llaves,
+				                 List.Transform({"COSTO_ACTUALIZADO", "PIM", "DEVENGADO_ANIO", "EJECUCION_TOTAL"}, (c) => {c, fnANumero, type nullable number})),
+				    // CUI vacío no identifica un proyecto
+				    Valido = Table.SelectRows(Montos, each [CUI] <> "0000000"),
+				    // Esquema final: nombre y tipo de cada columna que se carga
+				    Tipos = {
+				        {"Anio", Int64.Type}, {"CUI", type text}, {"SEC_EJEC", type text}, {"NOMBRE_INVERSION", type text},
+				        {"COSTO_ACTUALIZADO", type number}, {"PIM", type number}, {"DEVENGADO_ANIO", type number}, {"EJECUCION_TOTAL", type number}
+				    },
+				    Sel    = Table.SelectColumns(Valido, List.Transform(Tipos, each _{0})),
+				    Tipado = Table.TransformColumnTypes(Sel, Tipos)
+				in
+				    Tipado
+
+	annotation PBI_ResultType = Table

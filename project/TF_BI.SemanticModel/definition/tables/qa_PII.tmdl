@@ -1,0 +1,97 @@
+table qa_PII
+	lineageTag: 3d34d6ea-ea9c-5013-a206-457c71908701
+
+	column Fuente
+		dataType: string
+		lineageTag: 97a0ca8b-fdeb-5733-af12-3f99453ae295
+		summarizeBy: none
+		sourceColumn: Fuente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Archivo
+		dataType: string
+		lineageTag: 3e87918c-62ea-5702-a0e2-61fc0ce98d16
+		summarizeBy: none
+		sourceColumn: Archivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreNormalizado
+		dataType: string
+		lineageTag: de781a94-da4c-55d5-ad6f-f438011872b3
+		summarizeBy: none
+		sourceColumn: NombreNormalizado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Columna
+		dataType: string
+		lineageTag: 885acdfc-0d89-54bc-9cf2-837c80ae32aa
+		summarizeBy: none
+		sourceColumn: Columna
+
+		annotation SummarizationSetBy = Automatic
+
+	column ValoresConArroba
+		dataType: int64
+		formatString: 0
+		lineageTag: 63398bce-14ce-5808-b83e-2bf366a3a079
+		summarizeBy: sum
+		sourceColumn: ValoresConArroba
+
+		annotation SummarizationSetBy = Automatic
+
+	column ValoresTipoDNI
+		dataType: int64
+		formatString: 0
+		lineageTag: 8ca95e76-9990-583f-b02c-bfee8108a7f2
+		summarizeBy: sum
+		sourceColumn: ValoresTipoDNI
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hallazgo
+		dataType: string
+		lineageTag: 0d4d4459-7bf0-529f-bfdd-c73b5f12e4e4
+		summarizeBy: none
+		sourceColumn: Hallazgo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition qa_PII = m
+		mode: import
+		queryGroup: '04_Calidad'
+		source =
+				// qa_PII (CARGA: sí) — (a) nombres de columna sospechosos; (b) valores con patrón de correo o DNI en una muestra de cada fuente
+				let
+				    Patrones  = {"DNI", "DOC_IDENT", "NRO_DOC", "APELLIDO", "NOMBRES", "TELEFONO", "CELULAR", "CORREO", "EMAIL", "DIRECCION", "DOMICILIO", "FECHA_NAC"},
+				    PorNombre = Table.SelectRows(f0_Esquema, each List.AnyTrue(List.Transform(Patrones, (p) => Text.Contains([NombreNormalizado], p)))),
+				    A         = Table.AddColumn(Table.SelectColumns(PorNombre, {"Fuente", "Archivo", "NombreNormalizado"}), "Hallazgo",
+				                    each "Nombre de columna sospechoso (no entra a bronce por la lista blanca)", type text),
+				    Muestras  = {
+				        {"F1 Gasto",     fnSeleccionarArchivos(pRutaGasto,     "Gasto-Devengado",   pAnioFin, pAnioFin, pAniosUsarDiario){0}[Content]},
+				        {"F2 Ingreso",   fnSeleccionarArchivos(pRutaIngreso,   "Ingreso-Recaudado", pAnioFin, pAnioFin, pAniosUsarDiario){0}[Content]},
+				        {"F3 Proyectos", fnSeleccionarArchivos(pRutaProyectos, "Seguimiento-PI",    pAnioFin, pAnioFin, {}){0}[Content]}},
+				    // Los montos no se revisan: un importe entero de 8 cifras daría un falso "DNI" (Fase 0)
+				    SinMontos = (t as table) as table => Table.SelectColumns(t, List.Select(Table.ColumnNames(t),
+				                    each not Text.StartsWith(_, pPrefijoMontos) and not Text.StartsWith(_, "COSTO_"))),
+				    B         = Table.Combine(List.Transform(Muestras, (s) =>
+				                    Table.AddColumn(fnEscaneoPII(SinMontos(Table.FirstN(fnLeerCsv(s{1}), 20000))), "Fuente", each s{0}, type text))),
+				    BHallazgo = Table.AddColumn(B, "Hallazgo", each "Valor con patrón de correo o DNI: revisar a mano", type text),
+				    // Fila de resumen: deja evidencia aunque no haya hallazgos
+				    Resumen   = #table(type table [Fuente = text, Hallazgo = text], {{"(resumen)",
+				                    "Columnas con nombre sospechoso: " & Text.From(Table.RowCount(A))
+				                    & " · columnas con valores tipo correo o DNI en la muestra: " & Text.From(Table.RowCount(B))}}),
+				    Unido     = Table.Combine({A, BHallazgo, Resumen}),
+				    // Esquema final: nombre y tipo de cada columna que se carga
+				    Tipos = {
+				        {"Fuente", type text}, {"Archivo", type text}, {"NombreNormalizado", type text}, {"Columna", type text},
+				        {"ValoresConArroba", Int64.Type}, {"ValoresTipoDNI", Int64.Type}, {"Hallazgo", type text}
+				    },
+				    Sel       = Table.SelectColumns(Unido, List.Transform(Tipos, each _{0}), MissingField.UseNull),
+				    Tipado    = Table.TransformColumnTypes(Sel, Tipos)
+				in
+				    Tipado
+
+	annotation PBI_ResultType = Table
