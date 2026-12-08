@@ -80,3 +80,4 @@ table Dim_ClasificadorFuncional
 				    -- Funciones sociales (KPI K4), códigos verificados en fase0/codigos_funcion.csv:
 				    -- 18 Saneamiento · 20 Salud · 22 Educación · 23 Protección social
 				    ADDCOLUMNS ( ConAtributos, "EsFuncionSocial", [FUNCION] IN { "18", "20", "22", "23" } )
+

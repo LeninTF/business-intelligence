@@ -68,3 +68,4 @@ table Fact_IngresoRecaudado
 				    "FuenteRubroKey", brz_Ingreso_Ica[FuenteRubroKey],
 				    "Recaudado",      brz_Ingreso_Ica[Recaudado]
 				)
+

@@ -1,14 +1,14 @@
 /// Raíz del repositorio en ESTA computadora. Cámbiala al abrir el proyecto en otra PC.
 expression pRutaProyecto = "C:\ProyectosGit\business-intelligence" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
 	lineageTag: 3de46929-b563-5549-bf3f-ee1fbe1d4d6f
-	queryGroup: '00_Parametros'
+	queryGroup: 00_Parametros
 
 	annotation PBI_ResultType = Text
 
 /// "Ica" = lee datos_ica\ (pre-extracción, rápido). "Nacional" = lee datos\ (CSV completos del MEF, muy lento). El código M es el mismo.
 expression pOrigenDatos = "Ica" meta [IsParameterQuery = true, List = {"Ica", "Nacional"}, DefaultValue = "Ica", Type = "Text", IsParameterQueryRequired = true]
 	lineageTag: 20b556ab-20e0-534e-bf25-c93d3a19fa09
-	queryGroup: '00_Parametros'
+	queryGroup: 00_Parametros
 
 	annotation PBI_ResultType = Text
 
@@ -24,105 +24,105 @@ expression pRutaDatos =
 		in
 		    Raiz & Carpeta
 	lineageTag: f0fccc5a-1bc0-5727-ad52-111356a5fc08
-	queryGroup: '00_Parametros'
+	queryGroup: 00_Parametros
 
 	annotation PBI_ResultType = Text
 
 /// pRutaGasto — carpeta de F1 (Gasto devengado)
 expression pRutaGasto = pRutaDatos & "F1_Gasto\"
 	lineageTag: ae61181a-caa0-5177-9b41-a1a652798b9d
-	queryGroup: '00_Parametros'
+	queryGroup: 00_Parametros
 
 	annotation PBI_ResultType = Text
 
 /// pRutaIngreso — carpeta de F2 (Ingreso recaudado)
 expression pRutaIngreso = pRutaDatos & "F2_Ingreso\"
 	lineageTag: aa99e64c-a2bc-56f4-b46a-bf865a9f0059
-	queryGroup: '00_Parametros'
+	queryGroup: 00_Parametros
 
 	annotation PBI_ResultType = Text
 
 /// pRutaProyectos — carpeta de F3 (Seguimiento de proyectos de inversión)
 expression pRutaProyectos = pRutaDatos & "F3_Proyectos\"
 	lineageTag: 540f0ef9-1baf-57d8-8bac-5402e2ecad4f
-	queryGroup: '00_Parametros'
+	queryGroup: 00_Parametros
 
 	annotation PBI_ResultType = Text
 
 /// Primer año de la ventana de análisis
 expression pAnioInicio = 2021 meta [IsParameterQuery = true, Type = "Number", IsParameterQueryRequired = true]
 	lineageTag: 7bdfb63f-85dc-5038-b061-209dd85b5de9
-	queryGroup: '00_Parametros'
+	queryGroup: 00_Parametros
 
 	annotation PBI_ResultType = Number
 
 /// Último año de la ventana de análisis
 expression pAnioFin = 2026 meta [IsParameterQuery = true, Type = "Number", IsParameterQueryRequired = true]
 	lineageTag: 0007b19a-5a39-504e-ac4d-3a540592993b
-	queryGroup: '00_Parametros'
+	queryGroup: 00_Parametros
 
 	annotation PBI_ResultType = Number
 
 /// Código INEI del departamento de Ica (DEPARTAMENTO_EJECUTORA)
 expression pCodigoDepartamento = "11" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
 	lineageTag: 18c44d43-9dba-5ed1-926e-7375b906c6d8
-	queryGroup: '00_Parametros'
+	queryGroup: 00_Parametros
 
 	annotation PBI_ResultType = Text
 
 /// Codificación de los CSV: 65001 = UTF-8 (Fase 0: los 18 archivos son UTF-8 sin BOM)
 expression pCodificacion = 65001 meta [IsParameterQuery = true, Type = "Number", IsParameterQueryRequired = true]
 	lineageTag: 547d4172-737d-5f46-bc3c-924b1c90f702
-	queryGroup: '00_Parametros'
+	queryGroup: 00_Parametros
 
 	annotation PBI_ResultType = Number
 
 /// Delimitador de los CSV (Fase 0: coma, comillas dobles, encabezado en la fila 1)
 expression pDelimitador = "," meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
 	lineageTag: 6500d45b-5ab0-5396-b658-9d8f8b95fe61
-	queryGroup: '00_Parametros'
+	queryGroup: 00_Parametros
 
 	annotation PBI_ResultType = Text
 
 /// Filas de muestra para la introspección de esquema (f0_Esquema)
 expression pFilasMuestra = 2000 meta [IsParameterQuery = true, Type = "Number", IsParameterQueryRequired = true]
 	lineageTag: 8e2ab5ce-e0d6-5fde-93eb-570355471fd0
-	queryGroup: '00_Parametros'
+	queryGroup: 00_Parametros
 
 	annotation PBI_ResultType = Number
 
 /// Último mes cerrado común a F1 y F2 (decisión D2 de la Fase 0). Formato AAAA-MM; vacío = automático.
 expression pCorteManual = "2026-09" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = false]
 	lineageTag: 5c7b0c9b-97ad-59e7-8e02-5ac792550cde
-	queryGroup: '00_Parametros'
+	queryGroup: 00_Parametros
 
 	annotation PBI_ResultType = Text
 
 /// Prefijo de todas las columnas de monto del MEF
 expression pPrefijoMontos = "MONTO_" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
 	lineageTag: 2a17e191-6547-5cbb-8872-11f113ec53de
-	queryGroup: '00_Parametros'
+	queryGroup: 00_Parametros
 
 	annotation PBI_ResultType = Text
 
 /// Valor de TIPO_ACT_PROY que identifica proyectos en F1 (Fase 0: texto "PROYECTO", no "2")
 expression pValorTipoProyecto = "PROYECTO" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
 	lineageTag: fb7f9244-5f92-5eaf-89f4-631e6dc1903a
-	queryGroup: '00_Parametros'
+	queryGroup: 00_Parametros
 
 	annotation PBI_ResultType = Text
 
 /// pNivelesGobierno — letras iniciales de NIVEL_GOBIERNO que se conservan (R = Gobierno Regional, M = Gobiernos Locales; E = Nacional queda fuera)
 expression pNivelesGobierno = {"R", "M"}
 	lineageTag: 74095e79-cb09-5081-836e-21586ae656c8
-	queryGroup: '00_Parametros'
+	queryGroup: 00_Parametros
 
 	annotation PBI_ResultType = List
 
 /// pAniosUsarDiario — años en los que se usaría la variante "-Diario" (Fase 0: no hay archivos Diario)
 expression pAniosUsarDiario = {}
 	lineageTag: 06b57b81-2266-51a8-8118-99a45fc19bdb
-	queryGroup: '00_Parametros'
+	queryGroup: 00_Parametros
 
 	annotation PBI_ResultType = List
 
@@ -132,7 +132,7 @@ expression pAliasColumnas =
 		{"ANO_DOC", "ANO_EJE"}
 		}
 	lineageTag: 25e39ac9-fa02-59d1-9ce1-9bb294073909
-	queryGroup: '00_Parametros'
+	queryGroup: 00_Parametros
 
 	annotation PBI_ResultType = List
 
@@ -174,7 +174,7 @@ expression pMapaGasto =
 		NombreMetrica  = "Devengado"
 		]
 	lineageTag: 7a60dc87-c237-507f-b486-83625a566e13
-	queryGroup: '00_Parametros'
+	queryGroup: 00_Parametros
 
 	annotation PBI_ResultType = Record
 
@@ -204,7 +204,7 @@ expression pMapaIngreso =
 		NombreMetrica  = "Recaudado"
 		]
 	lineageTag: 5578685f-3c8a-5cec-a003-90a14a020e32
-	queryGroup: '00_Parametros'
+	queryGroup: 00_Parametros
 
 	annotation PBI_ResultType = Record
 
@@ -221,7 +221,7 @@ expression pMapaPI =
 		DEPTO             = "DEPARTAMENTO_EJECUTORA"    // filtra Ica antes de cargar
 		]
 	lineageTag: d16f6c1b-c0b7-59de-a711-923c2cd5217e
-	queryGroup: '00_Parametros'
+	queryGroup: 00_Parametros
 
 	annotation PBI_ResultType = Record
 
@@ -241,7 +241,7 @@ expression fnNormalizarNombre =
 		in
 		    SinDobles
 	lineageTag: ecfa80aa-0559-5fd5-b5b2-43fa440e5a26
-	queryGroup: '01_Funciones'
+	queryGroup: 01_Funciones
 
 	annotation PBI_ResultType = Function
 
@@ -260,7 +260,7 @@ expression fnLeerCsv =
 		in
 		    Estandar
 	lineageTag: 041b31c4-3d30-577b-8f45-62725d5980a5
-	queryGroup: '01_Funciones'
+	queryGroup: 01_Funciones
 
 	annotation PBI_ResultType = Function
 
@@ -294,7 +294,7 @@ expression fnSeleccionarArchivos =
 		in
 		    Resultado
 	lineageTag: 83097bee-17e7-5c4d-b6df-dd495b7acce0
-	queryGroup: '01_Funciones'
+	queryGroup: 01_Funciones
 
 	annotation PBI_ResultType = Function
 
@@ -315,7 +315,7 @@ expression fnTipoInferido =
 		    else if EsFecha then "fecha"
 		    else "texto"
 	lineageTag: cf5483bc-3cb5-51a0-98ed-c5302206c8c4
-	queryGroup: '01_Funciones'
+	queryGroup: 01_Funciones
 
 	annotation PBI_ResultType = Function
 
@@ -337,7 +337,7 @@ expression fnMesDesdeNombre =
 		    else if Separador and PorNumero <> null and PorNumero >= 1 and PorNumero <= 12 then PorNumero
 		    else null
 	lineageTag: eb043663-a94b-5ac9-9cbb-90650c47406c
-	queryGroup: '01_Funciones'
+	queryGroup: 01_Funciones
 
 	annotation PBI_ResultType = Function
 
@@ -349,7 +349,7 @@ expression fnANumero =
 		    else let t = Text.Trim(Text.From(valor)) in
 		         if t = "" then null else try Number.From(t, "en-US") otherwise null
 	lineageTag: 9aec5031-8ad7-5366-a75e-1ae6404472ca
-	queryGroup: '01_Funciones'
+	queryGroup: 01_Funciones
 
 	annotation PBI_ResultType = Function
 
@@ -364,7 +364,7 @@ expression fnUltimoNoCero =
 		in
 		    if List.IsEmpty(NoCero) then 0 else List.First(NoCero)
 	lineageTag: 90e5c1f5-ba4c-5822-b23c-66d9e4ac16ef
-	queryGroup: '01_Funciones'
+	queryGroup: 01_Funciones
 
 	annotation PBI_ResultType = Function
 
@@ -381,7 +381,7 @@ expression fnEsIca =
 		in
 		    PorCodigo or PorNombre
 	lineageTag: c5f46bed-e4d8-5416-aa36-0e71f96fddcd
-	queryGroup: '01_Funciones'
+	queryGroup: 01_Funciones
 
 	annotation PBI_ResultType = Function
 
@@ -396,7 +396,7 @@ expression fnUbigeo =
 		in
 		    Text.Combine(List.RemoveNulls({Dos(dep), Dos(prov), Dos(dist)}), "")
 	lineageTag: 59840665-4098-5ca3-a9ba-32f1123f81ce
-	queryGroup: '01_Funciones'
+	queryGroup: 01_Funciones
 
 	annotation PBI_ResultType = Function
 
@@ -411,7 +411,7 @@ expression fnCorte =
 		    if Manual = "" then Automatico
 		    else #date(Number.From(Text.Start(Manual, 4)), Number.From(Text.End(Manual, 2)), 1)
 	lineageTag: 990d7a38-e611-54be-9207-331479a569f2
-	queryGroup: '01_Funciones'
+	queryGroup: 01_Funciones
 
 	annotation PBI_ResultType = Function
 
@@ -420,7 +420,7 @@ expression fnRenombrarSeguro =
 		(t as table, pares as list) as table =>
 		    Table.RenameColumns(t, List.Select(pares, each _{0} <> _{1}))
 	lineageTag: b64b9bff-b562-59eb-af08-460b050f29fa
-	queryGroup: '01_Funciones'
+	queryGroup: 01_Funciones
 
 	annotation PBI_ResultType = Function
 
@@ -456,7 +456,7 @@ expression fnConteosOrigen =
 		        NivelExcluido  = UeIca - Extraidas + Record.FieldOrDefault(conteos, "NivelExcluido", 0)]
 		    else conteos
 	lineageTag: c29b472a-a9cb-547e-a230-1d4f33906e9b
-	queryGroup: '01_Funciones'
+	queryGroup: 01_Funciones
 
 	annotation PBI_ResultType = Function
 
@@ -547,7 +547,7 @@ expression fnStgMef =
 		in
 		    [Datos = Datos, Conteos = Conteos]
 	lineageTag: 3aff1ef8-3c50-5906-9510-2bdc77bf2ad3
-	queryGroup: '01_Funciones'
+	queryGroup: 01_Funciones
 
 	annotation PBI_ResultType = Function
 
@@ -565,7 +565,7 @@ expression fnEscaneoPII =
 		    // Solo las columnas con algún hallazgo
 		    Table.SelectRows(Tabla, each [ValoresConArroba] > 0 or [ValoresTipoDNI] > 0)
 	lineageTag: 55e2ad80-e092-5e8d-8e33-64098b9cb5fd
-	queryGroup: '01_Funciones'
+	queryGroup: 01_Funciones
 
 	annotation PBI_ResultType = Function
 
@@ -605,7 +605,7 @@ expression fnFilasCalidad =
 		    Table.TransformColumnTypes(Unido, {{"Fuente", type text}, {"Archivo", type text}, {"Anio", Int64.Type},
 		        {"Orden", Int64.Type}, {"Paso", type text}, {"Motivo", type text}, {"Registros", Int64.Type}})
 	lineageTag: 65be0116-2641-51f4-82b2-b8c39e4105f7
-	queryGroup: '01_Funciones'
+	queryGroup: 01_Funciones
 
 	annotation PBI_ResultType = Function
 
@@ -629,7 +629,7 @@ expression fnEsquemaArchivo =
 		in
 		    ConTotal
 	lineageTag: 089a9aee-4ca1-5e9b-9e14-dc6930be76ba
-	queryGroup: '01_Funciones'
+	queryGroup: 01_Funciones
 
 	annotation PBI_ResultType = Function
 
@@ -647,7 +647,7 @@ expression prc_Gasto =
 		in
 		    Table.SelectColumns(Procesado, {"Name", "Anio", "Variante", "Resultado"})
 	lineageTag: 4118674e-d50c-5411-9deb-b9cafe28eec4
-	queryGroup: '02_Procesamiento'
+	queryGroup: 02_Procesamiento
 
 	annotation PBI_ResultType = Table
 
@@ -664,7 +664,7 @@ expression prc_Ingreso =
 		in
 		    Table.SelectColumns(Procesado, {"Name", "Anio", "Variante", "Resultado"})
 	lineageTag: 24c90bca-b415-503e-b2e3-fafc2111e87f
-	queryGroup: '02_Procesamiento'
+	queryGroup: 02_Procesamiento
 
 	annotation PBI_ResultType = Table
 
@@ -692,7 +692,7 @@ expression prc_Proyectos =
 		in
 		    Table.SelectColumns(Leidos, {"Name", "Anio", "Resultado"})
 	lineageTag: 7b6fc0b1-49de-5059-a3ae-6d56ef4ddfc4
-	queryGroup: '02_Procesamiento'
+	queryGroup: 02_Procesamiento
 
 	annotation PBI_ResultType = Table
 
@@ -717,6 +717,7 @@ expression f0_Esquema =
 		in
 		    Table.RenameColumns(Unido, {{"Name", "Archivo"}})
 	lineageTag: a9f79e6a-7cf0-55ad-a390-ba2b615ea234
-	queryGroup: '04_Calidad'
+	queryGroup: 04_Calidad
 
 	annotation PBI_ResultType = Table
+

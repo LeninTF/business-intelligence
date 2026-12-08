@@ -1,10 +1,9 @@
 EVALUATE
 SUMMARIZECOLUMNS (
-    brz_Proyectos_PI[Anio],
-    "filas",                                    COUNTROWS ( brz_Proyectos_PI ),
-    "CUI distintos",                            DISTINCTCOUNT ( brz_Proyectos_PI[CUI] ),
-    "Ejecución total (suma EJECUCION_TOTAL)",   SUM ( brz_Proyectos_PI[EJECUCION_TOTAL] ),
-    "PIM (suma)",                               SUM ( brz_Proyectos_PI[PIM] ),
-    "Devengado del año (suma DEVENGADO_ANIO)",  SUM ( brz_Proyectos_PI[DEVENGADO_ANIO] )
+    Dim_Calendario[Año],
+    Dim_FuenteRubro[GrupoRecurso],
+    TREATAS ( { "FONCOMUN", "FONCOR", "Canon, sobrecanon, regalías y participaciones" }, Dim_FuenteRubro[GrupoRecurso] ),
+    "participación en el devengado",
+        DIVIDE ( [Devengado Total], CALCULATE ( [Devengado Total], REMOVEFILTERS ( Dim_FuenteRubro ) ) )
 )
-ORDER BY brz_Proyectos_PI[Anio]
+ORDER BY Dim_FuenteRubro[GrupoRecurso], Dim_Calendario[Año]
