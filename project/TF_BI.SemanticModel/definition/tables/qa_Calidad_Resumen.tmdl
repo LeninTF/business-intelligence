@@ -11,71 +11,120 @@ table qa_Calidad_Resumen
 
 	column 'Registros iniciales'
 		dataType: int64
-		formatString: 0
+		formatString: #,##0
 		lineageTag: 588acd82-d4ca-5f7d-848b-de1d64bcb56a
 		summarizeBy: sum
 		sourceColumn: Registros iniciales
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Registros eliminados'
+	column '(±) Ajustes: unpivot y agregación'
 		dataType: int64
-		formatString: 0
-		lineageTag: 0b2b36a8-a742-5592-8b1d-0a9391ce9445
+		formatString: #,##0
+		lineageTag: 112ff944-4d60-5d8b-9005-ca8a328944b9
 		summarizeBy: sum
-		sourceColumn: Registros eliminados
+		sourceColumn: (±) Ajustes: unpivot y agregación
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Motivo técnico'
-		dataType: string
-		lineageTag: 6d39817c-a274-5c3b-8f14-e03ebaf511b6
-		summarizeBy: none
-		sourceColumn: Motivo técnico
+	column '(−) Fuera de Ica'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: d2852a50-4c82-58f9-8828-c936255ae12a
+		summarizeBy: sum
+		sourceColumn: (−) Fuera de Ica
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Ajustes estructurales (unpivot, agregación, marco anual)'
+	column '(−) Nivel no incluido'
 		dataType: int64
-		formatString: 0
-		lineageTag: 76f57bd9-9297-5223-b266-afe25df8507b
+		formatString: #,##0
+		lineageTag: 06669c86-6730-5e38-bee9-985fdb088f5f
 		summarizeBy: sum
-		sourceColumn: Ajustes estructurales (unpivot, agregación, marco anual)
+		sourceColumn: (−) Nivel no incluido
+
+		annotation SummarizationSetBy = Automatic
+
+	column '(−) Duplicados'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 0cafbbe8-a6a6-5f34-bf09-e049b14a93b5
+		summarizeBy: sum
+		sourceColumn: (−) Duplicados
+
+		annotation SummarizationSetBy = Automatic
+
+	column '(−) Monto en cero o CUI vacío'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: db5304df-363e-5a4d-aeda-bf9634fa17ed
+		summarizeBy: sum
+		sourceColumn: (−) Monto en cero o CUI vacío
+
+		annotation SummarizationSetBy = Automatic
+
+	column '(−) Meses después del corte'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 94e99f62-9e54-5438-a75c-e59b863d3a01
+		summarizeBy: sum
+		sourceColumn: (−) Meses después del corte
 
 		annotation SummarizationSetBy = Automatic
 
 	column 'Registros finales'
 		dataType: int64
-		formatString: 0
+		formatString: #,##0
 		lineageTag: dabd58c0-8ba6-5b27-ad15-a6f104d53c98
 		summarizeBy: sum
 		sourceColumn: Registros finales
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Control (debe ser 0)'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 26fd817a-3b48-5272-9b16-191bacc737f1
+		summarizeBy: sum
+		sourceColumn: Control (debe ser 0)
+
+		annotation SummarizationSetBy = Automatic
+
 	partition qa_Calidad_Resumen = m
 		mode: import
-		queryGroup: 04_Calidad
+		queryGroup: '04_Calidad'
 		source =
-				// qa_Calidad_Resumen (CARGA: sí) — el formato que pide la guía (Fuente · Iniciales · Eliminados + motivo · Finales)
+				// qa_Calidad_Resumen (CARGA: sí) — balance por fuente (A13): iniciales → ajustes estructurales → eliminados por motivo
+				// → finales, con control. Antes una sola columna "eliminados" sumaba filas del CSV (fuera de Ica, nivel, duplicados) con
+				// filas-mes posteriores al unpivot de 12 meses (montos en cero, meses abiertos); por eso superaba a los iniciales.
+				// Ahora cada motivo va en su columna y el unpivot figura como ajuste (+), así el balance se lee en una misma unidad.
 				let
+				    Suma    = (t as table, ordenes as list) as number =>
+				                  List.Sum(Table.SelectRows(t, each List.Contains(ordenes, [Orden]))[Registros]) ?? 0,
 				    Resumen = Table.Group(qa_Calidad, {"Fuente"}, {
-				        {"Registros iniciales",  each List.Sum(Table.SelectRows(_, each [Orden] = 1)[Registros]), Int64.Type},
-				        {"Registros eliminados", each -List.Sum(Table.SelectRows(_, each List.Contains({2, 3, 4, 7, 9}, [Orden]))[Registros]), Int64.Type},
-				        {"Motivo técnico",       each Text.Combine(List.Distinct(
-				                                     Table.SelectRows(_, each List.Contains({2, 3, 4, 7, 9}, [Orden]) and [Registros] <> 0)[Motivo]), " · "), type text},
-				        {"Ajustes estructurales (unpivot, agregación, marco anual)",
-				                                 each List.Sum(Table.SelectRows(_, each List.Contains({6, 8, 10}, [Orden]))[Registros]), Int64.Type},
-				        {"Registros finales",    each List.Sum(Table.SelectRows(_, each [Orden] = 11)[Registros]), Int64.Type}}),
+				        {"Registros iniciales",                 each Suma(_, {1}),        Int64.Type},
+				        {"(±) Ajustes: unpivot y agregación",   each Suma(_, {6, 8, 10}), Int64.Type},
+				        {"(−) Fuera de Ica",                    each -Suma(_, {2}),       Int64.Type},
+				        {"(−) Nivel no incluido",               each -Suma(_, {3}),       Int64.Type},
+				        {"(−) Duplicados",                      each -Suma(_, {4}),       Int64.Type},
+				        {"(−) Monto en cero o CUI vacío",       each -Suma(_, {7}),       Int64.Type},
+				        {"(−) Meses después del corte",         each -Suma(_, {9}),       Int64.Type},
+				        {"Registros finales",                   each Suma(_, {11}),       Int64.Type}}),
+				    // Control: iniciales + ajustes − eliminados − finales. Debe ser 0 en las tres fuentes.
+				    Control = Table.AddColumn(Resumen, "Control (debe ser 0)", each
+				                  [Registros iniciales] + [#"(±) Ajustes: unpivot y agregación"]
+				                  - [#"(−) Fuera de Ica"] - [#"(−) Nivel no incluido"] - [#"(−) Duplicados"]
+				                  - [#"(−) Monto en cero o CUI vacío"] - [#"(−) Meses después del corte"] - [Registros finales], Int64.Type),
 				    // Esquema final: nombre y tipo de cada columna que se carga
 				    Tipos = {
-				        {"Fuente", type text}, {"Registros iniciales", Int64.Type}, {"Registros eliminados", Int64.Type}, {"Motivo técnico", type text},
-				        {"Ajustes estructurales (unpivot, agregación, marco anual)", Int64.Type}, {"Registros finales", Int64.Type}
+				        {"Fuente", type text}, {"Registros iniciales", Int64.Type}, {"(±) Ajustes: unpivot y agregación", Int64.Type},
+				        {"(−) Fuera de Ica", Int64.Type}, {"(−) Nivel no incluido", Int64.Type}, {"(−) Duplicados", Int64.Type},
+				        {"(−) Monto en cero o CUI vacío", Int64.Type}, {"(−) Meses después del corte", Int64.Type},
+				        {"Registros finales", Int64.Type}, {"Control (debe ser 0)", Int64.Type}
 				    },
-				    Sel     = Table.SelectColumns(Resumen, List.Transform(Tipos, each _{0})),
+				    Sel     = Table.SelectColumns(Control, List.Transform(Tipos, each _{0})),
 				    Tipado  = Table.TransformColumnTypes(Sel, Tipos)
 				in
 				    Tipado
 
 	annotation PBI_ResultType = Table
-

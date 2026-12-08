@@ -12,6 +12,7 @@
 -- Corte de datos: el ETL ya truncó en pCorteManual (2026-09). Las medidas de tiempo devuelven BLANK
 -- para meses posteriores al corte, para no mostrarlos como ceros reales.
 -- Estado de un KPI: 1 = cumple · 0 = alerta (a menos de 5 puntos porcentuales de la meta) · −1 = no cumple.
+-- Las metas devuelven BLANK si no hay devengado en el contexto: así los ejes por año no muestran años sin datos (2027).
 -- ============================================================================================
 
 
@@ -192,7 +193,7 @@ IF (
 VAR DevProyectos = CALCULATE ( [_Devengado Acumulado Periodo], KEEPFILTERS ( Dim_Proyecto[EsProyecto] = TRUE () ) )
 VAR PIMProyectos = CALCULATE ( [PIM Vigente],                 KEEPFILTERS ( Dim_Proyecto[EsProyecto] = TRUE () ) )
 RETURN
-    DIVIDE ( DevProyectos, PIMProyectos )
+    DIVIDE ( DevProyectos + 0, PIMProyectos )
 
 
 -- ===================================== KPI (§1.3) ===========================================
@@ -206,9 +207,12 @@ VAR FinCorte = EOMONTH ( [_Fecha Corte], 0 )
 VAR Mes      = MONTH ( MIN ( MAX ( Dim_Calendario[Fecha] ), FinCorte ) )
 RETURN
     IF (
-        HASONEVALUE ( Dim_Calendario[Año] ),
-        IF ( Mes <= 6, 0.40 * Mes / 6, 0.40 + 0.50 * ( Mes - 6 ) / 6 ),
-        0.90
+        NOT ISBLANK ( [Devengado Total] ),
+        IF (
+            HASONEVALUE ( Dim_Calendario[Año] ),
+            IF ( Mes <= 6, 0.40 * Mes / 6, 0.40 + 0.50 * ( Mes - 6 ) / 6 ),
+            0.90
+        )
     )
 
 -- ============================================================================================
@@ -219,7 +223,7 @@ Estado K1 =
 VAR Valor = [% Avance Ejecución]
 VAR Meta  = [Meta K1]
 RETURN
-    IF ( NOT ISBLANK ( Valor ), IF ( Valor >= Meta, 1, IF ( Valor >= Meta - 0.05, 0, -1 ) ) )
+    IF ( NOT ISBLANK ( Valor ) && NOT ISBLANK ( Meta ), IF ( Valor >= Meta, 1, IF ( Valor >= Meta - 0.05, 0, -1 ) ) )
 
 -- ============================================================================================
 /// KPI K2. Saldo no ejecutado sobre el PIM.
@@ -233,7 +237,9 @@ DIVIDE ( [Saldo Presupuestal], [PIM Vigente] )
 -- @carpeta KPI
 -- @formato 0.0 %
 Meta K2 =
-1 - [Meta K1]
+VAR MetaK1 = [Meta K1]
+RETURN
+    IF ( NOT ISBLANK ( MetaK1 ), 1 - MetaK1 )
 
 -- ============================================================================================
 /// Estado K2 (saldo no ejecutado): 1 cumple · 0 alerta · −1 no cumple. Menos es mejor.
@@ -243,7 +249,7 @@ Estado K2 =
 VAR Valor = [% Saldo No Ejecutado]
 VAR Meta  = [Meta K2]
 RETURN
-    IF ( NOT ISBLANK ( Valor ), IF ( Valor <= Meta, 1, IF ( Valor <= Meta + 0.05, 0, -1 ) ) )
+    IF ( NOT ISBLANK ( Valor ) && NOT ISBLANK ( Meta ), IF ( Valor <= Meta, 1, IF ( Valor <= Meta + 0.05, 0, -1 ) ) )
 
 -- ============================================================================================
 /// KPI K3. Porcentaje de unidades ejecutoras (con PIM) cuyo avance es menor a 70 %.
@@ -253,14 +259,15 @@ RETURN
 VAR UEsConPIM = FILTER ( VALUES ( Dim_Entidad_UE[SEC_EJEC] ), [PIM Vigente] > 0 )
 VAR UEsBajas  = FILTER ( UEsConPIM, [% Avance Ejecución] < 0.70 )
 RETURN
-    DIVIDE ( COUNTROWS ( UEsBajas ), COUNTROWS ( UEsConPIM ) )
+    -- "+ 0": si hay UE con PIM y ninguna está baja, el resultado es 0 % y no BLANK (A2)
+    DIVIDE ( COUNTROWS ( UEsBajas ) + 0, COUNTROWS ( UEsConPIM ) )
 
 -- ============================================================================================
 /// Meta K3: como máximo 20 % de las unidades ejecutoras con avance < 70 %.
 -- @carpeta KPI
 -- @formato 0.0 %
 Meta K3 =
-0.20
+IF ( NOT ISBLANK ( [Devengado Total] ), 0.20 )
 
 -- ============================================================================================
 /// Estado K3 (UE con avance bajo): 1 cumple · 0 alerta · −1 no cumple. Menos es mejor.
@@ -270,7 +277,7 @@ Estado K3 =
 VAR Valor = [% UE con Avance Bajo]
 VAR Meta  = [Meta K3]
 RETURN
-    IF ( NOT ISBLANK ( Valor ), IF ( Valor <= Meta, 1, IF ( Valor <= Meta + 0.05, 0, -1 ) ) )
+    IF ( NOT ISBLANK ( Valor ) && NOT ISBLANK ( Meta ), IF ( Valor <= Meta, 1, IF ( Valor <= Meta + 0.05, 0, -1 ) ) )
 
 -- ============================================================================================
 /// KPI K4. Participación del gasto en funciones sociales (saneamiento, salud, educación y protección social).
@@ -278,7 +285,7 @@ RETURN
 -- @formato 0.0 %
 % Gasto Social =
 DIVIDE (
-    CALCULATE ( [Devengado Total], Dim_ClasificadorFuncional[EsFuncionSocial] = TRUE () ),
+    CALCULATE ( [Devengado Total], Dim_ClasificadorFuncional[EsFuncionSocial] = TRUE () ) + 0,
     [Devengado Total]
 )
 
@@ -287,7 +294,7 @@ DIVIDE (
 -- @carpeta KPI
 -- @formato 0.0 %
 Meta K4 =
-0.45
+IF ( NOT ISBLANK ( [Devengado Total] ), 0.45 )
 
 -- ============================================================================================
 /// Estado K4 (gasto social): 1 cumple · 0 alerta · −1 no cumple.
@@ -297,7 +304,7 @@ Estado K4 =
 VAR Valor = [% Gasto Social]
 VAR Meta  = [Meta K4]
 RETURN
-    IF ( NOT ISBLANK ( Valor ), IF ( Valor >= Meta, 1, IF ( Valor >= Meta - 0.05, 0, -1 ) ) )
+    IF ( NOT ISBLANK ( Valor ) && NOT ISBLANK ( Meta ), IF ( Valor >= Meta, 1, IF ( Valor >= Meta - 0.05, 0, -1 ) ) )
 
 -- ============================================================================================
 /// KPI K5. Parte del devengado anual que se concentra en el 4.º trimestre. Solo años cerrados (antes del año del corte).
@@ -316,7 +323,7 @@ RETURN
 -- @carpeta KPI
 -- @formato 0.0 %
 Meta K5 =
-0.35
+IF ( NOT ISBLANK ( [Devengado Total] ), 0.35 )
 
 -- ============================================================================================
 /// Estado K5 (concentración en el 4.º trimestre): 1 cumple · 0 alerta · −1 no cumple. Menos es mejor.
@@ -326,14 +333,14 @@ Estado K5 =
 VAR Valor = [% Devengado T4]
 VAR Meta  = [Meta K5]
 RETURN
-    IF ( NOT ISBLANK ( Valor ), IF ( Valor <= Meta, 1, IF ( Valor <= Meta + 0.05, 0, -1 ) ) )
+    IF ( NOT ISBLANK ( Valor ) && NOT ISBLANK ( Meta ), IF ( Valor <= Meta, 1, IF ( Valor <= Meta + 0.05, 0, -1 ) ) )
 
 -- ============================================================================================
 /// Meta K6: crecimiento interanual del devengado acumulado de al menos +5 %.
 -- @carpeta KPI
 -- @formato 0.0 %
 Meta K6 =
-0.05
+IF ( NOT ISBLANK ( [Devengado Total] ), 0.05 )
 
 -- ============================================================================================
 /// Estado K6 (variación interanual): 1 cumple · 0 alerta · −1 no cumple.
@@ -343,14 +350,14 @@ Estado K6 =
 VAR Valor = [Variación Interanual % (YoY)]
 VAR Meta  = [Meta K6]
 RETURN
-    IF ( NOT ISBLANK ( Valor ), IF ( Valor >= Meta, 1, IF ( Valor >= Meta - 0.05, 0, -1 ) ) )
+    IF ( NOT ISBLANK ( Valor ) && NOT ISBLANK ( Meta ), IF ( Valor >= Meta, 1, IF ( Valor >= Meta - 0.05, 0, -1 ) ) )
 
 -- ============================================================================================
 /// Meta K7: al menos 80 % de ejecución de proyectos de inversión al cierre del año.
 -- @carpeta KPI
 -- @formato 0.0 %
 Meta K7 =
-0.80
+IF ( NOT ISBLANK ( [Devengado Total] ), 0.80 )
 
 -- ============================================================================================
 /// Estado K7 (ejecución de proyectos): 1 cumple · 0 alerta · −1 no cumple. Se lee al cierre del año.
@@ -360,7 +367,7 @@ Estado K7 =
 VAR Valor = [% Ejecución Proyectos de Inversión]
 VAR Meta  = [Meta K7]
 RETURN
-    IF ( NOT ISBLANK ( Valor ), IF ( Valor >= Meta, 1, IF ( Valor >= Meta - 0.05, 0, -1 ) ) )
+    IF ( NOT ISBLANK ( Valor ) && NOT ISBLANK ( Meta ), IF ( Valor >= Meta, 1, IF ( Valor >= Meta - 0.05, 0, -1 ) ) )
 
 -- ============================================================================================
 /// KPI K8. Cobertura de la recaudación propia (impuestos municipales + recursos directamente recaudados) sobre el gasto de esos mismos rubros.
@@ -384,7 +391,7 @@ VAR LineaBase =
         Dim_Calendario[Año] <= 2025
     )
 RETURN
-    IF ( NOT ISBLANK ( LineaBase ), LineaBase + 0.02 )
+    IF ( NOT ISBLANK ( LineaBase ) && NOT ISBLANK ( [Devengado Total] ), LineaBase + 0.02 )
 
 -- ============================================================================================
 /// Estado K8 (cobertura de recaudación propia): 1 cumple · 0 alerta · −1 no cumple.
@@ -399,7 +406,8 @@ RETURN
 
 -- ===================================== VISUAL (Iteración 4) ================================
 -- Apoyos del tablero: color y texto del semáforo, títulos y frases dinámicas.
--- Los números de las frases usan FORMAT(…, "es-ES"): coma decimal ("62,4 %"). es-PE usa punto decimal en Windows.
+-- Los números de las frases usan FORMAT(…, "en-US"): punto decimal y coma de miles ("62.4 %", "1,647.0"), igual que
+-- los visuales, que siguen la cultura en-US del modelo. Reemplaza la coma decimal ("es-ES") de la Iteración 4 (corrección A10).
 
 -- ============================================================================================
 /// Color del semáforo de K1 (avance de ejecución) para formato condicional por valor de campo: verde cumple · ámbar alerta · rojo no cumple · gris sin dato. Contraste AA sobre fondo claro.
@@ -537,7 +545,7 @@ RETURN
 Rótulo Estado K1 =
 VAR Meta = [Meta K1]
 RETURN
-    [Texto Estado K1] & IF ( NOT ISBLANK ( Meta ), " · meta ≥ " & FORMAT ( Meta, "0.0 %", "es-ES" ) )
+    [Texto Estado K1] & IF ( NOT ISBLANK ( Meta ), " · meta ≥ " & FORMAT ( Meta, "0.0 %", "en-US" ) )
 
 -- ============================================================================================
 /// Título de la tarjeta K2: estado en texto y meta, p. ej. "Alerta · meta ≤ 65,0 %". Se colorea con [Color Estado K2].
@@ -545,7 +553,7 @@ RETURN
 Rótulo Estado K2 =
 VAR Meta = [Meta K2]
 RETURN
-    [Texto Estado K2] & IF ( NOT ISBLANK ( Meta ), " · meta ≤ " & FORMAT ( Meta, "0.0 %", "es-ES" ) )
+    [Texto Estado K2] & IF ( NOT ISBLANK ( Meta ), " · meta ≤ " & FORMAT ( Meta, "0.0 %", "en-US" ) )
 
 -- ============================================================================================
 /// Título de la tarjeta K3: estado en texto y meta, p. ej. "Alerta · meta ≤ 65,0 %". Se colorea con [Color Estado K3].
@@ -553,7 +561,7 @@ RETURN
 Rótulo Estado K3 =
 VAR Meta = [Meta K3]
 RETURN
-    [Texto Estado K3] & IF ( NOT ISBLANK ( Meta ), " · meta ≤ " & FORMAT ( Meta, "0.0 %", "es-ES" ) )
+    [Texto Estado K3] & IF ( NOT ISBLANK ( Meta ), " · meta ≤ " & FORMAT ( Meta, "0.0 %", "en-US" ) )
 
 -- ============================================================================================
 /// Título de la tarjeta K4: estado en texto y meta, p. ej. "Alerta · meta ≥ 65,0 %". Se colorea con [Color Estado K4].
@@ -561,7 +569,7 @@ RETURN
 Rótulo Estado K4 =
 VAR Meta = [Meta K4]
 RETURN
-    [Texto Estado K4] & IF ( NOT ISBLANK ( Meta ), " · meta ≥ " & FORMAT ( Meta, "0.0 %", "es-ES" ) )
+    [Texto Estado K4] & IF ( NOT ISBLANK ( Meta ), " · meta ≥ " & FORMAT ( Meta, "0.0 %", "en-US" ) )
 
 -- ============================================================================================
 /// Título de la tarjeta K5: estado en texto y meta, p. ej. "Alerta · meta ≤ 65,0 %". Se colorea con [Color Estado K5].
@@ -570,7 +578,7 @@ Rótulo Estado K5 =
 VAR Texto = [Texto Estado K5]
 VAR Meta  = [Meta K5]
 RETURN
-    IF ( Texto = "No aplica (año en curso)", Texto, Texto & " · meta ≤ " & FORMAT ( Meta, "0.0 %", "es-ES" ) )
+    IF ( Texto = "No aplica (año en curso)", Texto, Texto & " · meta ≤ " & FORMAT ( Meta, "0.0 %", "en-US" ) )
 
 -- ============================================================================================
 /// Título de la tarjeta K6: estado en texto y meta, p. ej. "Alerta · meta ≥ 65,0 %". Se colorea con [Color Estado K6].
@@ -578,7 +586,7 @@ RETURN
 Rótulo Estado K6 =
 VAR Meta = [Meta K6]
 RETURN
-    [Texto Estado K6] & IF ( NOT ISBLANK ( Meta ), " · meta ≥ " & IF ( Meta >= 0, "+", "" ) & FORMAT ( Meta, "0.0 %", "es-ES" ) )
+    [Texto Estado K6] & IF ( NOT ISBLANK ( Meta ), " · meta ≥ " & IF ( Meta >= 0, "+", "" ) & FORMAT ( Meta, "0.0 %", "en-US" ) )
 
 -- ============================================================================================
 /// Título de la tarjeta K7: estado en texto y meta, p. ej. "Alerta · meta ≥ 65,0 %". Se colorea con [Color Estado K7].
@@ -586,7 +594,7 @@ RETURN
 Rótulo Estado K7 =
 VAR Meta = [Meta K7]
 RETURN
-    [Texto Estado K7] & IF ( NOT ISBLANK ( Meta ), " · meta ≥ " & FORMAT ( Meta, "0.0 %", "es-ES" ) )
+    [Texto Estado K7] & IF ( NOT ISBLANK ( Meta ), " · meta ≥ " & FORMAT ( Meta, "0.0 %", "en-US" ) )
 
 -- ============================================================================================
 /// Título de la tarjeta K8: estado en texto y meta, p. ej. "Alerta · meta ≥ 65,0 %". Se colorea con [Color Estado K8].
@@ -594,14 +602,14 @@ RETURN
 Rótulo Estado K8 =
 VAR Meta = [Meta K8]
 RETURN
-    [Texto Estado K8] & IF ( NOT ISBLANK ( Meta ), " · meta ≥ " & FORMAT ( Meta, "0.0 %", "es-ES" ) )
+    [Texto Estado K8] & IF ( NOT ISBLANK ( Meta ), " · meta ≥ " & FORMAT ( Meta, "0.0 %", "en-US" ) )
 
 -- ============================================================================================
 /// Parte del devengado financiada con transferencias (FONCOMUN, FONCOR y canon; columna EsTransferencia, D5). Pregunta P5.
 -- @carpeta Visual
 -- @formato 0.0 %
 % Transferencias =
-DIVIDE ( CALCULATE ( [Devengado Total], Dim_FuenteRubro[EsTransferencia] = TRUE () ), [Devengado Total] )
+DIVIDE ( CALCULATE ( [Devengado Total], Dim_FuenteRubro[EsTransferencia] = TRUE () ) + 0, [Devengado Total] )
 
 -- ============================================================================================
 /// Periodo filtrado para los títulos: "Año 2026 (ene–set)", "2021–2026" o la lista de años. No cuenta años posteriores al corte.
@@ -638,12 +646,12 @@ VAR Inicio  =
     IF ( UnAnio, IF ( Mes = 12, "Al cierre de " & YEAR ( Fin ), "A " & MesTxt & " de " & YEAR ( Fin ) ), "En " & [Título Periodo] )
 RETURN
     IF (
-        NOT ISBLANK ( Avance ),
-        Inicio & " el avance es " & FORMAT ( Avance, "0.0 %", "es-ES" ) & ", "
-            & FORMAT ( ABS ( Dif ) * 100, "0.0", "es-ES" ) & " pp " & IF ( Dif >= 0, "por encima", "por debajo" )
-            & IF ( UnAnio && Mes < 12, " de la meta del mes (", " de la meta (" ) & FORMAT ( Meta, "0.0 %", "es-ES" ) & ")."
+        NOT ISBLANK ( Avance ) && NOT ISBLANK ( Meta ),
+        Inicio & " el avance es " & FORMAT ( Avance, "0.0 %", "en-US" ) & ", "
+            & FORMAT ( ABS ( Dif ) * 100, "0.0", "en-US" ) & " pp " & IF ( Dif >= 0, "por encima", "por debajo" )
+            & IF ( UnAnio && Mes < 12, " de la meta del mes (", " de la meta (" ) & FORMAT ( Meta, "0.0 %", "en-US" ) & ")."
             & IF ( NOT ISBLANK ( YoY ),
-                   " El devengado acumulado " & IF ( YoY >= 0, "sube ", "baja " ) & FORMAT ( ABS ( YoY ), "0.0 %", "es-ES" )
+                   " El devengado acumulado " & IF ( YoY >= 0, "sube ", "baja " ) & FORMAT ( ABS ( YoY ), "0.0 %", "en-US" )
                        & " frente al mismo periodo de " & ( YEAR ( Fin ) - 1 ) & "." )
     )
 
@@ -651,12 +659,14 @@ RETURN
 /// Frase de la página 2 (P1, K3): cuántas UE están bajo 70 % de avance, cuál tiene el menor avance y el saldo sin ejecutar.
 -- @carpeta Visual
 Hallazgo Pág 2 =
+-- Mismo universo que K3: toda UE con PIM; si no tiene devengado, su avance es 0 %
 VAR UEs     = FILTER (
-                  ADDCOLUMNS ( VALUES ( Dim_Entidad_UE[SEC_EJEC] ), "@Avance", [% Avance Ejecución], "@PIM", [PIM Vigente] ),
-                  [@PIM] > 0 && NOT ISBLANK ( [@Avance] )
+                  ADDCOLUMNS ( VALUES ( Dim_Entidad_UE[SEC_EJEC] ), "@Avance", COALESCE ( [% Avance Ejecución], 0 ), "@PIM", [PIM Vigente] ),
+                  [@PIM] > 0
               )
-VAR Total   = COUNTROWS ( UEs )
-VAR Bajas   = COUNTROWS ( FILTER ( UEs, [@Avance] < 0.70 ) )
+VAR Total   = COUNTROWS ( UEs ) + 0
+-- "+ 0": sin UE bajo 70 % el conteo es 0 y no BLANK (la frase empezaba "de 9 UE…", A2)
+VAR Bajas   = COUNTROWS ( FILTER ( UEs, [@Avance] < 0.70 ) ) + 0
 VAR Peor    = TOPN ( 1, UEs, [@Avance], ASC )
 VAR SecPeor = MAXX ( Peor, Dim_Entidad_UE[SEC_EJEC] )
 VAR AvPeor  = MINX ( Peor, [@Avance] )
@@ -666,8 +676,8 @@ RETURN
     IF (
         Total > 0,
         Bajas & " de " & Total & " UE tienen un avance menor a 70 %. El menor avance es de " & NomPeor
-            & " (" & FORMAT ( AvPeor, "0.0 %", "es-ES" ) & ")."
-            & IF ( NOT ISBLANK ( Saldo ), " Saldo sin ejecutar: S/ " & FORMAT ( Saldo / 1000000, "#,##0.0", "es-ES" ) & " millones." )
+            & " (" & FORMAT ( AvPeor, "0.0 %", "en-US" ) & ")."
+            & IF ( NOT ISBLANK ( Saldo ), " Saldo sin ejecutar: S/ " & FORMAT ( Saldo / 1000000, "#,##0.0", "en-US" ) & " millones." )
     )
 
 -- ============================================================================================
@@ -676,16 +686,18 @@ RETURN
 Hallazgo Pág 3 =
 VAR Dev    = [Devengado Total]
 VAR Cob    = [Cobertura Recaudación Propia]
+VAR MetaK8 = [Meta K8]
 VAR T4     = [% Devengado T4]
 RETURN
+    -- Frase corta para que quepa en la franja de hallazgo (A9); cada parte solo aparece si su número existe
     IF (
         NOT ISBLANK ( Dev ),
-        "Las transferencias (FONCOMUN, FONCOR y canon) financian el " & FORMAT ( [% Transferencias], "0.0 %", "es-ES" ) & " del devengado."
+        "Transferencias (FONCOMUN, FONCOR y canon): " & FORMAT ( [% Transferencias], "0.0 %", "en-US" ) & " del devengado."
             & IF ( NOT ISBLANK ( Cob ),
-                   " La recaudación propia cubre el " & FORMAT ( Cob, "0.0 %", "es-ES" ) & " del gasto de esos rubros (meta "
-                       & FORMAT ( [Meta K8], "0.0 %", "es-ES" ) & ": " & [Texto Estado K8] & ")." )
+                   " Recaudación propia: cubre el " & FORMAT ( Cob, "0.0 %", "en-US" ) & " del gasto de sus rubros"
+                       & IF ( NOT ISBLANK ( MetaK8 ), " (meta " & FORMAT ( MetaK8, "0.0 %", "en-US" ) & ": " & [Texto Estado K8] & ")" ) & "." )
             & IF ( NOT ISBLANK ( T4 ),
-                   " En los años cerrados, el 4.º trimestre concentra el " & FORMAT ( T4, "0.0 %", "es-ES" ) & " del gasto anual." )
+                   " 4.º trimestre en años cerrados: " & FORMAT ( T4, "0.0 %", "en-US" ) & " del gasto anual." )
     )
 
 -- ============================================================================================
@@ -695,11 +707,56 @@ Hallazgo Pág 4 =
 VAR Social = [% Gasto Social]
 VAR Proy   = [% Ejecución Proyectos de Inversión]
 RETURN
+    -- Meta K4 y Meta K7 solo son BLANK sin devengado, y entonces Social también lo es
     IF (
         NOT ISBLANK ( Social ),
-        "El gasto social es el " & FORMAT ( Social, "0.0 %", "es-ES" ) & " del devengado (meta "
-            & FORMAT ( [Meta K4], "0.0 %", "es-ES" ) & ": " & [Texto Estado K4] & ")."
+        "El gasto social es el " & FORMAT ( Social, "0.0 %", "en-US" ) & " del devengado (meta "
+            & FORMAT ( [Meta K4], "0.0 %", "en-US" ) & ": " & [Texto Estado K4] & ")."
             & IF ( NOT ISBLANK ( Proy ),
-                   " Los proyectos de inversión ejecutan el " & FORMAT ( Proy, "0.0 %", "es-ES" ) & " de su PIM (meta "
-                       & FORMAT ( [Meta K7], "0.0 %", "es-ES" ) & ": " & [Texto Estado K7] & ")." )
+                   " Los proyectos de inversión ejecutan el " & FORMAT ( Proy, "0.0 %", "en-US" ) & " de su PIM (meta "
+                       & FORMAT ( [Meta K7], "0.0 %", "en-US" ) & ": " & [Texto Estado K7] & ")." )
     )
+
+-- ============================================================================================
+/// Subtítulo de la tabla de UE en riesgo (página 1): cuántas UE no cumplen K1, o un aviso si no hay ninguna (A11).
+-- @carpeta Visual
+Mensaje UE Bajo Meta K1 =
+VAR N =
+    COUNTROWS ( FILTER ( VALUES ( Dim_Entidad_UE[SEC_EJEC] ), [Estado K1] = -1 ) ) + 0
+RETURN
+    IF (
+        N = 0,
+        "Ninguna UE por debajo de la meta en el periodo filtrado",
+        N & IF ( N = 1, " UE no cumple", " UE no cumplen" ) & " la meta de K1 · clic derecho para ver el detalle"
+    )
+
+-- ============================================================================================
+/// Subtítulo de las tablas de proyectos (páginas 4 y 5): cuántos proyectos tienen gasto en el periodo, o un aviso si no hay ninguno (A11).
+-- @carpeta Visual
+Mensaje Proyectos =
+VAR N =
+    COUNTROWS ( FILTER ( Dim_Proyecto, Dim_Proyecto[EsProyecto] = TRUE () && NOT ISBLANK ( [Devengado Total] ) ) ) + 0
+RETURN
+    IF (
+        N = 0,
+        "Ningún proyecto de inversión con gasto en el periodo filtrado",
+        FORMAT ( N, "#,##0", "en-US" ) & IF ( N = 1, " proyecto", " proyectos" ) & " con gasto en el periodo filtrado"
+    )
+
+-- ============================================================================================
+/// 1 si la página de detalle recibió UNA unidad ejecutora (Obtener detalles); si no, BLANK. Filtro de los visuales de la página 5 (A12).
+-- @carpeta Auxiliares
+-- @formato 0
+-- @oculta
+_UE Elegida =
+IF ( ISFILTERED ( Dim_Entidad_UE[UE_Nombre] ) && HASONEVALUE ( Dim_Entidad_UE[UE_Nombre] ), 1 )
+
+-- ============================================================================================
+/// Franja de la página de detalle: nombre de la UE elegida o cómo llegar a la página (A12).
+-- @carpeta Visual
+Título Detalle UE =
+IF (
+    [_UE Elegida] = 1,
+    "Unidad ejecutora: " & SELECTEDVALUE ( Dim_Entidad_UE[UE_Nombre] ),
+    "Llegue aquí con clic derecho → Obtener detalles sobre una UE (páginas 1 y 2)."
+)

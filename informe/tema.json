@@ -35,7 +35,13 @@
         "title": [{ "show": true, "fontSize": 11, "fontColor": { "solid": { "color": "#1F2937" } }, "titleWrap": true }],
         "categoryAxis": [{ "gridlineShow": false, "showAxisTitle": false, "labelColor": { "solid": { "color": "#5F6B7A" } } }],
         "valueAxis": [{ "gridlineStyle": "dotted", "gridlineColor": { "solid": { "color": "#E3E7ED" } }, "showAxisTitle": false, "labelColor": { "solid": { "color": "#5F6B7A" } } }],
-        "legend": [{ "position": "Top", "fontSize": 9, "labelColor": { "solid": { "color": "#5F6B7A" } } }]
+        "legend": [{ "position": "Top", "fontSize": 9, "labelColor": { "solid": { "color": "#5F6B7A" } } }],
+        "subTitle": [{ "show": false }]
+      }
+    },
+    "lineChart": {
+      "*": {
+        "lineStyles": [{ "lineChartType": "linear" }]
       }
     },
     "tableEx": {
@@ -80,7 +86,8 @@
     },
     "lineClusteredColumnComboChart": {
       "*": {
-        "labels": [{ "show": true, "fontSize": 9 }]
+        "labels": [{ "show": true, "fontSize": 9 }],
+        "lineStyles": [{ "lineChartType": "linear" }]
       }
     },
     "hundredPercentStackedColumnChart": {

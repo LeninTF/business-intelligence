@@ -70,7 +70,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'K1 · Avance de ejecución'"
+                  "Value": "'K1 · Avance'"
                 }
               }
             },
@@ -151,6 +151,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'K1, avance de ejecución frente a su meta del mes'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

@@ -119,16 +119,19 @@ def expresion(b):
     return out
 
 
-def columna(tabla_n, c, dt, calculada=False, oculta=False, clave=False, ordenar=None):
+def columna(tabla_n, c, dt, calculada=False, oculta=False, clave=False, ordenar=None, formato=None):
     out = [f"\tcolumn {nombre(c)}", f"\t\tdataType: {dt}"]
     if clave:
         out.append("\t\tisKey")
     if oculta:
         out.append("\t\tisHidden")
-    if dt == "dateTime":
+    if formato:  # -- @col … 'formato=…' (entre comillas simples si lleva espacios)
+        out.append(f"\t\tformatString: {formato}")
+    elif dt == "dateTime":
         out.append("\t\tformatString: Long Date")
     elif dt == "int64":
-        out.append("\t\tformatString: 0")
+        # conteos de las tablas de calidad con separador de miles (A13); años y códigos, sin separador
+        out.append("\t\tformatString: " + ("#,##0" if tabla_n.startswith("qa_") else "0"))
     out.append(f"\t\tlineageTag: {tag('column', tabla_n + '/' + c)}")
     out.append(f"\t\tsummarizeBy: {'sum' if dt in ('double', 'int64') and c not in SIN_SUMA else 'none'}")
     # En tablas calculadas la columna se toma del resultado DAX por nombre: [Columna]
@@ -138,7 +141,7 @@ def columna(tabla_n, c, dt, calculada=False, oculta=False, clave=False, ordenar=
     out += ["", "\t\tannotation SummarizationSetBy = Automatic"]
     if dt == "dateTime":
         out += ["", "\t\tannotation UnderlyingDateTimeDataType = Date"]
-    if dt == "double":
+    if dt == "double" and not formato:   # con formato propio no es "número general"
         out += ["", '\t\tannotation PBI_FormatHint = {"isGeneralNumber":true}']
     return out + [""]
 
@@ -197,7 +200,9 @@ def tabla_calculada(b, medidas):
     assert cols, f"{n}: faltan las líneas -- @col"
     for c, tipo, *flags in cols:
         orden = next((f.split("=", 1)[1] for f in flags if f.startswith("ordenar=")), None)
-        out += columna(n, c, TIPOS_DAX[tipo], calculada=True, oculta="oculta" in flags, clave="clave" in flags, ordenar=orden)
+        fmt = next((f.split("=", 1)[1] for f in flags if f.startswith("formato=")), None)
+        out += columna(n, c, TIPOS_DAX[tipo], calculada=True, oculta="oculta" in flags, clave="clave" in flags,
+                       ordenar=orden, formato=fmt)
     for _, jer, *niveles in (d for d in b["dirs"] if d[0] == "jerarquia"):
         out += jerarquia(n, jer, niveles, {c[0] for c in cols})
     out += [f"\tpartition {nombre(n)} = calculated", "\t\tmode: import", "\t\tsource ="]

@@ -5,7 +5,7 @@
     "x": 16,
     "y": 152,
     "z": 10000,
-    "height": 40,
+    "height": 44,
     "width": 1248,
     "tabOrder": 9000
   },
@@ -17,23 +17,17 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Dim_Entidad_UE"
-                        }
-                      },
-                      "Property": "UE_Nombre"
+                    "SourceRef": {
+                      "Entity": "_Medidas"
                     }
                   },
-                  "Function": 3
+                  "Property": "Título Detalle UE"
                 }
               },
-              "queryRef": "Min(Dim_Entidad_UE.UE_Nombre)",
-              "nativeQueryRef": "Primer UE_Nombre",
-              "displayName": "Unidad ejecutora"
+              "queryRef": "_Medidas.Título Detalle UE",
+              "nativeQueryRef": "Título Detalle UE"
             }
           ]
         }
@@ -46,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10D"
                 }
               }
             },
@@ -201,7 +195,20 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Nombre de la unidad ejecutora elegida'"
+                  "Value": "'Nombre de la unidad ejecutora elegida o, si no hay ninguna, cómo llegar a esta página'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

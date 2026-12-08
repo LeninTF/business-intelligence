@@ -29,7 +29,7 @@ la Iteración 5.
 | 5 | Tarjetas con `Estado Kx` y formato condicional | La tarjeta nativa (`cardVisual`) no deja dar formato por separado a varias etiquetas dentro de la misma tarjeta. El estado y la meta van en el **título** de la tarjeta (medida `Rótulo Estado Kx`), con color por valor de campo (`Color Estado Kx`). | Es el camino documentado para título dinámico y color de título; las etiquetas de referencia necesitan selectores que no se pueden verificar sin Desktop. |
 | 6 | (no estaba) | Medidas nuevas en la carpeta **Visual**: `Color Estado K1…K8`, `Texto Estado K1…K8`, `Rótulo Estado K1…K8`, `Título Periodo`, `Hallazgo Pág 1…4` y `% Transferencias`. Columna `Dim_Calendario[Año Rótulo]` ("2026 (ene–set)"), ordenada por `Año`. | Apoyos del tablero. `% Transferencias` responde la parte "% de transferencias" de P5 y la reutiliza `Hallazgo Pág 3`. |
 | 7 | (no estaba) | No se crearon `Costo Proyecto` ni `Avance Financiero Proyecto`. La dispersión y la tabla de brecha usan las columnas de `Dim_Proyecto` con suma (un CUI = una fila), más el filtro de visual `[Devengado Total]` no vacío. | El prompt pedía crearlas "si la dispersión lo necesita", y no hizo falta. |
-| 8 | Formato de las frases con `"es-PE"` | `FORMAT(…, "0.0 %", "es-ES")` | En Windows, es-PE usa **punto** decimal ("62.4 %"). es-ES da "62,4 %". En el formato, el punto es el separador decimal y la configuración regional decide cómo se muestra. Por verificar en Power BI. |
+| 8 | Formato de las frases con `"es-PE"` | ~~`FORMAT(…, "0.0 %", "es-ES")`~~ → **`FORMAT(…, "0.0 %", "en-US")`** (corrección A10, §4) | La coma decimal de es-ES no coincidía con los visuales, que siguen la cultura en-US del modelo ("62.4%"). Ahora todo el tablero usa punto decimal y coma de miles. |
 | 9 | Línea de meta en los gráficos combinados | Eje secundario desactivado (`valueAxis.secShow = false`) | Así la meta usa la misma escala que las columnas. |
 | 10 | Gráficos "por año" | No reciben el filtro del segmentador de Año (`visualInteractions` = NoFilter) | Con Año = 2026 seguirían mostrando una sola columna. |
 | 11 | Cuadrícula | Cabecera 0–56, segmentadores 64–144 (80 px: el validador pide encabezado 28 + selector 32 + relleno 8/8), hallazgo 152–192, cuerpo 200–704 | Definida una sola vez en `informe/paginas.yaml`. |
@@ -37,14 +37,47 @@ la Iteración 5.
 ## 3. Por verificar en Power BI (no se pudo abrir Desktop)
 
 - Que todo se vea bien: se validó el esquema, pero no se tomaron capturas de pantalla. Revisar con `fase3/lista_revision.md`.
-- Que `FORMAT(…, "es-ES")` dé coma decimal dentro de Power BI.
+- ~~Que `FORMAT(…, "es-ES")` dé coma decimal dentro de Power BI.~~ Reemplazado por "en-US" (A10).
 - El tipo del literal en el filtro `Estado K1 = -1` (se escribió como entero, `-1L`). Si la tabla de UE en riesgo sale
   vacía en un año con UE atrasadas, cambiar el filtro a mano por "es menor que 0" y anotarlo aquí.
 - El título de las tarjetas con color por valor de campo (`title.fontColor` con una medida).
 - La sincronización de segmentadores (`syncGroup`) y la selección inicial Año = 2026.
 - La página 5: "Mantener todos los filtros" (`acceptsFilterContext: Default`) y el botón Atrás.
 
-## 4. Pendientes para la Iteración 5 (predicción)
+## 4. Correcciones del tablero tras la revisión del equipo (A1–A14)
+
+El equipo revisó el tablero en Power BI y encontró los problemas A1–A14. Se corrigieron en las fuentes
+(`modelo/medidas.dax`, `modelo/tablas_calculadas.dax`, `scripts/fase1/etl.pq` solo en `qa_Calidad`,
+`informe/paginas.yaml`, `informe/tema.json`) y en los dos generadores. `validate`: 0 errores, 1 aviso (el mismo de §1).
+No se pudo abrir Power BI: lo marcado "por verificar" se revisa con `fase3/lista_revision.md` (sección A1–A14).
+
+| # | Problema | Causa real | Corrección |
+|---|---|---|---|
+| A1 | "Periodo filtrado" y "Corte de datos" vacíos | La tarjeta nueva (`cardVisual`) pinta su recuadro (`fillCustom`) en blanco por defecto (tema base Fluent2) y el texto de la cabecera es blanco: blanco sobre blanco. Las medidas sí tenían valor. | `fillCustom.show = false`, sin borde; valor 12 pt y etiqueta 9 pt para que quepan en 48 px. Por verificar en Power BI. |
+| A2 | K3 "Sin dato" (2024, Gob. Regionales) y frase "de 9 UE…" | `COUNTROWS` de una tabla vacía devuelve BLANK: sin UE bajo 70 %, el numerador era BLANK y `DIVIDE` daba BLANK; en `Hallazgo Pág 2`, `Bajas` era BLANK y se concatenaba como "". | `COUNTROWS(…) + 0` en K3 y en la frase. `Hallazgo Pág 2` usa el mismo universo que K3 (toda UE con PIM; sin devengado, avance 0). Revisión de las 4 frases: `% Gasto Social`, `% Transferencias` y K7 llevan `+ 0` en el numerador; la frase 1 exige meta, y la 3 solo escribe la meta de K8 si existe. |
+| A3 | Matriz de UE sin PIM ni devengado por fila; última columna cortada | No se pudo reproducir sin Power BI. Lo comprobado: las medidas tienen valor por UE (el avance por fila lo prueba, porque se calcula con ellas), así que el problema era de presentación. La matriz tenía el ancho automático (`growToFit`) con nombres de UE largos, y el formato condicional de color de letra sin una entrada base. | **Cambio de tipo: matriz → tabla (`tableEx`)**. Es una lista plana de UE: la matriz no aportaba nada y su encabezado de fila autoajustable y su estado de rastreo eran la parte que no se podía controlar. Anchos fijos que suman 704 px (caben en 736), color de letra explícito para todas las celdas y ajuste de línea. Por verificar en Power BI. |
+| A4 | Árbol de descomposición vacío | El árbol abre colapsado y PBIR no tiene una forma documentada de dejarlo abierto (no hay `expansionStates` para este visual). | **Cambio de tipo: árbol → matriz (`pivotTable`)** con filas nivel → provincia → UE, valores devengado, PIM y avance, y `expansionStates` con `isCollapsed = false` en los dos primeros niveles (abre desplegada). Se quitó el nivel Función, que el prompt no pedía. Por verificar en Power BI que abra desplegada. |
+| A5 | 2027 en los ejes por año; etiquetas encimadas; K1 por año plano | Las medidas Meta devolvían una constante aunque no hubiera devengado, y `Dim_Calendario` llega a 2027. El eje de K1 no tenía fin fijo. | Todas las `Meta Kx` devuelven BLANK sin `[Devengado Total]`; los `Estado Kx` exigen meta. Filtro de visual `Año ≤ 2026` en el segmentador (el modelo no se recorta). Gráficos combinados: eje 0–100 % (K1, K4, K5; K8 solo desde 0), secundario oculto con la misma escala, etiquetas solo en columnas ("extremo interior", blancas), meta como línea discontinua sin marcadores ni etiquetas. |
+| A6 | Subtítulos automáticos en inglés | El tema base Fluent2 activa `subTitle` en todos los visuales. | Subtítulo apagado en cada visual y en el tema; subtítulos en español donde aportan (A11 y calidad). |
+| A7 | Líneas suavizadas | El tema base Fluent2 usa `lineChartType = smooth`. | `lineStyles.lineChartType = linear` en líneas y combinados (visual y tema). |
+| A8 | Dispersión amontonada, ejes sin formato | Las columnas de `Dim_Proyecto` no tenían formato (número general) y los costos van de miles a cientos de millones. | Formato de columna en `tablas_calculadas.dax` (nueva opción `'formato=…'` de `-- @col`): costo, devengado acumulado y brecha `S/ #,##0`; avance `0.0 %`. Eje X en millones y **escala logarítmica** (los puntos sin costo no tienen avance y no se dibujan), títulos de eje y descripción emergente con CUI y nombre del proyecto. Por verificar la escala logarítmica. |
+| A9 | Textos cortados | Rótulos de tarjeta largos para 149 px; frase de la página 3 de ~1 590 px en una franja de 1 248 px y 40 px de alto. | Rótulos cortos ("K1 · Avance"…); franja de hallazgo de 44 px, texto de 10 pt con ajuste de línea (dos renglones); frase de la página 3 más corta (≈ 1 230 px a 10 pt, medida con `powerbi-report-author text measure`). |
+| A10 | Coma decimal en frases, punto en visuales | Las frases usaban "es-ES" y el modelo es en-US. | Todos los `FORMAT` con "en-US" (reemplaza la fila 8 de §2). Conteos de `qa_*` con `#,##0`. Nota del Gobierno Nacional: "S/ 1,647.0 millones". |
+| A11 | Tablas vacías sin mensaje | Power BI no tiene un texto nativo para "tabla sin filas". | Subtítulo dinámico con medida: `Mensaje UE Bajo Meta K1` ("Ninguna UE por debajo de la meta en el periodo filtrado") y `Mensaje Proyectos` (brecha, dispersión y proyectos de la UE). |
+| A12 | Detalle de UE con totales de todo el GORE | La página se abrió directamente (en Desktop las páginas ocultas siguen en la barra en modo edición), sin el filtro de *Obtener detalles*. Cuando se llega por *Obtener detalles*, el filtro de página (`UE_Nombre`) se aplica a todos los visuales (por verificar en Power BI). | Medida oculta `_UE Elegida` (1 solo si llegó UNA UE) como filtro de visual de la serie, las barras y la tabla; la franja usa `Título Detalle UE` ("Llegue aquí con clic derecho → Obtener detalles sobre una UE…"). La página sigue `HiddenInViewMode`. |
+| A13 | F1: eliminados (19,3 M) > iniciales (16,2 M) | En `qa_Calidad_Resumen` la columna "eliminados" sumaba filas del CSV (fuera de Ica, nivel, duplicados) con **filas-mes posteriores al unpivot de 12 meses** (montos en cero, meses abiertos). Los iniciales se cuentan antes del unpivot. | `qa_Calidad_Resumen` rehecha como balance: iniciales · (±) ajustes (unpivot +, agregación −, marco anual +) · 5 columnas de eliminados por motivo · finales · **Control** (= 0). `qa_Calidad` agrega F3 (iniciales − fuera de Ica − nivel − CUI vacío = filas de `brz_Proyectos_PI`). Solo se tocaron esas dos consultas de `etl.pq`. **Se ve después de Inicio → Actualizar en Power BI.** |
+| A14 | "All", "Filter", "Total", "bn" | "All", "Filter" y "Total" salen del **idioma de la aplicación** de Power BI Desktop, no del informe ni del modelo. "bn" es la abreviatura de miles de millones de la cultura en-US. | No se cambia la cultura del modelo (rompería el punto decimal de A10). Montos con unidades fijas en millones y sin árbol de descomposición (unidades automáticas). Pasos manuales para cambiar el idioma de la aplicación en `docs/guia_tablero.md`. "Total" se escribe igual en español. |
+
+### Cambios de tipo de visual (resumen)
+- `entidades/matriz_ue` (matriz) → `entidades/tabla_ue` (tabla): A3.
+- `entidades/arbol` (árbol de descomposición) → `entidades/jerarquia_ue` (matriz con jerarquía abierta): A4.
+
+### Cambios en los generadores
+- `generar_tmdl.py`: opción `'formato=…'` en `-- @col` y `#,##0` para los enteros de las tablas `qa_*`.
+- `generar_informe.py`: claves nuevas del YAML `subtitulo`, `eje_y`, `eje_x`, `anchos`, `totales`, `expandir` y el filtro
+  `max` (descritas al inicio de `informe/paginas.yaml`); comprueba que los anchos fijos quepan en el visual.
+
+## 5. Pendientes para la Iteración 5 (predicción)
 
 - **Página nueva "Predicción":** se agrega en `informe/paginas.yaml` con el mismo tema, la misma cuadrícula y los mismos
   bloques comunes (`comunes: [cabecera, segmentadores]`). El generador no cambia.

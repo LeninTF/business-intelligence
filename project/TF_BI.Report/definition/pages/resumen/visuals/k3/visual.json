@@ -70,7 +70,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'K3 · UE con avance < 70 %'"
+                  "Value": "'K3 · UE < 70 %'"
                 }
               }
             },
@@ -151,6 +151,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'K3, porcentaje de unidades ejecutoras con avance menor a 70 por ciento'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

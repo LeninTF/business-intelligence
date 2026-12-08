@@ -252,10 +252,10 @@ RETURN
 -- @col EsProyecto            logico
 -- @col NombreInversion       texto
 -- @col AnioUltimoReporte     entero
--- @col CostoActualizado      decimal
--- @col DevengadoAcumulado    decimal
--- @col AvanceFinancieroAcum  decimal
--- @col BrechaCostoDevengado  decimal
+-- @col CostoActualizado      decimal  'formato=\S\/\ #,##0'
+-- @col DevengadoAcumulado    decimal  'formato=\S\/\ #,##0'
+-- @col AvanceFinancieroAcum  decimal  'formato=0.0 %'
+-- @col BrechaCostoDevengado  decimal  'formato=\S\/\ #,##0'
 -- @col RangoCosto            texto
 Dim_Proyecto =
 -- Alcance: solo los CUI del gasto de Ica (así quedan fuera las UE del Gobierno Nacional que traía F3)

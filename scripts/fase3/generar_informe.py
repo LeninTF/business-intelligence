@@ -189,6 +189,8 @@ def filtro_visual(f, c, nombre):
     izq = c.expr(alias)
     if f.get("no_vacio"):
         cond = {"Not": {"Expression": {"Comparison": {"ComparisonKind": 0, "Left": izq, "Right": {"Literal": {"Value": "null"}}}}}}
+    elif "max" in f:                                   # ComparisonKind 4 = menor o igual
+        cond = {"Comparison": {"ComparisonKind": 4, "Left": izq, "Right": lit(f["max"])["expr"]}}
     else:
         cond = {"Comparison": {"ComparisonKind": 0, "Left": izq, "Right": lit(f["igual"])["expr"]}}
     return {"name": nombre, "field": c.expr(), "type": "Advanced",
@@ -219,6 +221,13 @@ def construir_visual(v, pagina_id, orden, modelo, errores):
     vco["general"] = [props(altText=lit(v["alt"]))]
     if v.get("titulo"):
         vco["title"] = [props(show=lit(True), text=lit(v["titulo"]))]
+    # Sin el subtítulo automático en inglés ("X and Y by Z", A6); "subtitulo" lo reemplaza por un texto o una medida
+    if v.get("subtitulo"):
+        s = v["subtitulo"]
+        texto = {"expr": Campo(s, modelo, errores).expr()} if s.startswith("[") else lit(s)
+        vco["subTitle"] = [props(show=lit(True), text=texto, fontSize=num(9), fontColor=color("#5F6B7A"))]
+    elif tipo not in ("shape", "textbox", "actionButton", "slicer"):
+        vco["subTitle"] = [props(show=lit(False))]
     if v.get("kpi"):
         k = v["kpi"]
         rotulo = Campo(f"[Rótulo Estado K{k}]", modelo, errores)
@@ -256,7 +265,9 @@ def construir_visual(v, pagina_id, orden, modelo, errores):
                 "Where": [{"Condition": {"In": {"Expressions": [c.expr("d")],
                                                 "Values": [[lit(s)["expr"]] for s in v["seleccion"]]}}}]}})]
     else:
-        grafico(v, tipo, obj, vco, campos, todos, modelo, errores)
+        expansion = grafico(v, tipo, obj, vco, campos, todos, modelo, errores)
+        if expansion:
+            vis["expansionStates"] = expansion
 
     if v.get("filtros"):
         lista = []
@@ -275,13 +286,19 @@ def tarjeta(v, obj, vco):
     estilo = v.get("estilo")
     pad = num(8)
     if estilo == "cabecera":
-        obj["value"] = [props("default", fontSize=num(14), fontColor=color("#FFFFFF"), horizontalAlignment=lit("left"))]
+        # A1: la tarjeta nueva pinta su recuadro (fillCustom) en blanco por defecto (tema Fluent2), y el texto de la
+        # cabecera es blanco: quedaba blanco sobre blanco. Sin relleno, el texto se ve sobre la franja azul.
+        obj["fillCustom"] = [props("default", show=lit(False))]
+        obj["value"] = [props("default", fontSize=num(12), fontColor=color("#FFFFFF"), horizontalAlignment=lit("left"))]
         obj["label"] = [props("default", show=lit(True), text=lit(v["etiqueta"]), fontSize=num(9), fontColor=color("#D6E0EB"),
                               horizontalAlignment=lit("left"))]
+        obj["spacing"] = [props("default", verticalSpacing=num(0))]
         vco["background"] = [props(show=lit(False))]
+        vco["border"] = [props(show=lit(False))]
         pad = num(0)
     elif estilo == "hallazgo":
-        obj["value"] = [props("default", fontSize=num(11), bold=lit(False), textWrap=lit(True), fontColor=color("#1F2937"),
+        # 10 pt y ajuste de línea: dos renglones caben en la franja de 44 px (A9)
+        obj["value"] = [props("default", fontSize=num(10), bold=lit(False), textWrap=lit(True), fontColor=color("#1F2937"),
                               horizontalAlignment=lit("left"))]
         obj["label"] = [props("default", show=lit(False))]
         obj["accentBar"] = [props("default", show=lit(True), position=lit("Left"), width=num(4), color=color("#1F3A5F"))]
@@ -293,7 +310,7 @@ def tarjeta(v, obj, vco):
     if v.get("formato_valor"):
         obj["value"][0]["properties"]["customFormatString"] = lit(v["formato_valor"])
     obj["outline"] = [props("default", show=lit(False))]
-    obj["padding"] = [props("default", paddingUniform=num(4 if estilo else 8))]
+    obj["padding"] = [props("default", paddingUniform=num(2 if estilo == "cabecera" else 4 if estilo else 8))]
     obj["layout"] = [props("default", paddingUniform=num(0))]
     vco["padding"] = [props(top=pad, bottom=pad, left=pad, right=pad)]
 
@@ -301,16 +318,41 @@ def tarjeta(v, obj, vco):
 def grafico(v, tipo, obj, vco, campos, todos, modelo, errores):
     if "leyenda" in v:
         obj["legend"] = [props(show=lit(bool(v["leyenda"])))]
+    if tipo in ("lineChart", "lineClusteredColumnComboChart"):
+        # líneas rectas: el tema base Fluent2 las suaviza (lineChartType = smooth, A7)
+        obj["lineStyles"] = [props(lineChartType=lit("linear"))]
     if tipo == "lineChart":
         obj["labels"] = [props(show=lit(False))]
     if tipo == "lineClusteredColumnComboChart":
-        # sin eje secundario la línea de meta usa la misma escala que las columnas
-        obj["valueAxis"] = [props(secShow=lit(False), start=num(0))]
+        # Eje Y fijo (eje_y: [inicio, fin]) y el secundario oculto con la MISMA escala: la meta (Y2) se lee contra las columnas
+        eje = v.get("eje_y") or [0]
+        ini, fin = eje[0], (eje[1] if len(eje) > 1 else None)
+        ejes = {"secShow": lit(False), "start": num(ini), "secStart": num(ini)}
+        if fin is not None:
+            ejes.update(end=num(fin), secEnd=num(fin))
+        obj["valueAxis"] = [props(**ejes)]
+        # Etiquetas solo en las columnas (valor real), dentro de la columna para no chocar con la línea de meta (A5)
+        obj["labels"] = [props(show=lit(True), labelPosition=lit("InsideEnd"), color=color("#FFFFFF"), fontSize=num(9))]
+        for c in campos.get("Y2", []):
+            obj["labels"].append({"properties": {"showSeries": lit(False)}, "selector": {"metadata": c.query_ref}})
+            obj["lineStyles"].append({"properties": {"lineStyle": lit("dashed"), "showMarker": lit(False)},
+                                      "selector": {"metadata": c.query_ref}})
     if v.get("unidades") == "millones":
         obj.setdefault("valueAxis", [props()])[0]["properties"]["labelDisplayUnits"] = num(1000000)
         obj["labels"] = obj.get("labels") or [props()]
         obj["labels"][0]["properties"]["labelDisplayUnits"] = num(1000000)
+    if tipo == "scatterChart":
+        # eje X = categoryAxis, eje Y = valueAxis; títulos de eje porque la dispersión no tiene leyenda (A8)
+        for objeto, eje in (("categoryAxis", v.get("eje_x") or {}), ("valueAxis", v.get("eje_y") or {})):
+            p = {"showAxisTitle": lit(True), "titleText": lit(eje["titulo"])} if eje.get("titulo") else {}
+            if eje.get("unidades") == "millones":
+                p["labelDisplayUnits"] = num(1000000)
+            if eje.get("log"):
+                p["logAxisScale"] = lit(True)
+            if p:
+                obj[objeto] = [props(**p)]
     if tipo in ("tableEx", "pivotTable"):
+        expansion = tabla_formato(v, tipo, obj, campos, todos, errores)
         filas = []
         for objetivo, fuente in (v.get("color_texto") or {}).items():
             c_obj = todos.get(objetivo)
@@ -320,8 +362,44 @@ def grafico(v, tipo, obj, vco, campos, todos, modelo, errores):
             c_col = Campo(fuente, modelo, errores)
             filas.append({"properties": {"fontColor": color_medida(c_col)},
                           "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}], "metadata": c_obj.query_ref}})
-        if filas:
-            obj["values"] = filas
+        # Entrada base sin selector: color de letra explícito para TODAS las celdas (A3) y ajuste de línea;
+        # las entradas con selector solo cambian el color de las columnas de estado
+        obj["values"] = [props(fontColorPrimary=color("#1F2937"), fontColorSecondary=color("#1F2937"),
+                               wordWrap=lit(True))] + filas
+        return expansion
+
+
+def tabla_formato(v, tipo, obj, campos, todos, errores):
+    """Anchos fijos (anchos: {campo: px}), totales y, en la matriz, niveles abiertos al cargar (expandir: true)."""
+    enc = {"wordWrap": lit(True)}
+    if v.get("anchos"):
+        # Sin autoajuste: con nombres de UE largos la última columna quedaba fuera del visual (A3)
+        enc.update(autoSizeColumnWidth=lit(False), columnAdjustment=lit("fixedWidth"))
+        obj["columnWidth"] = []
+        for texto, px in v["anchos"].items():
+            c = todos.get(texto)
+            if c is None:
+                errores.append(f"{v['id']}: anchos nombra {texto}, que no está en el visual")
+                continue
+            obj["columnWidth"].append({"properties": {"value": num(px)}, "selector": {"metadata": c.query_ref}})
+        ancho_total = sum(v["anchos"].values())
+        if ancho_total > v["pos"][2] - 32:     # 16 px de relleno + barra de desplazamiento
+            errores.append(f"{v['id']}: los anchos suman {ancho_total} px y el visual mide {v['pos'][2]} px")
+    obj["columnHeaders"] = [props(**enc)]
+    if v.get("totales") is False:
+        if tipo == "tableEx":
+            obj["total"] = [props(totals=lit(False))]
+        else:
+            obj["subTotals"] = [props(rowSubtotals=lit(False))]
+    if tipo == "pivotTable" and v.get("expandir"):
+        filas = campos.get("Rows", [])
+        obj["rowHeaders"] = [props(stepped=lit(True), showExpandCollapseButtons=lit(True))]
+        # isCollapsed = false en cada nivel con hijos: la matriz abre con toda la jerarquía desplegada (A4)
+        return [{"roles": ["Rows"],
+                 "levels": [{"queryRefs": [c.query_ref], "isCollapsed": False, "identityKeys": [c.expr()], "isPinned": True}
+                            for c in filas[:-1]],
+                 "root": {}}]
+    return None
 
 
 def parrafos(v):

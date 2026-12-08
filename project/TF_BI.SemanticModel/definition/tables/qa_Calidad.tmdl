@@ -19,7 +19,7 @@ table qa_Calidad
 
 	column Anio
 		dataType: int64
-		formatString: 0
+		formatString: #,##0
 		lineageTag: 70ea4c73-0aa4-5c93-af4a-7be08464e3e3
 		summarizeBy: none
 		sourceColumn: Anio
@@ -28,7 +28,7 @@ table qa_Calidad
 
 	column Orden
 		dataType: int64
-		formatString: 0
+		formatString: #,##0
 		lineageTag: baf8707a-bed9-5f1a-b1ed-3dd25e91f52d
 		summarizeBy: none
 		sourceColumn: Orden
@@ -53,7 +53,7 @@ table qa_Calidad
 
 	column Registros
 		dataType: int64
-		formatString: 0
+		formatString: #,##0
 		lineageTag: cbc302c0-4bad-5ca8-b113-39494f04fdd1
 		summarizeBy: sum
 		sourceColumn: Registros
@@ -62,13 +62,31 @@ table qa_Calidad
 
 	partition qa_Calidad = m
 		mode: import
-		queryGroup: 04_Calidad
+		queryGroup: '04_Calidad'
 		source =
-				// qa_Calidad (CARGA: sí) — detalle completo por archivo (anexo del informe); F3 se concilia con DAX (§2.6)
+				// qa_Calidad (CARGA: sí) — detalle completo por archivo (anexo del informe). F1 y F2 con fnFilasCalidad; F3 aquí (A13):
+				// iniciales − fuera de Ica − nivel − CUI vacío = filas de brz_Proyectos_PI (F3 no hace unpivot ni agregación).
+				// Los pasos usan el mismo Orden que fnFilasCalidad, así qa_Calidad_Resumen agrupa las tres fuentes igual.
 				let
+				    F3     = Table.FromRecords(List.Combine(List.Transform(Table.ToRecords(prc_Proyectos), (r) =>
+				                 let
+				                     c     = r[Resultado][Conteos],
+				                     EnIca = Table.RowCount(r[Resultado][Datos]),
+				                     Final = Table.RowCount(Table.SelectRows(brz_Proyectos_PI, each [Anio] = r[Anio])),
+				                     Fila  = (orden as number, paso as text, motivo as text, n as number) as record =>
+				                                 [Fuente = "F3 · Seguimiento de proyectos de inversión", Archivo = r[Name], Anio = r[Anio],
+				                                  Orden = orden, Paso = paso, Motivo = motivo, Registros = n]
+				                 in {
+				                     Fila(1,  "Registros iniciales",   "Filas del CSV nacional (sin filtrar)", c[Inicial]),
+				                     Fila(2,  "(−) Eliminados",        "Unidad ejecutora fuera del departamento de Ica", -c[FueraDeIca]),
+				                     Fila(3,  "(−) Eliminados",        "Nivel de gobierno no incluido", -Record.FieldOrDefault(c, "NivelExcluido", 0)),
+				                     Fila(5,  "(=) Subtotal",          "Filas de Ica", EnIca),
+				                     Fila(7,  "(−) Eliminados",        "CUI vacío (no identifica un proyecto)", -(EnIca - Final)),
+				                     Fila(11, "(=) Registros finales", "Filas cargadas al modelo (brz_Proyectos_PI)", Final)}))),
 				    Unido  = Table.Combine({
 				                 fnFilasCalidad("F1 · Gasto devengado mensual", prc_Gasto),
-				                 fnFilasCalidad("F2 · Ingreso recaudado mensual", prc_Ingreso)}),
+				                 fnFilasCalidad("F2 · Ingreso recaudado mensual", prc_Ingreso),
+				                 F3}),
 				    // Esquema final: nombre y tipo de cada columna que se carga
 				    Tipos = {
 				        {"Fuente", type text}, {"Archivo", type text}, {"Anio", Int64.Type}, {"Orden", Int64.Type},
@@ -80,4 +98,3 @@ table qa_Calidad
 				    Tipado
 
 	annotation PBI_ResultType = Table
-

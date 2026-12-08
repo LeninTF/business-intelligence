@@ -70,7 +70,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'K8 · Cobertura recaudación'"
+                  "Value": "'K8 · Cobertura'"
                 }
               }
             },
@@ -151,6 +151,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'K8, cobertura de la recaudación propia frente a la línea base más 2 puntos'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

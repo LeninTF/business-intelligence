@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "recaudado_devengado",
   "position": {
     "x": 16,
@@ -32,8 +32,7 @@
                 }
               },
               "queryRef": "Dim_Calendario.Jerarquía Calendario.Año",
-              "nativeQueryRef": "Año",
-              "active": false
+              "nativeQueryRef": "Año"
             },
             {
               "field": {
@@ -52,8 +51,7 @@
                 }
               },
               "queryRef": "Dim_Calendario.Jerarquía Calendario.Trimestre",
-              "nativeQueryRef": "Trimestre",
-              "active": false
+              "nativeQueryRef": "Trimestre"
             },
             {
               "field": {
@@ -127,6 +125,19 @@
           }
         }
       ],
+      "lineStyles": [
+        {
+          "properties": {
+            "lineChartType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'linear'"
+                }
+              }
+            }
+          }
+        }
+      ],
       "labels": [
         {
           "properties": {
@@ -189,6 +200,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Recaudado frente a devengado por mes (S/)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

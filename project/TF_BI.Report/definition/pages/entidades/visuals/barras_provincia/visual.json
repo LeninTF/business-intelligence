@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "barras_provincia",
   "position": {
     "x": 760,
@@ -32,8 +32,7 @@
                 }
               },
               "queryRef": "Dim_Ubigeo.Jerarquía Ubigeo.Departamento",
-              "nativeQueryRef": "Departamento",
-              "active": false
+              "nativeQueryRef": "Departamento"
             },
             {
               "field": {
@@ -72,8 +71,7 @@
                 }
               },
               "queryRef": "Dim_Ubigeo.Jerarquía Ubigeo.Distrito",
-              "nativeQueryRef": "Distrito",
-              "active": false
+              "nativeQueryRef": "Distrito"
             }
           ]
         },
@@ -112,7 +110,8 @@
             },
             "direction": "Ascending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
     "visualContainerObjects": {
@@ -143,6 +142,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Avance de ejecución por provincia (%)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

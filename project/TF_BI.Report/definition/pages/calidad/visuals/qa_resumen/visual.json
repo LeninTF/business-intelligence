@@ -31,77 +31,393 @@
             },
             {
               "field": {
-                "Column": {
+                "Aggregation": {
                   "Expression": {
-                    "SourceRef": {
-                      "Entity": "qa_Calidad_Resumen"
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "qa_Calidad_Resumen"
+                        }
+                      },
+                      "Property": "Registros iniciales"
                     }
                   },
-                  "Property": "Registros iniciales"
+                  "Function": 0
                 }
               },
-              "queryRef": "qa_Calidad_Resumen.Registros iniciales",
-              "nativeQueryRef": "Registros iniciales"
+              "queryRef": "Sum(qa_Calidad_Resumen.Registros iniciales)",
+              "nativeQueryRef": "Suma de Registros iniciales",
+              "displayName": "Iniciales"
             },
             {
               "field": {
-                "Column": {
+                "Aggregation": {
                   "Expression": {
-                    "SourceRef": {
-                      "Entity": "qa_Calidad_Resumen"
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "qa_Calidad_Resumen"
+                        }
+                      },
+                      "Property": "(±) Ajustes: unpivot y agregación"
                     }
                   },
-                  "Property": "Registros eliminados"
+                  "Function": 0
                 }
               },
-              "queryRef": "qa_Calidad_Resumen.Registros eliminados",
-              "nativeQueryRef": "Registros eliminados"
+              "queryRef": "Sum(qa_Calidad_Resumen.(±) Ajustes: unpivot y agregación)",
+              "nativeQueryRef": "Suma de (±) Ajustes: unpivot y agregación",
+              "displayName": "(±) Ajustes"
             },
             {
               "field": {
-                "Column": {
+                "Aggregation": {
                   "Expression": {
-                    "SourceRef": {
-                      "Entity": "qa_Calidad_Resumen"
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "qa_Calidad_Resumen"
+                        }
+                      },
+                      "Property": "(−) Fuera de Ica"
                     }
                   },
-                  "Property": "Motivo técnico"
+                  "Function": 0
                 }
               },
-              "queryRef": "qa_Calidad_Resumen.Motivo técnico",
-              "nativeQueryRef": "Motivo técnico"
+              "queryRef": "Sum(qa_Calidad_Resumen.(−) Fuera de Ica)",
+              "nativeQueryRef": "Suma de (−) Fuera de Ica",
+              "displayName": "(−) Fuera de Ica"
             },
             {
               "field": {
-                "Column": {
+                "Aggregation": {
                   "Expression": {
-                    "SourceRef": {
-                      "Entity": "qa_Calidad_Resumen"
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "qa_Calidad_Resumen"
+                        }
+                      },
+                      "Property": "(−) Nivel no incluido"
                     }
                   },
-                  "Property": "Ajustes estructurales (unpivot, agregación, marco anual)"
+                  "Function": 0
                 }
               },
-              "queryRef": "qa_Calidad_Resumen.Ajustes estructurales (unpivot, agregación, marco anual)",
-              "nativeQueryRef": "Ajustes estructurales (unpivot, agregación, marco anual)"
+              "queryRef": "Sum(qa_Calidad_Resumen.(−) Nivel no incluido)",
+              "nativeQueryRef": "Suma de (−) Nivel no incluido",
+              "displayName": "(−) Nivel"
             },
             {
               "field": {
-                "Column": {
+                "Aggregation": {
                   "Expression": {
-                    "SourceRef": {
-                      "Entity": "qa_Calidad_Resumen"
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "qa_Calidad_Resumen"
+                        }
+                      },
+                      "Property": "(−) Duplicados"
                     }
                   },
-                  "Property": "Registros finales"
+                  "Function": 0
                 }
               },
-              "queryRef": "qa_Calidad_Resumen.Registros finales",
-              "nativeQueryRef": "Registros finales"
+              "queryRef": "Sum(qa_Calidad_Resumen.(−) Duplicados)",
+              "nativeQueryRef": "Suma de (−) Duplicados",
+              "displayName": "(−) Duplicados"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "qa_Calidad_Resumen"
+                        }
+                      },
+                      "Property": "(−) Monto en cero o CUI vacío"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(qa_Calidad_Resumen.(−) Monto en cero o CUI vacío)",
+              "nativeQueryRef": "Suma de (−) Monto en cero o CUI vacío",
+              "displayName": "(−) En cero / CUI vacío"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "qa_Calidad_Resumen"
+                        }
+                      },
+                      "Property": "(−) Meses después del corte"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(qa_Calidad_Resumen.(−) Meses después del corte)",
+              "nativeQueryRef": "Suma de (−) Meses después del corte",
+              "displayName": "(−) Meses tras el corte"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "qa_Calidad_Resumen"
+                        }
+                      },
+                      "Property": "Registros finales"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(qa_Calidad_Resumen.Registros finales)",
+              "nativeQueryRef": "Suma de Registros finales",
+              "displayName": "Finales"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "qa_Calidad_Resumen"
+                        }
+                      },
+                      "Property": "Control (debe ser 0)"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(qa_Calidad_Resumen.Control (debe ser 0))",
+              "nativeQueryRef": "Suma de Control (debe ser 0)",
+              "displayName": "Control"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "112D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "qa_Calidad_Resumen.Fuente"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(qa_Calidad_Resumen.Registros iniciales)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "70D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(qa_Calidad_Resumen.(±) Ajustes: unpivot y agregación)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(qa_Calidad_Resumen.(−) Fuera de Ica)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "62D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(qa_Calidad_Resumen.(−) Nivel no incluido)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "66D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(qa_Calidad_Resumen.(−) Duplicados)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "72D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(qa_Calidad_Resumen.(−) Monto en cero o CUI vacío)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "66D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(qa_Calidad_Resumen.(−) Meses después del corte)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(qa_Calidad_Resumen.Registros finales)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "58D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(qa_Calidad_Resumen.Control (debe ser 0))"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'fixedWidth'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F2937'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F2937'"
+                    }
+                  }
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "general": [
@@ -110,7 +426,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tabla con los registros iniciales, eliminados y finales de cada fuente y el motivo de cada ajuste'"
+                  "Value": "'Balance de registros de F1, F2 y F3: iniciales, ajustes estructurales, eliminados por motivo, finales y una columna de control que debe ser cero'"
                 }
               }
             }
@@ -130,7 +446,45 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cuadro de calidad: registros por fuente'"
+                  "Value": "'Balance de registros por fuente: iniciales + ajustes − eliminados = finales'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ajustes = unpivot de 12 meses (+), agregación al grano del hecho (−) y marco anual PIA/PIM (+). Control = 0 si el balance cuadra.'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#5F6B7A'"
+                    }
+                  }
                 }
               }
             }

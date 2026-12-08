@@ -70,7 +70,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'K6 · Variación interanual'"
+                  "Value": "'K6 · Var. anual'"
                 }
               }
             },
@@ -151,6 +151,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'K6, variación del devengado acumulado frente al mismo periodo del año anterior'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

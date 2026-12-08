@@ -70,7 +70,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'K5 · Gasto en el 4.º trimestre'"
+                  "Value": "'K5 · Gasto en T4'"
                 }
               }
             },
@@ -151,6 +151,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'K5, concentración del gasto en el cuarto trimestre; no aplica al año en curso'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

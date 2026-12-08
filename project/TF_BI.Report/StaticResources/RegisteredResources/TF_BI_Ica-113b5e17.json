@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/microsoft/powerbi-desktop-samples/main/Report%20Theme%20JSON%20Schema/reportThemeSchema-2.153.json",
-  "name": "TF_BI_Ica-5d1f8092.json",
+  "name": "TF_BI_Ica-113b5e17.json",
   "dataColors": [
     "#1F3A5F",
     "#C27C0E",
@@ -141,6 +141,20 @@
                 "color": "#5F6B7A"
               }
             }
+          }
+        ],
+        "subTitle": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "lineChart": {
+      "*": {
+        "lineStyles": [
+          {
+            "lineChartType": "linear"
           }
         ]
       }
@@ -331,6 +345,11 @@
           {
             "show": true,
             "fontSize": 9
+          }
+        ],
+        "lineStyles": [
+          {
+            "lineChartType": "linear"
           }
         ]
       }

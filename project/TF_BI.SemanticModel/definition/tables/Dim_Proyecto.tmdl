@@ -41,6 +41,7 @@ table Dim_Proyecto
 
 	column CostoActualizado
 		dataType: double
+		formatString: \S\/\ #,##0
 		lineageTag: d0e2bd63-fa1e-5b23-b33c-89b6c0de5c5a
 		summarizeBy: sum
 		isNameInferred
@@ -48,10 +49,9 @@ table Dim_Proyecto
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	column DevengadoAcumulado
 		dataType: double
+		formatString: \S\/\ #,##0
 		lineageTag: 3423cbc4-707c-5fc8-9973-5562ff25adc0
 		summarizeBy: sum
 		isNameInferred
@@ -59,10 +59,9 @@ table Dim_Proyecto
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	column AvanceFinancieroAcum
 		dataType: double
+		formatString: 0.0 %
 		lineageTag: 4e32c0f2-a278-5518-a27b-17a22e14f433
 		summarizeBy: sum
 		isNameInferred
@@ -70,18 +69,15 @@ table Dim_Proyecto
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	column BrechaCostoDevengado
 		dataType: double
+		formatString: \S\/\ #,##0
 		lineageTag: 69b7a849-0632-5920-a9c7-3f0c7e3b5db4
 		summarizeBy: sum
 		isNameInferred
 		sourceColumn: [BrechaCostoDevengado]
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column RangoCosto
 		dataType: string
@@ -135,4 +131,3 @@ table Dim_Proyecto
 				                "4 · ≥ S/ 50 M"
 				            )
 				    )
-

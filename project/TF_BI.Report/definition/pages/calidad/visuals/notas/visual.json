@@ -110,7 +110,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Se excluye el Gobierno Nacional, que también ejecuta en Ica: S/ 1 647 millones entre 2021 y 2026.",
+                    "value": "Se excluye el Gobierno Nacional, que también ejecuta en Ica: S/ 1,647.0 millones entre 2021 y 2026.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
@@ -163,6 +163,32 @@
                 "textRuns": [
                   {
                     "value": "Ley 29733: se revisaron nombres de columna y valores; no hay correos ni DNI. El tablero usa solo datos institucionales.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Formato",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "11pt",
+                      "color": "#1F3A5F"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Punto decimal y coma de miles en todo el tablero (62.4 %; S/ 1,647.0 millones).",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",

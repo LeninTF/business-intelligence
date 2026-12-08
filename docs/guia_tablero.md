@@ -12,12 +12,20 @@ usa, cómo se lee y cómo recrearlo a mano en Power BI Desktop.
 ## Cómo está armado
 
 - **Lienzo:** 1280 × 720, con la misma cuadrícula en todas las páginas:
-  - cabecera azul (título, periodo y corte);
+  - cabecera azul (título, periodo y corte). El periodo (`Título Periodo`) y el corte (`_Fecha Corte`, formato
+    `yyyy-mm`) son tarjetas con texto blanco y **relleno de tarjeta desactivado** (Formato → Tarjetas → Fondo:
+    desactivado); con el relleno blanco por defecto el texto no se veía;
   - franja de segmentadores (páginas 1 a 5);
   - frase de hallazgo;
   - cuerpo.
 - **Segmentadores sincronizados:** Año, Nivel de gobierno, Provincia y Grupo de recurso. Al abrir, Año = 2026.
+  - El segmentador de Año tiene un filtro de visual `Año` ≤ 2026: `Dim_Calendario` llega a 2027 para el pronóstico de
+    la Iteración 5, pero ese año no se ofrece.
   - La página 6 no los lleva: las tablas de calidad no tienen relaciones.
+- **Formato de números:** punto decimal y coma de miles en todo el tablero ("62.4 %", "S/ 1,647.0 millones"). Los
+  visuales siguen la cultura en-US del modelo y las frases usan `FORMAT(…, "en-US")`, así coinciden.
+- **Subtítulos:** el subtítulo automático en inglés ("X and Y by Z") está apagado en todos los visuales. Las tablas que
+  pueden quedar vacías llevan un subtítulo dinámico en español (ver más abajo).
 - **Semáforo (medidas `Estado Kx`):** 1 verde "Cumple", 0 ámbar "Alerta" (a menos de 5 puntos de la meta), −1 rojo
   "No cumple". El estado siempre se escribe con texto, además del color (accesibilidad).
 - **Medidas de apoyo (carpeta Visual de `_Medidas`):**
@@ -26,7 +34,10 @@ usa, cómo se lee y cómo recrearlo a mano en Power BI Desktop.
   - `Rótulo Estado Kx`: estado y meta;
   - `Título Periodo`;
   - `Hallazgo Pág 1…4`: frase dinámica;
-  - `% Transferencias`.
+  - `% Transferencias`;
+  - `Mensaje UE Bajo Meta K1` y `Mensaje Proyectos`: subtítulos que avisan cuando una tabla queda vacía;
+  - `Título Detalle UE` y `_UE Elegida` (oculta): página de detalle.
+- **Metas (`Meta K1…K8`):** devuelven BLANK cuando no hay devengado. Así los gráficos por año no muestran 2027.
 - **Gráficos por año que no usan el segmentador de Año:** "avance por año", "composición", "K8 por año", "K5 por año"
   y "K4 por año" muestran siempre 2021–2026. Así se ve la tendencia aunque esté seleccionado 2026 (Formato → Editar
   interacciones).
@@ -46,30 +57,32 @@ Para el Gerente de Planeamiento: en 10 segundos, ¿vamos bien este año?
 - **Cómo recrearlo:**
   1. Insertar una **Tarjeta** (la nueva, "Card").
   2. Arrastrar `_Medidas[Hallazgo Pág 1]` a *Valor*.
-  3. Formato → Valor: tamaño 11, ajuste de texto activado; Etiqueta: desactivada.
+  3. Formato → Valor: tamaño 10, ajuste de texto activado; Etiqueta: desactivada. Alto del visual: 44 px (dos renglones).
   4. Barra de acento a la izquierda, azul `#1F3A5F`.
 
 ### Tarjetas K1 a K8 · K1–K8 (P6 en K1 y K6)
 - **Campos:** valor = medida del KPI, por ejemplo `[% Avance Ejecución]`. Título = `[Rótulo Estado Kx]`, coloreado con
   `[Color Estado Kx]`. Etiqueta = nombre del KPI.
 
-| Tarjeta | Medida de valor | Meta |
+| Tarjeta (etiqueta) | Medida de valor | Meta |
 |---|---|---|
-| K1 Avance de ejecución | `% Avance Ejecución` | 40 % a junio → 90 % a diciembre (65 % en setiembre) |
-| K2 Saldo no ejecutado | `% Saldo No Ejecutado` | 1 − meta K1 (≤ 10 % al cierre) |
-| K3 UE con avance < 70 % | `% UE con Avance Bajo` | ≤ 20 % |
-| K4 Gasto social | `% Gasto Social` | ≥ 45 % (D7) |
-| K5 Gasto en el 4.º trimestre | `% Devengado T4` | ≤ 35 %; solo años cerrados |
-| K6 Variación interanual | `Variación Interanual % (YoY)` | ≥ +5 % |
-| K7 Ejecución de proyectos | `% Ejecución Proyectos de Inversión` | ≥ 80 % |
-| K8 Cobertura recaudación propia | `Cobertura Recaudación Propia` | línea base 2021–2025 + 2 pp |
+| K1 · Avance | `% Avance Ejecución` | 40 % a junio → 90 % a diciembre (65 % en setiembre) |
+| K2 · Saldo | `% Saldo No Ejecutado` | 1 − meta K1 (≤ 10 % al cierre) |
+| K3 · UE < 70 % | `% UE con Avance Bajo` | ≤ 20 % |
+| K4 · Gasto social | `% Gasto Social` | ≥ 45 % (D7) |
+| K5 · Gasto en T4 | `% Devengado T4` | ≤ 35 %; solo años cerrados |
+| K6 · Var. anual | `Variación Interanual % (YoY)` | ≥ +5 % |
+| K7 · Proyectos | `% Ejecución Proyectos de Inversión` | ≥ 80 % |
+| K8 · Cobertura | `Cobertura Recaudación Propia` | línea base 2021–2025 + 2 pp |
+
+- **K3:** si hay UE con PIM y ninguna está bajo 70 %, muestra 0.0 % (antes salía "Sin dato").
 
 - **Cómo se lee:** el número grande es el valor del periodo filtrado. El título dice "Cumple", "Alerta" o "No cumple",
   junto con la meta, en verde, ámbar o rojo. K5 dice "No aplica (año en curso)" cuando se filtra 2026, porque el
   cuarto trimestre de 2026 todavía no termina.
 - **Cómo recrearlo:**
   1. Insertar una **Tarjeta** y arrastrar la medida del KPI a *Valor*.
-  2. Formato → Etiqueta → Texto: "K1 · Avance de ejecución".
+  2. Formato → Etiqueta → Texto: "K1 · Avance" (rótulos cortos para que no se corten en 149 px).
   3. Formato → General → Título: activado → botón **fx** → *Valor del campo* → `Rótulo Estado K1`.
   4. En el mismo título, Color de fuente → **fx** → *Valor del campo* → `Color Estado K1`.
   5. Valor → "Mostrar en blanco como": "—".
@@ -77,27 +90,31 @@ Para el Gerente de Planeamiento: en 10 segundos, ¿vamos bien este año?
 ### Avance acumulado frente a la meta de K1, por mes · K1, P6
 - **Campos:** eje X `Dim_Calendario[MesNombre]`; Y `[% Avance Ejecución]` y `[Meta K1]`.
 - **Cómo se lee:** si la línea del avance está debajo de la meta, la ejecución va atrasada para ese mes. Se lee con un
-  solo año seleccionado. Después del corte no hay avance y la meta queda fija en la del mes de corte.
+  solo año seleccionado. Después del corte (octubre a diciembre de 2026) no hay avance ni meta.
 - **Cómo recrearlo:**
   1. Insertar un **Gráfico de líneas**.
   2. Eje X: `MesNombre` (ya está ordenado por `MesNum`).
   3. Eje Y: `% Avance Ejecución` y `Meta K1`; renombrarlas "Avance" y "Meta K1".
   4. Leyenda arriba; etiquetas de datos desactivadas.
+  5. Formato → Líneas → Tipo de línea: **Lineal** (no suavizada).
 
 ### Avance de ejecución por año frente a la meta · K1, P1
 - **Campos:** eje X `Dim_Calendario[Año Rótulo]`; columnas `[% Avance Ejecución]`; línea `[Meta K1]`.
-- **Cómo se lee:** compara el avance de cada año. 2025 cerró en 84,5 % y 2026 va en 62,4 % a setiembre. No usa el
-  segmentador de Año.
-- **Cómo recrearlo:**
+- **Cómo se lee:** compara el avance de cada año. 2025 cerró en 84.5 % y 2026 va en 62.4 % a setiembre. No usa el
+  segmentador de Año. Solo aparecen años con devengado (2021–2026).
+- **Cómo recrearlo** (igual para K4, K5 y K8 por año):
   1. Insertar un **Gráfico de líneas y columnas agrupadas**.
   2. Eje X: `Año Rótulo`. Eje Y de columnas: `% Avance Ejecución`. Eje Y de línea: `Meta K1`.
-  3. Formato → Eje Y → *Secundario*: desactivado, para que la meta use la misma escala.
-  4. Seleccionar el segmentador de Año → Formato → **Editar interacciones** → en este gráfico, "Ninguno".
+  3. Formato → Eje Y: Inicio 0 y Fin 1 (0 a 100 %). *Secundario*: desactivado, con el mismo inicio y fin, para que la
+     meta use la misma escala. En K8 solo se fija el inicio (la cobertura puede pasar de 100 %).
+  4. Etiquetas de datos: activadas, posición "Extremo interior", color blanco; en la serie de la meta, desactivadas.
+  5. Líneas → serie de la meta: estilo discontinuo, sin marcadores, tipo **Lineal**.
+  6. Seleccionar el segmentador de Año → Formato → **Editar interacciones** → en este gráfico, "Ninguno".
 
 ### Devengado acumulado del año frente al año anterior · P6, K6
 - **Campos:** eje X `MesNombre`; Y `[Devengado YTD]` ("Año seleccionado") y `[Devengado SPLY YTD]` ("Año anterior").
 - **Cómo se lee:** si la línea del año seleccionado va por encima, se gasta más rápido que el año pasado. En setiembre
-  de 2026: S/ 3 224 M frente a S/ 2 556 M (+26,1 %).
+  de 2026: S/ 3,224 M frente a S/ 2,556 M (+26.1 %).
 - **Cómo recrearlo:**
   1. Insertar un **Gráfico de líneas** con eje X `MesNombre`.
   2. Eje Y: las dos medidas, renombradas.
@@ -107,12 +124,15 @@ Para el Gerente de Planeamiento: en 10 segundos, ¿vamos bien este año?
 - **Campos:** `Dim_Entidad_UE[UE_Nombre]`, `[% Avance Ejecución]`, `[Meta K1]`, `[Saldo Presupuestal]`. Filtro del
   visual: `Estado K1` = −1.
 - **Cómo se lee:** son las UE en riesgo de cerrar el año bajo la meta. La primera fila es la más atrasada. Con clic
-  derecho → *Obtener detalles* se abre su detalle.
+  derecho → *Obtener detalles* se abre su detalle. El subtítulo (`Mensaje UE Bajo Meta K1`) dice cuántas UE no cumplen
+  o, si no hay ninguna, "Ninguna UE por debajo de la meta en el periodo filtrado".
 - **Cómo recrearlo:**
   1. Insertar una **Tabla** con los 4 campos.
   2. Panel de filtros → este visual → `Estado K1` → "es" −1.
   3. Ordenar por Avance, de menor a mayor.
   4. Columna Avance → Formato condicional → Color de fuente → *Valor del campo* → `Color Estado K1`.
+  5. Formato → General → Subtítulo: activado → **fx** → *Valor del campo* → `Mensaje UE Bajo Meta K1`.
+  6. Encabezados de columna: Ajuste automático del ancho desactivado; anchos fijos (UE 300 px). Totales desactivados.
 
 ---
 
@@ -125,16 +145,19 @@ Para el Gerente de Planeamiento: en 10 segundos, ¿vamos bien este año?
 - **Cómo se lee:** cuántas UE están bajo 70 %, cuál tiene el menor avance y cuánto saldo queda.
 - **Cómo recrearlo:** igual que la frase de la página 1, con la medida `Hallazgo Pág 2`.
 
-### Matriz de avance por unidad ejecutora · P1, K1, K2
-- **Campos:** filas `UE_Nombre`; valores `[PIM Vigente]`, `[Devengado Total]`, `[% Avance Ejecución]`,
-  `[Saldo Presupuestal]` y `[Texto Estado K1]`.
-- **Cómo se lee:** de la UE más atrasada a la más avanzada. El avance y el estado se colorean con el semáforo. El saldo
-  es lo que falta ejecutar del PIM.
+### Tabla de avance por unidad ejecutora · P1, K1, K2
+- **Tipo:** **Tabla** (antes era una matriz; ver `fase3/CAMBIOS_ESPECIFICACION.md`, A3).
+- **Campos:** `UE_Nombre`, `[PIM Vigente]`, `[Devengado Total]`, `[% Avance Ejecución]`, `[Saldo Presupuestal]` y
+  `[Texto Estado K1]`.
+- **Cómo se lee:** de la UE más atrasada a la más avanzada, con PIM y devengado en cada fila y el total abajo. El avance
+  y el estado se colorean con el semáforo. El saldo es lo que falta ejecutar del PIM.
 - **Cómo recrearlo:**
-  1. Insertar una **Matriz**. Filas: `UE_Nombre`; Valores: las 5 medidas, renombradas.
+  1. Insertar una **Tabla** con los 6 campos, renombrados.
   2. Ordenar por Avance ascendente.
   3. Avance → Formato condicional → Color de fuente → *Valor del campo* → `Color Estado K1`. Hacer lo mismo con Estado K1.
-  4. La página 5 tiene `UE_Nombre` como campo de *Obtener detalles*: clic derecho en una fila → Obtener detalles.
+  4. Encabezados de columna: Ajuste automático del ancho desactivado. Anchos: UE 260, PIM 105, Devengado 105, Avance 65,
+     Saldo 105, Estado 64 px (suman 704 px y caben en el visual de 736 px).
+  5. La página 5 tiene `UE_Nombre` como campo de *Obtener detalles*: clic derecho en una fila → Obtener detalles.
 
 ### Avance de ejecución por provincia · P1
 - **Campos:** eje = jerarquía `Dim_Ubigeo[Jerarquía Ubigeo]` (Departamento → Provincia → Distrito), abierta en
@@ -148,16 +171,17 @@ Para el Gerente de Planeamiento: en 10 segundos, ¿vamos bien este año?
   4. Activar el rastreo (flecha hacia abajo) y bajar un nivel, hasta Provincia.
   5. Ordenar por Avance ascendente.
 
-### Árbol de descomposición del devengado · P1
-- **Campos:** analizar `[Devengado Total]`; explicar por `NivelGobierno_Nombre`, `Provincia`, `UE_Nombre` y
-  `FUNCION_NOMBRE`.
-- **Cómo se lee:** se abre con "+" nivel por nivel; muestra dónde se concentra el gasto (por ejemplo, GORE frente a
-  municipalidades y luego por función).
+### Matriz nivel → provincia → unidad ejecutora · P1
+- **Tipo:** **Matriz** con jerarquía expandible (reemplaza al árbol de descomposición, que salía vacío; A4).
+- **Campos:** filas `NivelGobierno_Nombre` → `Dim_Ubigeo[Provincia]` → `UE_Nombre`; valores `[Devengado Total]`,
+  `[PIM Vigente]` y `[% Avance Ejecución]`.
+- **Cómo se lee:** abre con todos los niveles desplegados: primero el nivel (Regional o Local), dentro cada provincia y
+  dentro cada UE, con sus subtotales. Muestra dónde se concentra el gasto. Con los botones + y − se contrae un nivel.
 - **Cómo recrearlo:**
-  1. Insertar un **Árbol de descomposición**.
-  2. Analizar: `Devengado Total`.
-  3. Explicar por: los 4 campos, en ese orden.
-  4. En la sustentación, abrir el árbol en vivo.
+  1. Insertar una **Matriz**. Filas: los 3 campos, en ese orden. Valores: las 3 medidas, renombradas.
+  2. Ordenar por Devengado descendente.
+  3. Clic derecho en la matriz → **Expandir → Todo** (o el botón de doble flecha "Expandir todo un nivel" dos veces).
+  4. Encabezados de fila: diseño escalonado y botones +/− activados.
 
 ---
 
@@ -174,7 +198,7 @@ Para el Gerente de Planeamiento: en 10 segundos, ¿vamos bien este año?
 ### Composición del devengado por grupo de recurso y año · P5
 - **Campos:** eje X `Año Rótulo`; leyenda `Dim_FuenteRubro[GrupoRecurso]`; Y `[Devengado Total]`.
 - **Cómo se lee:** cada columna suma 100 %. FONCOR, FONCOMUN y Canon salen por separado (D5). Por ejemplo, el canon
-  pasó de 18,6 % (2021) a 31,4 % (2026).
+  pasó de 18.6 % (2021) a 31.4 % (2026).
 - **Cómo recrearlo:**
   1. Insertar un **Gráfico de columnas 100 % apiladas** con esos campos.
   2. Leyenda arriba.
@@ -184,12 +208,12 @@ Para el Gerente de Planeamiento: en 10 segundos, ¿vamos bien este año?
 - **Campos:** eje X `Año Rótulo`; columnas `[Cobertura Recaudación Propia]`; línea `[Meta K8]`.
 - **Cómo se lee:** la cobertura es lo recaudado en impuestos municipales y recursos directamente recaudados, dividido
   entre lo gastado con esos mismos rubros. La meta es la línea base 2021–2025 más 2 puntos.
-- **Cómo recrearlo:** como el gráfico de avance por año de la página 1, con estas medidas (eje secundario desactivado
-  y sin interacción con el segmentador de Año).
+- **Cómo recrearlo:** como el gráfico de avance por año de la página 1, con estas medidas (eje desde 0 sin fin fijo,
+  eje secundario desactivado, etiquetas solo en las columnas y sin interacción con el segmentador de Año).
 
 ### Tarjeta de % de transferencias · P5
 - **Campos:** `[% Transferencias]`.
-- **Cómo se lee:** parte del devengado financiada con FONCOMUN, FONCOR y canon: 39,8 % en 2026.
+- **Cómo se lee:** parte del devengado financiada con FONCOMUN, FONCOR y canon: 39.8 % en 2026.
 - **Cómo recrearlo:** Tarjeta con `% Transferencias` y la etiqueta "Devengado financiado con transferencias".
 
 ### Recaudado frente a devengado por mes · P5, P2
@@ -201,13 +225,14 @@ Para el Gerente de Planeamiento: en 10 segundos, ¿vamos bien este año?
   1. Insertar un **Gráfico de líneas** con la jerarquía `Jerarquía Calendario` en el eje X.
   2. Agregar las dos medidas en Y.
   3. Bajar con el rastreo hasta Mes.
-  4. Unidades: millones.
+  4. Unidades: millones (así nunca sale la abreviatura "bn").
+  5. Formato → Líneas → Tipo de línea: **Lineal**.
 
 ### K5 · Gasto del cuarto trimestre por año cerrado · K5, P2
 - **Campos:** eje X `Año Rótulo`; columnas `[% Devengado T4]`; línea `[Meta K5]`.
 - **Cómo se lee:** qué parte del gasto anual se concentra en octubre a diciembre. Si baja de un año a otro, el patrón
   de gastar a fin de año se está corrigiendo. 2026 sale vacío porque no ha cerrado.
-- **Cómo recrearlo:** como el gráfico de K8, con estas medidas.
+- **Cómo recrearlo:** como el gráfico de avance por año de la página 1 (eje de 0 a 100 %), con estas medidas.
 
 ---
 
@@ -220,9 +245,9 @@ Para el Gerente de Planeamiento: en 10 segundos, ¿vamos bien este año?
 
 ### K4 · Gasto social por año frente a 45 % · K4
 - **Campos:** eje X `Año Rótulo`; columnas `[% Gasto Social]`; línea `[Meta K4]`.
-- **Cómo se lee:** el gasto social bajó de 57,3 % (2021) a cerca de 43–44 % desde 2023. Queda en "Alerta" frente a la
+- **Cómo se lee:** el gasto social bajó de 57.3 % (2021) a cerca de 43–44 % desde 2023. Queda en "Alerta" frente a la
   meta de 45 % (D7).
-- **Cómo recrearlo:** como el gráfico de K8 de la página 3.
+- **Cómo recrearlo:** como el gráfico de avance por año de la página 1 (eje de 0 a 100 %).
 
 ### Devengado por función · K4, P1
 - **Campos:** eje = jerarquía `Dim_ClasificadorFuncional[Jerarquía Funcional]` (Función → División → Grupo);
@@ -240,19 +265,25 @@ Para el Gerente de Planeamiento: en 10 segundos, ¿vamos bien este año?
 ### Dispersión: costo frente a avance financiero por proyecto · P4, K7
 - **Campos:**
   - valores (detalle): `Dim_Proyecto[CUI_KEY]`;
-  - X: suma de `CostoActualizado`;
-  - Y: suma de `AvanceFinancieroAcum`;
-  - información sobre herramientas: `[Devengado Total]`.
+  - X: suma de `CostoActualizado` (formato S/, eje en millones y **escala logarítmica**);
+  - Y: suma de `AvanceFinancieroAcum` (formato 0.0 %, eje en %);
+  - información sobre herramientas: el CUI (detalle), el nombre del proyecto (`NombreInversion`, Primero) y
+    `[Devengado Total]`.
 - **Filtros del visual:** `Devengado Total` no está en blanco; `EsProyecto` = verdadero.
 - **Cómo se lee:** cada punto es un proyecto con gasto en el periodo filtrado. Abajo a la derecha están los proyectos
-  caros y con poco avance: son los que más saldo concentran.
+  caros y con poco avance: son los que más saldo concentran. El eje X es logarítmico: cada marca vale 10 veces la
+  anterior, así se separan los proyectos pequeños, que en escala lineal se amontonaban junto al 0. El subtítulo
+  (`Mensaje Proyectos`) dice cuántos proyectos hay.
 - **Cuidado:** costo y avance son acumulados de toda la vida del proyecto. El filtro de devengado solo decide qué
   proyectos aparecen.
 - **Cómo recrearlo:**
   1. Insertar un **Gráfico de dispersión**: Valores `CUI_KEY`; eje X `CostoActualizado` (Suma); eje Y
-     `AvanceFinancieroAcum` (Suma).
+     `AvanceFinancieroAcum` (Suma); Información sobre herramientas: `NombreInversion` (Primero) y `Devengado Total`.
   2. Panel de filtros → este visual → `Devengado Total` → "no está en blanco".
   3. Filtro `EsProyecto` = Verdadero.
+  4. Eje X: Unidades de visualización Millones; Escala logarítmica activada; título "Costo actualizado (S/ millones,
+     escala logarítmica)". Eje Y: título "Avance financiero acumulado (%)".
+  5. Subtítulo → **fx** → `Mensaje Proyectos`.
 
 ### Proyectos con mayor brecha entre costo y devengado · P4
 - **Campos:** `CUI_KEY`, `NombreInversion` y la suma de `CostoActualizado`, `DevengadoAcumulado`,
@@ -262,16 +293,22 @@ Para el Gerente de Planeamiento: en 10 segundos, ¿vamos bien este año?
   1. Insertar una **Tabla** con los campos.
   2. Mismos filtros que la dispersión.
   3. Ordenar por Brecha, de mayor a menor.
+  4. Totales desactivados (sumar avances no tiene sentido); anchos fijos; subtítulo → **fx** → `Mensaje Proyectos`.
 
 ---
 
 ## Página 5 · Detalle de UE (Obtener detalles; oculta)
 
 - **Configuración:** campo de *Obtener detalles* `Dim_Entidad_UE[UE_Nombre]`, con "Mantener todos los filtros"
-  activado. La página está oculta: solo se llega con clic derecho → Obtener detalles desde la matriz de la página 2 o
-  la tabla de riesgo de la página 1.
+  activado. La página está oculta en modo lectura (en Desktop, en modo edición, las páginas ocultas siguen en la barra
+  de pestañas con un ícono): solo se llega con clic derecho → Obtener detalles desde la tabla de UE o la matriz de la
+  página 2, o desde la tabla de riesgo de la página 1.
 - **Botón ← Atrás:** acción "Atrás". En Desktop se usa con Ctrl + clic.
-- **Nombre de la UE:** tarjeta con el primer `UE_Nombre`.
+- **Nombre de la UE:** tarjeta con `[Título Detalle UE]`. Si se abre la página sin *Obtener detalles*, dice "Llegue aquí
+  con clic derecho → Obtener detalles sobre una UE".
+- **Filtro de los visuales:** la serie mensual, las barras por grupo y la tabla de proyectos tienen el filtro de visual
+  `_UE Elegida` = 1. Esa medida vale 1 solo si llegó UNA UE por *Obtener detalles*; si no, los visuales quedan vacíos
+  en lugar de mostrar los totales de toda la región.
 - **Devengado y recaudado por mes:** líneas por `MesNombre`. Es la serie mensual de la UE (P1, P5).
 - **Devengado por grupo de recurso:** barras por `GrupoRecurso`. Muestra de qué fuentes depende la UE (P5).
 - **Proyectos de la UE:** tabla de CUI con devengado en el periodo, costo y avance acumulado (P4).
@@ -279,24 +316,28 @@ Para el Gerente de Planeamiento: en 10 segundos, ¿vamos bien este año?
   1. Duplicar una página y ocultarla.
   2. En *Obtener detalles*, arrastrar `UE_Nombre` y activar "Mantener todos los filtros".
   3. Desktop agrega solo un botón Atrás; ubicarlo arriba a la izquierda.
-  4. Agregar los visuales.
+  4. Agregar los visuales y, en cada uno, el filtro de visual `_UE Elegida` "es" 1.
 
 ---
 
 ## Página 6 · Calidad de datos y notas (criterio 2 de la rúbrica)
 
-- **Cuadro de calidad (`qa_Calidad_Resumen`):** registros iniciales, eliminados y finales por fuente, con el motivo de
-  cada ajuste. Sirve para explicar el ETL.
+- **Balance de registros (`qa_Calidad_Resumen`):** una fila por fuente (F1, F2 y F3) con: iniciales (filas del CSV
+  nacional) · (±) ajustes estructurales (unpivot de 12 meses, agregación al grano del hecho, marco anual PIA/PIM) ·
+  eliminados por motivo (fuera de Ica, nivel no incluido, duplicados, monto en cero o CUI vacío, meses después del corte)
+  · finales · **Control** = iniciales + ajustes − eliminados − finales, que debe ser 0. Sirve para explicar el ETL.
+  - Los eliminados "en cero" de F1 y F2 se cuentan en filas-mes (después del unpivot), por eso pueden ser muchos; el
+    unpivot aparece como ajuste positivo y el balance cuadra.
 - **Verificación de datos personales (`qa_PII`):** columnas y valores revisados. No hay correos ni DNI (Ley 29733).
 - **Notas:**
   - fuente MEF, descargada el 07/12/2026;
   - corte setiembre de 2026;
-  - exclusión del Gobierno Nacional (S/ 1 647 millones que también se ejecutan en Ica);
+  - exclusión del Gobierno Nacional (S/ 1,647.0 millones que también se ejecutan en Ica);
   - inclusión de la mancomunidad MANSURLA (registrada en Ica);
   - costo y avance de proyectos acumulados de toda su vida;
   - metas.
 - **Cómo recrearla:**
-  1. Dos **Tablas** con las columnas de `qa_Calidad_Resumen` y `qa_PII`.
+  1. Dos **Tablas** con las columnas de `qa_Calidad_Resumen` (anchos fijos, 10 columnas) y `qa_PII`.
   2. Un **Cuadro de texto** con las notas.
   3. Sin segmentadores.
 
@@ -306,15 +347,15 @@ Para el Gerente de Planeamiento: en 10 segundos, ¿vamos bien este año?
 
 | Código | Pregunta o KPI | Página · visual |
 |---|---|---|
-| P1 | UE y funciones con menor avance y PIM sin ejecutar | 2 · matriz, barras por provincia, árbol, frase · 1 · avance por año · 4 · devengado por función · 5 · detalle |
+| P1 | UE y funciones con menor avance y PIM sin ejecutar | 2 · tabla de UE, barras por provincia, matriz nivel → provincia → UE, frase · 1 · avance por año · 4 · devengado por función · 5 · detalle |
 | P2 | Concentración en el 4.º trimestre y su corrección | 3 · K5 por año, recaudado vs devengado mensual · 1 · tarjeta K5 |
 | P2 | Pronóstico mensual 2027 con IC 95 % | **Iteración 5** |
 | P3 | Regresión: recaudación del mes y del mes anterior → devengado | **Iteración 5** |
 | P4 | Proyectos (CUI) con saldo y brecha costo–devengado | 4 · dispersión, tabla de brecha · 5 · proyectos de la UE |
 | P5 | Dependencia de transferencias frente a recaudación propia | 3 · composición, % transferencias, K8 por año, recaudado vs devengado, frase · 5 · devengado por grupo |
 | P6 | Avance YTD frente a años anteriores y UE en riesgo | 1 · tarjetas K1 y K6, avance por mes, YTD vs SPLY, tabla de UE en riesgo, frase |
-| K1 | % de avance de ejecución | 1 · tarjeta, avance por mes, avance por año · 2 · matriz |
-| K2 | Saldo no ejecutado / PIM | 1 · tarjeta · 2 · matriz (saldo) |
+| K1 | % de avance de ejecución | 1 · tarjeta, avance por mes, avance por año · 2 · tabla de UE |
+| K2 | Saldo no ejecutado / PIM | 1 · tarjeta · 2 · tabla de UE (saldo) |
 | K3 | % de UE con avance < 70 % | 1 · tarjeta · 2 · frase |
 | K4 | Participación del gasto social | 1 · tarjeta · 4 · K4 por año, tarjeta, frase |
 | K5 | Concentración en el 4.º trimestre | 1 · tarjeta · 3 · K5 por año |
@@ -329,15 +370,15 @@ Para el Gerente de Planeamiento: en 10 segundos, ¿vamos bien este año?
 1. **(0:00–0:40) Contexto.** Página 1 con Año = 2026: "Ejecución presupuestal del GORE Ica y las municipalidades,
    datos del MEF al corte de setiembre de 2026". Señalar la cabecera: periodo y corte.
 2. **(0:40–1:40) Scorecard.**
-   - Leer la frase de hallazgo y recorrer las tarjetas: K1 62,4 % en alerta frente a 65 %, K6 +26,1 % cumple, K7
-     52,4 % no cumple.
+   - Leer la frase de hallazgo y recorrer las tarjetas: K1 62.4 % en alerta frente a 65 %, K6 +26.1 % cumple, K7
+     52.4 % no cumple.
    - Explicar que el color siempre va con texto y que K5 "no aplica" porque 2026 no ha cerrado.
-   - Cambiar el Año a 2025: K1 84,5 %. Volver a 2026.
+   - Cambiar el Año a 2025: K1 84.5 %. Volver a 2026.
 3. **(1:40–2:40) Página 2 · ¿quién se atrasa? (P1)**
    - Leer la frase.
-   - Abrir el árbol en vivo: nivel → provincia → UE → función.
-   - Clic derecho en la UE con menor avance de la matriz → **Obtener detalles** → página 5: serie mensual, fuentes y
-     proyectos de esa UE. Volver con **Atrás**.
+   - Recorrer la matriz nivel → provincia → UE (abre desplegada).
+   - Clic derecho en la UE con menor avance de la tabla de UE → **Obtener detalles** → página 5: serie mensual, fuentes
+     y proyectos de esa UE. Volver con **Atrás**.
 4. **(2:40–3:30) Página 3 · ¿de qué depende el gasto? (P5, K8)**
    - Composición por año: el canon sube a cerca de un tercio del gasto.
    - Las transferencias suman casi 40 %.
@@ -347,6 +388,31 @@ Para el Gerente de Planeamiento: en 10 segundos, ¿vamos bien este año?
    - K4 en alerta desde 2023.
    - La dispersión muestra los proyectos caros con poco avance; la tabla de brecha da la lista para la OPMI.
 6. **(4:20–5:00) Página 6 · confianza en los datos.**
-   - Cuadro de calidad y verificación de datos personales.
-   - Alcance: Gobierno Nacional excluido (S/ 1 647 M), MANSURLA incluida.
+   - Balance de registros (control = 0 en F1, F2 y F3) y verificación de datos personales.
+   - Alcance: Gobierno Nacional excluido (S/ 1,647.0 M), MANSURLA incluida.
    - Cierre: "la predicción (P2 2027 y P3) se presenta en la siguiente iteración".
+
+---
+
+## Idioma de Power BI Desktop: "All", "Filter", "Total" y "bn" (A14)
+
+Estos textos no vienen del informe ni del modelo:
+
+- **"All"** (segmentador desplegable sin selección) y **"Filter"** (íconos y panel de filtros) los escribe Power BI
+  Desktop en el **idioma de la aplicación**.
+- **"Total"** de las tablas también depende del idioma, pero en español se escribe igual.
+- **"bn"** es la abreviatura de miles de millones con la cultura en-US del modelo. El tablero ya fija "Millones" en los
+  ejes y etiquetas de montos, y se quitó el árbol de descomposición (usaba unidades automáticas), así que no debería
+  aparecer. Si aparece en un visual, ponerle Unidades de visualización = Millones y anotarlo en `informe/paginas.yaml`.
+
+No se cambia la cultura del modelo (`en-US`): es la que da el punto decimal y la coma de miles de A10. Pasos manuales
+para cada integrante del equipo (se guardan en su Power BI, no en el proyecto):
+
+1. Archivo → Opciones y configuración → **Opciones**.
+2. GLOBAL → **Configuración regional** → *Idioma de la aplicación*: **Español**. Aceptar y reiniciar Power BI Desktop.
+3. ARCHIVO ACTUAL → **Configuración regional** → *Configuración regional para importar*: dejar **Inglés (Estados
+   Unidos)**. No cambiarla a Español (Perú) ni Español (España).
+4. Abrir el tablero y comprobar (por verificar en Power BI) que:
+   - el segmentador dice "Todos" en lugar de "All";
+   - las tarjetas siguen mostrando punto decimal (por ejemplo, K1 = 62.4 %).
+   Si el punto decimal cambia a coma, volver el idioma de la aplicación a Inglés y aceptar "All" en la sustentación.

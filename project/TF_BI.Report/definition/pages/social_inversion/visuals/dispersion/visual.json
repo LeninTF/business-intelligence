@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "dispersion",
   "position": {
     "x": 16,
@@ -8,136 +8,6 @@
     "height": 244,
     "width": 560,
     "tabOrder": 13000
-  },
-  "visual": {
-    "visualType": "scatterChart",
-    "query": {
-      "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Dim_Proyecto"
-                    }
-                  },
-                  "Property": "CUI_KEY"
-                }
-              },
-              "queryRef": "Dim_Proyecto.CUI_KEY",
-              "nativeQueryRef": "CUI_KEY",
-              "active": true,
-              "displayName": "CUI"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Devengado Total"
-                }
-              },
-              "queryRef": "_Medidas.Devengado Total",
-              "nativeQueryRef": "Devengado Total",
-              "displayName": "Devengado en el periodo (S/)"
-            }
-          ]
-        },
-        "X": {
-          "projections": [
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Dim_Proyecto"
-                        }
-                      },
-                      "Property": "CostoActualizado"
-                    }
-                  },
-                  "Function": 0
-                }
-              },
-              "queryRef": "Sum(Dim_Proyecto.CostoActualizado)",
-              "nativeQueryRef": "Suma de CostoActualizado",
-              "active": true,
-              "displayName": "Costo actualizado (S/)"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Dim_Proyecto"
-                        }
-                      },
-                      "Property": "AvanceFinancieroAcum"
-                    }
-                  },
-                  "Function": 0
-                }
-              },
-              "queryRef": "Sum(Dim_Proyecto.AvanceFinancieroAcum)",
-              "nativeQueryRef": "Suma de AvanceFinancieroAcum",
-              "displayName": "Avance financiero"
-            }
-          ]
-        }
-      }
-    },
-    "visualContainerObjects": {
-      "general": [
-        {
-          "properties": {
-            "altText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Dispersión de proyectos de inversión con gasto en el periodo: costo actualizado en el eje X y avance financiero acumulado en el eje Y'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Proyectos: costo actualizado frente a avance financiero acumulado'"
-                }
-              }
-            }
-          }
-        }
-      ]
-    }
   },
   "filterConfig": {
     "filters": [
@@ -244,5 +114,252 @@
         "howCreated": "User"
       }
     ]
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Proyecto"
+                    }
+                  },
+                  "Property": "CUI_KEY"
+                }
+              },
+              "queryRef": "Dim_Proyecto.CUI_KEY",
+              "nativeQueryRef": "CUI_KEY",
+              "displayName": "CUI"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Proyecto"
+                        }
+                      },
+                      "Property": "CostoActualizado"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Dim_Proyecto.CostoActualizado)",
+              "nativeQueryRef": "Suma de CostoActualizado",
+              "displayName": "Costo actualizado (S/)"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Proyecto"
+                        }
+                      },
+                      "Property": "AvanceFinancieroAcum"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Dim_Proyecto.AvanceFinancieroAcum)",
+              "nativeQueryRef": "Suma de AvanceFinancieroAcum",
+              "displayName": "Avance financiero"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Proyecto"
+                        }
+                      },
+                      "Property": "NombreInversion"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(Dim_Proyecto.NombreInversion)",
+              "nativeQueryRef": "Primer NombreInversion",
+              "displayName": "Proyecto"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Devengado Total"
+                }
+              },
+              "queryRef": "_Medidas.Devengado Total",
+              "nativeQueryRef": "Devengado Total",
+              "displayName": "Devengado en el periodo (S/)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Costo actualizado (S/ millones, escala logarítmica)'"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000D"
+                }
+              }
+            },
+            "logAxisScale": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Avance financiero acumulado (%)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dispersión de proyectos de inversión con gasto en el periodo: costo actualizado en el eje X y avance financiero acumulado en el eje Y'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Proyectos: costo actualizado frente a avance financiero acumulado'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Mensaje Proyectos"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#5F6B7A'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

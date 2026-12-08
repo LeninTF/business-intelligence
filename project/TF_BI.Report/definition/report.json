@@ -11,7 +11,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "TF_BI_Ica-5d1f8092.json",
+      "name": "TF_BI_Ica-113b5e17.json",
       "reportVersionAtImport": {
         "visual": "2.15.0",
         "report": "3.4.0",
@@ -65,8 +65,8 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "TF_BI_Ica-5d1f8092.json",
-          "path": "TF_BI_Ica-5d1f8092.json",
+          "name": "TF_BI_Ica-113b5e17.json",
+          "path": "TF_BI_Ica-113b5e17.json",
           "type": "CustomTheme"
         }
       ]

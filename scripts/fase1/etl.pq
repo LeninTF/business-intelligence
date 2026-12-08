@@ -692,12 +692,30 @@ shared qa_PII =
     in
         Tipado;
 
-// qa_Calidad (CARGA: sí) — detalle completo por archivo (anexo del informe); F3 se concilia con DAX (§2.6)
+// qa_Calidad (CARGA: sí) — detalle completo por archivo (anexo del informe). F1 y F2 con fnFilasCalidad; F3 aquí (A13):
+// iniciales − fuera de Ica − nivel − CUI vacío = filas de brz_Proyectos_PI (F3 no hace unpivot ni agregación).
+// Los pasos usan el mismo Orden que fnFilasCalidad, así qa_Calidad_Resumen agrupa las tres fuentes igual.
 shared qa_Calidad =
     let
+        F3     = Table.FromRecords(List.Combine(List.Transform(Table.ToRecords(prc_Proyectos), (r) =>
+                     let
+                         c     = r[Resultado][Conteos],
+                         EnIca = Table.RowCount(r[Resultado][Datos]),
+                         Final = Table.RowCount(Table.SelectRows(brz_Proyectos_PI, each [Anio] = r[Anio])),
+                         Fila  = (orden as number, paso as text, motivo as text, n as number) as record =>
+                                     [Fuente = "F3 · Seguimiento de proyectos de inversión", Archivo = r[Name], Anio = r[Anio],
+                                      Orden = orden, Paso = paso, Motivo = motivo, Registros = n]
+                     in {
+                         Fila(1,  "Registros iniciales",   "Filas del CSV nacional (sin filtrar)", c[Inicial]),
+                         Fila(2,  "(−) Eliminados",        "Unidad ejecutora fuera del departamento de Ica", -c[FueraDeIca]),
+                         Fila(3,  "(−) Eliminados",        "Nivel de gobierno no incluido", -Record.FieldOrDefault(c, "NivelExcluido", 0)),
+                         Fila(5,  "(=) Subtotal",          "Filas de Ica", EnIca),
+                         Fila(7,  "(−) Eliminados",        "CUI vacío (no identifica un proyecto)", -(EnIca - Final)),
+                         Fila(11, "(=) Registros finales", "Filas cargadas al modelo (brz_Proyectos_PI)", Final)}))),
         Unido  = Table.Combine({
                      fnFilasCalidad("F1 · Gasto devengado mensual", prc_Gasto),
-                     fnFilasCalidad("F2 · Ingreso recaudado mensual", prc_Ingreso)}),
+                     fnFilasCalidad("F2 · Ingreso recaudado mensual", prc_Ingreso),
+                     F3}),
         // Esquema final: nombre y tipo de cada columna que se carga
         Tipos = {
             {"Fuente", type text}, {"Archivo", type text}, {"Anio", Int64.Type}, {"Orden", Int64.Type},
@@ -708,23 +726,36 @@ shared qa_Calidad =
     in
         Tipado;
 
-// qa_Calidad_Resumen (CARGA: sí) — el formato que pide la guía (Fuente · Iniciales · Eliminados + motivo · Finales)
+// qa_Calidad_Resumen (CARGA: sí) — balance por fuente (A13): iniciales → ajustes estructurales → eliminados por motivo
+// → finales, con control. Antes una sola columna "eliminados" sumaba filas del CSV (fuera de Ica, nivel, duplicados) con
+// filas-mes posteriores al unpivot de 12 meses (montos en cero, meses abiertos); por eso superaba a los iniciales.
+// Ahora cada motivo va en su columna y el unpivot figura como ajuste (+), así el balance se lee en una misma unidad.
 shared qa_Calidad_Resumen =
     let
+        Suma    = (t as table, ordenes as list) as number =>
+                      List.Sum(Table.SelectRows(t, each List.Contains(ordenes, [Orden]))[Registros]) ?? 0,
         Resumen = Table.Group(qa_Calidad, {"Fuente"}, {
-            {"Registros iniciales",  each List.Sum(Table.SelectRows(_, each [Orden] = 1)[Registros]), Int64.Type},
-            {"Registros eliminados", each -List.Sum(Table.SelectRows(_, each List.Contains({2, 3, 4, 7, 9}, [Orden]))[Registros]), Int64.Type},
-            {"Motivo técnico",       each Text.Combine(List.Distinct(
-                                         Table.SelectRows(_, each List.Contains({2, 3, 4, 7, 9}, [Orden]) and [Registros] <> 0)[Motivo]), " · "), type text},
-            {"Ajustes estructurales (unpivot, agregación, marco anual)",
-                                     each List.Sum(Table.SelectRows(_, each List.Contains({6, 8, 10}, [Orden]))[Registros]), Int64.Type},
-            {"Registros finales",    each List.Sum(Table.SelectRows(_, each [Orden] = 11)[Registros]), Int64.Type}}),
+            {"Registros iniciales",                 each Suma(_, {1}),        Int64.Type},
+            {"(±) Ajustes: unpivot y agregación",   each Suma(_, {6, 8, 10}), Int64.Type},
+            {"(−) Fuera de Ica",                    each -Suma(_, {2}),       Int64.Type},
+            {"(−) Nivel no incluido",               each -Suma(_, {3}),       Int64.Type},
+            {"(−) Duplicados",                      each -Suma(_, {4}),       Int64.Type},
+            {"(−) Monto en cero o CUI vacío",       each -Suma(_, {7}),       Int64.Type},
+            {"(−) Meses después del corte",         each -Suma(_, {9}),       Int64.Type},
+            {"Registros finales",                   each Suma(_, {11}),       Int64.Type}}),
+        // Control: iniciales + ajustes − eliminados − finales. Debe ser 0 en las tres fuentes.
+        Control = Table.AddColumn(Resumen, "Control (debe ser 0)", each
+                      [Registros iniciales] + [#"(±) Ajustes: unpivot y agregación"]
+                      - [#"(−) Fuera de Ica"] - [#"(−) Nivel no incluido"] - [#"(−) Duplicados"]
+                      - [#"(−) Monto en cero o CUI vacío"] - [#"(−) Meses después del corte"] - [Registros finales], Int64.Type),
         // Esquema final: nombre y tipo de cada columna que se carga
         Tipos = {
-            {"Fuente", type text}, {"Registros iniciales", Int64.Type}, {"Registros eliminados", Int64.Type}, {"Motivo técnico", type text},
-            {"Ajustes estructurales (unpivot, agregación, marco anual)", Int64.Type}, {"Registros finales", Int64.Type}
+            {"Fuente", type text}, {"Registros iniciales", Int64.Type}, {"(±) Ajustes: unpivot y agregación", Int64.Type},
+            {"(−) Fuera de Ica", Int64.Type}, {"(−) Nivel no incluido", Int64.Type}, {"(−) Duplicados", Int64.Type},
+            {"(−) Monto en cero o CUI vacío", Int64.Type}, {"(−) Meses después del corte", Int64.Type},
+            {"Registros finales", Int64.Type}, {"Control (debe ser 0)", Int64.Type}
         },
-        Sel     = Table.SelectColumns(Resumen, List.Transform(Tipos, each _{0})),
+        Sel     = Table.SelectColumns(Control, List.Transform(Tipos, each _{0})),
         Tipado  = Table.TransformColumnTypes(Sel, Tipos)
     in
         Tipado;

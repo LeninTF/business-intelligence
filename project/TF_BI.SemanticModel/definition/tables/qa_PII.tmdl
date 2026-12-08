@@ -35,7 +35,7 @@ table qa_PII
 
 	column ValoresConArroba
 		dataType: int64
-		formatString: 0
+		formatString: #,##0
 		lineageTag: 63398bce-14ce-5808-b83e-2bf366a3a079
 		summarizeBy: sum
 		sourceColumn: ValoresConArroba
@@ -44,7 +44,7 @@ table qa_PII
 
 	column ValoresTipoDNI
 		dataType: int64
-		formatString: 0
+		formatString: #,##0
 		lineageTag: 8ca95e76-9990-583f-b02c-bfee8108a7f2
 		summarizeBy: sum
 		sourceColumn: ValoresTipoDNI
@@ -61,7 +61,7 @@ table qa_PII
 
 	partition qa_PII = m
 		mode: import
-		queryGroup: 04_Calidad
+		queryGroup: '04_Calidad'
 		source =
 				// qa_PII (CARGA: sí) — (a) nombres de columna sospechosos; (b) valores con patrón de correo o DNI en una muestra de cada fuente
 				let
@@ -95,4 +95,3 @@ table qa_PII
 				    Tipado
 
 	annotation PBI_ResultType = Table
-
