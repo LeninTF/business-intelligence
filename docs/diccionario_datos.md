@@ -1,4 +1,4 @@
-# Diccionario de datos — modelo del tablero (Iteración 3)
+# Diccionario de datos — modelo del tablero (Iteraciones 3 y 4)
 
 Reemplaza el diccionario de la §3.5 de la especificación con los nombres reales del modelo. Lista las columnas
 **visibles** y, al final, las ocultas que sirven de llave. Las medidas están en la tabla `_Medidas` (ver §2).
@@ -22,6 +22,9 @@ Reemplaza el diccionario de la §3.5 de la especificación con los nombres reale
 | FechaMes | Fecha | Primer día del mes; eje continuo para el pronóstico | `DATE(Año, Mes, 1)` |
 | Trimestre | Texto | T1 … T4 | `"T" & QUARTER(Fecha)` |
 | Semestre | Texto | S1 o S2 | `MONTH(Fecha) <= 6` |
+| Año Rótulo | Texto | Año para ejes y títulos; el año del corte, si está incompleto, sale como "2026 (ene–set)". Se ordena por Año | Año + mes de corte de `brz_Gasto_Ica` |
+
+Jerarquía **Jerarquía Calendario**: Año → Trimestre → Mes (`MesNombre`).
 
 ### Dim_Entidad_UE (dimensión compartida: filtra gasto e ingreso)
 | Columna | Tipo | Descripción | Origen |
@@ -42,6 +45,8 @@ Reemplaza el diccionario de la §3.5 de la especificación con los nombres reale
 | Provincia | Texto | Provincia | F1/F2 `PROVINCIA_EJECUTORA_NOMBRE` |
 | Distrito | Texto | Distrito | F1/F2 `DISTRITO_EJECUTORA_NOMBRE` |
 
+Jerarquía **Jerarquía Ubigeo**: Departamento → Provincia → Distrito.
+
 ### Dim_ClasificadorFuncional (solo filtra el gasto)
 | Columna | Tipo | Descripción | Origen |
 |---|---|---|---|
@@ -50,6 +55,8 @@ Reemplaza el diccionario de la §3.5 de la especificación con los nombres reale
 | DIVISION_NOMBRE | Texto | División funcional | F1 `DIVISION_FUNCIONAL_NOMBRE` |
 | GRUPO_NOMBRE | Texto | Grupo funcional | F1 `GRUPO_FUNCIONAL_NOMBRE` |
 | EsFuncionSocial | Verdadero/Falso | Saneamiento (18), Salud (20), Educación (22) o Protección social (23). Se usa en el KPI K4 | `FUNCION IN {18, 20, 22, 23}` |
+
+Jerarquía **Jerarquía Funcional**: Función (`FUNCION_NOMBRE`) → División (`DIVISION_NOMBRE`) → Grupo (`GRUPO_NOMBRE`).
 
 ### Dim_FuenteRubro (dimensión compartida)
 | Columna | Tipo | Descripción | Origen |
@@ -112,6 +119,9 @@ Todas sus columnas están **ocultas**. Para los visuales se usan las medidas de 
 | KPI | % Saldo No Ejecutado (K2) · % UE con Avance Bajo (K3) · % Gasto Social (K4) · % Devengado T4 (K5) · Cobertura Recaudación Propia (K8) | % | Valor de cada KPI que no estaba en la §4 |
 | KPI | Meta K1 … Meta K8 | % | Meta de la §1.3 (K4 = 45 %, decisión D7) |
 | KPI | Estado K1 … Estado K8 | 0 | 1 = cumple · 0 = alerta (a menos de 5 puntos de la meta) · −1 = no cumple |
+| Visual | Color Estado K1 … K8 · Texto Estado K1 … K8 · Rótulo Estado K1 … K8 | Texto | Semáforo: color hexadecimal, "Cumple / Alerta / No cumple" y estado + meta para el título de las tarjetas |
+| Visual | Título Periodo · Hallazgo Pág 1 … 4 | Texto | Periodo filtrado y frase dinámica de cada página |
+| Visual | % Transferencias | % | Devengado con FONCOMUN, FONCOR y canon / devengado (P5) |
 | Auxiliares (ocultas) | _Fecha Corte · _Devengado Acumulado Periodo | — | Fecha de corte común y numerador del avance |
 
 La fórmula y la descripción de cada medida están en `modelo/medidas.dax`. Las descripciones también se ven en Power BI al pasar el mouse sobre la medida.

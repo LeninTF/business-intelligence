@@ -24,7 +24,15 @@ locales con unidades ejecutoras en el departamento de Ica), **2021–2026**, con
   - `modelo/medidas.dax`.
 - **Un solo comando** las escribe en `project/TF_BI.SemanticModel/definition/`: `python scripts/fase1/generar_tmdl.py`,
   siempre con Power BI Desktop **CERRADO**. Lo que se edite a mano en Power BI se pierde al regenerar si no se copia a esas fuentes.
-- `project/TF_BI.Report/`: el informe. No se toca desde scripts.
+- **Fuentes del informe** (las únicas que se editan): `informe/paginas.yaml` (páginas, visuales, posiciones, campos,
+  formato, filtros, sincronización) e `informe/tema.json`.
+- **Un solo comando** escribe `project/TF_BI.Report/definition/pages/` y registra el tema: `python scripts/fase3/generar_informe.py`,
+  siempre con Power BI Desktop **CERRADO**. Antes de escribir comprueba campos contra los `.tmdl` y la cuadrícula; al final
+  ejecuta `powerbi-report-author validate`. Lo que se edite a mano en el informe desde Desktop se pierde al regenerar si
+  no se copia al YAML.
+- Orden al regenerar todo: primero `generar_tmdl.py` (modelo), luego `generar_informe.py` (informe).
+- `fase3/` (tablero): `lista_revision.md` (valores esperados por visual) y `CAMBIOS_ESPECIFICACION.md`.
+- `docs/guia_tablero.md`: guía de sustentación (visual por visual, trazabilidad P/K y guion de demo).
 - `fase1/` (ETL) y `fase2/` (modelo): totales esperados, consultas de validación DAX y `CAMBIOS_ESPECIFICACION.md`, con las diferencias respecto de la especificación y los pendientes.
 - `docs/diccionario_datos.md` y `docs/modelo_relaciones.md`: diccionario y diagrama del modelo final.
 - Comprobar nombres de columnas: `python scripts/fase0/fase0.py --verificar-config`. Revisa `config_propuesta.pq` y `etl.pq`.
@@ -40,6 +48,10 @@ locales con unidades ejecutoras en el departamento de Ica), **2021–2026**, con
 - **D5** El rubro "15" es el grupo "FONCOR" y se marca como transferencia (`EsTransferencia`), igual que FONCOMUN ("07") y Canon ("18").
 - **D7** Meta del K4 (participación del gasto social): ≥ 45 %.
 - **D6** MANSURLA se queda dentro del filtro de Ica.
+- **D8** Fecha de descarga de los datos del MEF: 07/12/2026.
+- **D9** Informe de 6 páginas (Iteración 4): 1 Resumen, 2 Entidades, 3 Fuentes, 4 Social e inversión, 5 Detalle de UE
+  (drill-through, oculta), 6 Calidad y notas. La predicción (P2 pronóstico, P3) es la Iteración 5 y se agrega al mismo YAML.
+- Frases dinámicas con `FORMAT(…, "es-ES")`: es-PE usa punto decimal en Windows.
 - `pValorTipoProyecto = "PROYECTO"`; `pAliasColumnas = {{"ANO_DOC","ANO_EJE"}}`; UTF-8 (65001), separador coma.
 
 ## Reglas permanentes
