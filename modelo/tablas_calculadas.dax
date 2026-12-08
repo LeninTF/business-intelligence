@@ -4,7 +4,8 @@
 --
 -- Formato de cada bloque (separados por una línea "-- ====="):
 --   /// texto                  descripción de la tabla
---   -- @col Nombre tipo [oculta] [clave] [ordenar=Columna]
+--   -- @col Nombre tipo [oculta] [clave] [ordenar=Columna]   (nombre con espacios: entre comillas simples)
+--   -- @jerarquia 'Nombre' Nivel=Columna Nivel=Columna …  niveles de arriba hacia abajo
 --        tipo: texto | fecha | entero | decimal | logico     (debe coincidir con lo que devuelve el DAX)
 --   -- @tabla_fechas           marca la tabla como tabla de fechas (la columna "clave" es la fecha)
 --   -- @oculta                 oculta la tabla entera
@@ -22,10 +23,17 @@
 -- @col AñoMes     entero oculta
 -- @col Trimestre  texto
 -- @col Semestre   texto
+-- @col 'Año Rótulo' texto ordenar=Año
+-- @jerarquia 'Jerarquía Calendario' Año=Año Trimestre=Trimestre Mes=MesNombre
 Dim_Calendario =
 VAR FechaInicio = DATE ( 2021, 1, 1 )
 VAR FechaFin    = DATE ( 2027, 12, 31 )
 VAR Base        = SELECTCOLUMNS ( CALENDAR ( FechaInicio, FechaFin ), "Fecha", [Date] )
+-- Mes de corte (el mismo que la medida _Fecha Corte), tomado de brz_Gasto_Ica para no depender de los hechos
+VAR FechaCorte  = MAXX ( FILTER ( brz_Gasto_Ica, brz_Gasto_Ica[TipoRegistro] = "Ejecución" ), brz_Gasto_Ica[Fecha] )
+VAR MesCorte    = MONTH ( FechaCorte )
+VAR AbrevCorte  = SWITCH ( MesCorte, 1, "ene", 2, "feb", 3, "mar", 4, "abr", 5, "may", 6, "jun",
+                                     7, "jul", 8, "ago", 9, "set", 10, "oct", 11, "nov", "dic" )
 RETURN
     ADDCOLUMNS (
         Base,
@@ -36,7 +44,11 @@ RETURN
         "FechaMes",  DATE ( YEAR ( [Fecha] ), MONTH ( [Fecha] ), 1 ),
         "AñoMes",    YEAR ( [Fecha] ) * 100 + MONTH ( [Fecha] ),
         "Trimestre", "T" & QUARTER ( [Fecha] ),
-        "Semestre",  IF ( MONTH ( [Fecha] ) <= 6, "S1", "S2" )
+        "Semestre",  IF ( MONTH ( [Fecha] ) <= 6, "S1", "S2" ),
+        -- Rótulo para ejes y títulos: el año del corte, si no está completo, lleva "(ene–set)"
+        "Año Rótulo", IF ( YEAR ( [Fecha] ) = YEAR ( FechaCorte ) && MesCorte < 12,
+                           YEAR ( [Fecha] ) & " (ene–" & AbrevCorte & ")",
+                           YEAR ( [Fecha] ) & "" )
     )
 
 -- ============================================================================================
@@ -128,6 +140,7 @@ RETURN
 -- @col Provincia     texto
 -- @col Distrito      texto
 -- @col CodProvincia  texto oculta
+-- @jerarquia 'Jerarquía Ubigeo' Departamento=Departamento Provincia=Provincia Distrito=Distrito
 Dim_Ubigeo =
 VAR Claves =
     DISTINCT (
@@ -159,6 +172,7 @@ RETURN
 -- @col DIVISION_NOMBRE  texto
 -- @col GRUPO_NOMBRE     texto
 -- @col EsFuncionSocial  logico
+-- @jerarquia 'Jerarquía Funcional' Función=FUNCION_NOMBRE División=DIVISION_NOMBRE Grupo=GRUPO_NOMBRE
 Dim_ClasificadorFuncional =
 -- SELECTCOLUMNS da a la llave el nombre [ClasifFuncKey]; con DISTINCT(brz_Gasto_Ica[...]) Power BI la nombra
 -- "brz_Gasto_Ica[ClasifFuncKey]" y la relación falla ("invalid column ID")

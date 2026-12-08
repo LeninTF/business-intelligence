@@ -48,6 +48,21 @@ table Dim_Ubigeo
 
 		annotation SummarizationSetBy = Automatic
 
+	hierarchy 'Jerarquía Ubigeo'
+		lineageTag: ad8d0787-17af-5509-afa6-9a22c412d63a
+
+		level Departamento
+			lineageTag: 52b0d9b1-4008-59b0-9b1e-5674b902eeaf
+			column: Departamento
+
+		level Provincia
+			lineageTag: de4fb271-fa01-5970-85f2-b36e1c5de579
+			column: Provincia
+
+		level Distrito
+			lineageTag: 900f2fac-f85c-55a3-a603-b478d3504bea
+			column: Distrito
+
 	partition Dim_Ubigeo = calculated
 		mode: import
 		source =
@@ -72,4 +87,3 @@ table Dim_Ubigeo
 				                "CodProvincia", LEFT ( k, 4 )
 				            )
 				    )
-

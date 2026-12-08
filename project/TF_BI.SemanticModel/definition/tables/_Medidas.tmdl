@@ -10,8 +10,8 @@ table _Medidas
 			    Fact_GastoDevengado[TipoRegistro] = "Ejecución"
 			)
 		formatString: yyyy-mm-dd
-		isHidden
 		displayFolder: Auxiliares
+		isHidden
 		lineageTag: 78411644-83c7-5b35-b1bd-44eb19dff264
 
 	/// Numerador del avance: el acumulado del año (YTD) si hay un solo año en contexto; con varios años, el devengado total del rango.
@@ -22,12 +22,13 @@ table _Medidas
 			    [Devengado Total]
 			)
 		formatString: \S\/\ #,##0
-		isHidden
 		displayFolder: Auxiliares
+		isHidden
 		lineageTag: fa29a3af-0d50-5bd6-87ce-f6911bcc6877
 
 	/// Gasto devengado (F1). Suma simple; las filas de "Marco anual" no tienen devengado.
-	measure 'Devengado Total' = SUM ( Fact_GastoDevengado[Devengado] )
+	measure 'Devengado Total' =
+			SUM ( Fact_GastoDevengado[Devengado] )
 		formatString: \S\/\ #,##0
 		displayFolder: Base
 		lineageTag: cd3363a4-13d2-5362-a9df-1ea2809c1772
@@ -59,7 +60,8 @@ table _Medidas
 		lineageTag: e76e86a0-05ed-55d4-a418-0fd68ef1870d
 
 	/// KPI K1. Avance de ejecución: devengado acumulado del periodo / PIM del año.
-	measure '% Avance Ejecución' = DIVIDE ( [_Devengado Acumulado Periodo], [PIM Vigente] )
+	measure '% Avance Ejecución' =
+			DIVIDE ( [_Devengado Acumulado Periodo], [PIM Vigente] )
 		formatString: 0.0 %
 		displayFolder: Base
 		lineageTag: 16a2310d-d868-55f2-83af-d8a97dbf3892
@@ -90,7 +92,8 @@ table _Medidas
 		lineageTag: 0fe2f842-6e46-5d25-b466-571b8927a30e
 
 	/// Devengado del mismo periodo del año anterior (un mes → el mismo mes; un año → el año anterior completo).
-	measure 'Devengado PY (Año Anterior)' = CALCULATE ( [Devengado Total], SAMEPERIODLASTYEAR ( Dim_Calendario[Fecha] ) )
+	measure 'Devengado PY (Año Anterior)' =
+			CALCULATE ( [Devengado Total], SAMEPERIODLASTYEAR ( Dim_Calendario[Fecha] ) )
 		formatString: \S\/\ #,##0
 		displayFolder: Tiempo
 		lineageTag: 5c64cdb5-f7c7-5032-bfb8-f39c5ee77339
@@ -142,7 +145,8 @@ table _Medidas
 		lineageTag: 731f9233-1c43-573b-8d0c-2e09379a533c
 
 	/// Ingreso recaudado (F2). Responde a Calendario, Entidad, Ubigeo y Fuente/Rubro.
-	measure 'Recaudación Total' = SUM ( Fact_IngresoRecaudado[Recaudado] )
+	measure 'Recaudación Total' =
+			SUM ( Fact_IngresoRecaudado[Recaudado] )
 		formatString: \S\/\ #,##0
 		displayFolder: Cruce
 		lineageTag: 64029515-2be0-5924-9ae4-a46ca6b2640a
@@ -193,13 +197,15 @@ table _Medidas
 		lineageTag: 9caa4718-60e5-5175-b29f-47eabfd0d411
 
 	/// KPI K2. Saldo no ejecutado sobre el PIM.
-	measure '% Saldo No Ejecutado' = DIVIDE ( [Saldo Presupuestal], [PIM Vigente] )
+	measure '% Saldo No Ejecutado' =
+			DIVIDE ( [Saldo Presupuestal], [PIM Vigente] )
 		formatString: 0.0 %
 		displayFolder: KPI
 		lineageTag: 31d6f3ec-e9ef-5ad5-8cba-c6198d90d1b9
 
 	/// Meta K2. ≤ 10 % al cierre; durante el año = 1 − Meta K1 (el saldo es el complemento del avance).
-	measure 'Meta K2' = 1 - [Meta K1]
+	measure 'Meta K2' =
+			1 - [Meta K1]
 		formatString: 0.0 %
 		displayFolder: KPI
 		lineageTag: 3aa6c96c-072d-588c-a8a8-f678d10f3f3e
@@ -225,7 +231,8 @@ table _Medidas
 		lineageTag: f4780690-2da9-5117-9f5c-4c536a609289
 
 	/// Meta K3: como máximo 20 % de las unidades ejecutoras con avance < 70 %.
-	measure 'Meta K3' = 0.20
+	measure 'Meta K3' =
+			0.20
 		formatString: 0.0 %
 		displayFolder: KPI
 		lineageTag: 94e7ba30-530c-5c3b-b5d6-dba3e1e01ee9
@@ -251,7 +258,8 @@ table _Medidas
 		lineageTag: dc27a17b-2ba5-5042-9340-26c4e59fb3d5
 
 	/// Meta K4 (decisión D7): al menos 45 % del devengado en funciones sociales.
-	measure 'Meta K4' = 0.45
+	measure 'Meta K4' =
+			0.45
 		formatString: 0.0 %
 		displayFolder: KPI
 		lineageTag: 6902a7fa-14e1-5713-9eab-fa57bce1a284
@@ -279,7 +287,8 @@ table _Medidas
 		lineageTag: 708ed86c-4637-5034-adc2-6594aff04432
 
 	/// Meta K5: como máximo 35 % del gasto anual en el 4.º trimestre.
-	measure 'Meta K5' = 0.35
+	measure 'Meta K5' =
+			0.35
 		formatString: 0.0 %
 		displayFolder: KPI
 		lineageTag: e520d81a-0125-53f8-9986-4a33e93e3e23
@@ -295,7 +304,8 @@ table _Medidas
 		lineageTag: dd2e68af-44a9-54b2-9122-a9acf4d8a8e4
 
 	/// Meta K6: crecimiento interanual del devengado acumulado de al menos +5 %.
-	measure 'Meta K6' = 0.05
+	measure 'Meta K6' =
+			0.05
 		formatString: 0.0 %
 		displayFolder: KPI
 		lineageTag: 409bc784-4cf3-5d31-a3e5-6c90fbc777d8
@@ -311,7 +321,8 @@ table _Medidas
 		lineageTag: d47ca055-86f1-50c9-bf36-3880fde6084f
 
 	/// Meta K7: al menos 80 % de ejecución de proyectos de inversión al cierre del año.
-	measure 'Meta K7' = 0.80
+	measure 'Meta K7' =
+			0.80
 		formatString: 0.0 %
 		displayFolder: KPI
 		lineageTag: c4a44983-14cc-5f5c-85fa-5379fdf2792f
@@ -360,6 +371,238 @@ table _Medidas
 		displayFolder: KPI
 		lineageTag: 2dc46972-f59e-5d31-85cf-4eda94779981
 
+	/// Color del semáforo de K1 (avance de ejecución) para formato condicional por valor de campo: verde cumple · ámbar alerta · rojo no cumple · gris sin dato. Contraste AA sobre fondo claro.
+	measure 'Color Estado K1' =
+			VAR Estado = [Estado K1]
+			RETURN
+			    IF ( ISBLANK ( Estado ), "#5F6B7A", SWITCH ( Estado, 1, "#1B7F3B", 0, "#8A5A00", "#B42318" ) )
+		displayFolder: Visual
+		lineageTag: 6cfbedd5-6a58-5f51-9ad3-47122929996d
+
+	/// Texto del semáforo de K1 (avance de ejecución): "Cumple", "Alerta" o "No cumple" (el estado nunca se muestra solo con color).
+	measure 'Texto Estado K1' =
+			VAR Estado = [Estado K1]
+			RETURN
+			    IF ( ISBLANK ( Estado ), "Sin dato", SWITCH ( Estado, 1, "Cumple", 0, "Alerta", "No cumple" ) )
+		displayFolder: Visual
+		lineageTag: 38f43399-c238-51b0-ba6d-1292b988e760
+
+	/// Color del semáforo de K2 (saldo no ejecutado) para formato condicional por valor de campo: verde cumple · ámbar alerta · rojo no cumple · gris sin dato. Contraste AA sobre fondo claro.
+	measure 'Color Estado K2' =
+			VAR Estado = [Estado K2]
+			RETURN
+			    IF ( ISBLANK ( Estado ), "#5F6B7A", SWITCH ( Estado, 1, "#1B7F3B", 0, "#8A5A00", "#B42318" ) )
+		displayFolder: Visual
+		lineageTag: e24726e2-a1c5-5244-976e-a7884e00196a
+
+	/// Texto del semáforo de K2 (saldo no ejecutado): "Cumple", "Alerta" o "No cumple" (el estado nunca se muestra solo con color).
+	measure 'Texto Estado K2' =
+			VAR Estado = [Estado K2]
+			RETURN
+			    IF ( ISBLANK ( Estado ), "Sin dato", SWITCH ( Estado, 1, "Cumple", 0, "Alerta", "No cumple" ) )
+		displayFolder: Visual
+		lineageTag: 8a72026a-b68c-57c8-9b44-60744c7cf048
+
+	/// Color del semáforo de K3 (UE con avance bajo) para formato condicional por valor de campo: verde cumple · ámbar alerta · rojo no cumple · gris sin dato. Contraste AA sobre fondo claro.
+	measure 'Color Estado K3' =
+			VAR Estado = [Estado K3]
+			RETURN
+			    IF ( ISBLANK ( Estado ), "#5F6B7A", SWITCH ( Estado, 1, "#1B7F3B", 0, "#8A5A00", "#B42318" ) )
+		displayFolder: Visual
+		lineageTag: b8436407-a02c-59f2-9dae-bcebff8ba78c
+
+	/// Texto del semáforo de K3 (UE con avance bajo): "Cumple", "Alerta" o "No cumple" (el estado nunca se muestra solo con color).
+	measure 'Texto Estado K3' =
+			VAR Estado = [Estado K3]
+			RETURN
+			    IF ( ISBLANK ( Estado ), "Sin dato", SWITCH ( Estado, 1, "Cumple", 0, "Alerta", "No cumple" ) )
+		displayFolder: Visual
+		lineageTag: cad8c171-fad3-57d5-a99a-48231fd1faa9
+
+	/// Color del semáforo de K4 (gasto social) para formato condicional por valor de campo: verde cumple · ámbar alerta · rojo no cumple · gris sin dato. Contraste AA sobre fondo claro.
+	measure 'Color Estado K4' =
+			VAR Estado = [Estado K4]
+			RETURN
+			    IF ( ISBLANK ( Estado ), "#5F6B7A", SWITCH ( Estado, 1, "#1B7F3B", 0, "#8A5A00", "#B42318" ) )
+		displayFolder: Visual
+		lineageTag: 701cf2c5-909b-5123-985e-10f836a72d33
+
+	/// Texto del semáforo de K4 (gasto social): "Cumple", "Alerta" o "No cumple" (el estado nunca se muestra solo con color).
+	measure 'Texto Estado K4' =
+			VAR Estado = [Estado K4]
+			RETURN
+			    IF ( ISBLANK ( Estado ), "Sin dato", SWITCH ( Estado, 1, "Cumple", 0, "Alerta", "No cumple" ) )
+		displayFolder: Visual
+		lineageTag: 611c19ca-269d-5d27-939f-c14012130409
+
+	/// Color del semáforo de K5 (concentración en el 4.º trimestre) para formato condicional por valor de campo: verde cumple · ámbar alerta · rojo no cumple · gris sin dato. Contraste AA sobre fondo claro.
+	measure 'Color Estado K5' =
+			VAR Estado = [Estado K5]
+			RETURN
+			    IF ( ISBLANK ( Estado ), "#5F6B7A", SWITCH ( Estado, 1, "#1B7F3B", 0, "#8A5A00", "#B42318" ) )
+		displayFolder: Visual
+		lineageTag: 205e4fb2-1f52-550f-86f1-ae5e404264fa
+
+	/// Texto del semáforo de K5 (concentración en el 4.º trimestre): "Cumple", "Alerta" o "No cumple" (el estado nunca se muestra solo con color).
+	measure 'Texto Estado K5' =
+			VAR Estado = [Estado K5]
+			RETURN
+			    -- K5 solo aplica a años cerrados: con el año del corte en el filtro el valor queda en blanco
+			    IF ( ISBLANK ( Estado ) && MAX ( Dim_Calendario[Año] ) >= YEAR ( [_Fecha Corte] ), "No aplica (año en curso)",
+			    IF ( ISBLANK ( Estado ), "Sin dato", SWITCH ( Estado, 1, "Cumple", 0, "Alerta", "No cumple" ) ) )
+		displayFolder: Visual
+		lineageTag: ac500e5b-1e7c-5ec0-bd47-87edfdebbe0a
+
+	/// Color del semáforo de K6 (variación interanual) para formato condicional por valor de campo: verde cumple · ámbar alerta · rojo no cumple · gris sin dato. Contraste AA sobre fondo claro.
+	measure 'Color Estado K6' =
+			VAR Estado = [Estado K6]
+			RETURN
+			    IF ( ISBLANK ( Estado ), "#5F6B7A", SWITCH ( Estado, 1, "#1B7F3B", 0, "#8A5A00", "#B42318" ) )
+		displayFolder: Visual
+		lineageTag: 4b4e18d1-8d5f-549c-a06c-424d1259151a
+
+	/// Texto del semáforo de K6 (variación interanual): "Cumple", "Alerta" o "No cumple" (el estado nunca se muestra solo con color).
+	measure 'Texto Estado K6' =
+			VAR Estado = [Estado K6]
+			RETURN
+			    IF ( ISBLANK ( Estado ), "Sin dato", SWITCH ( Estado, 1, "Cumple", 0, "Alerta", "No cumple" ) )
+		displayFolder: Visual
+		lineageTag: ee142e2a-9a6a-5a7f-882a-a6da2fed4a20
+
+	/// Color del semáforo de K7 (ejecución de proyectos) para formato condicional por valor de campo: verde cumple · ámbar alerta · rojo no cumple · gris sin dato. Contraste AA sobre fondo claro.
+	measure 'Color Estado K7' =
+			VAR Estado = [Estado K7]
+			RETURN
+			    IF ( ISBLANK ( Estado ), "#5F6B7A", SWITCH ( Estado, 1, "#1B7F3B", 0, "#8A5A00", "#B42318" ) )
+		displayFolder: Visual
+		lineageTag: e5166b63-d4c2-5dc2-b397-580fc1ae7926
+
+	/// Texto del semáforo de K7 (ejecución de proyectos): "Cumple", "Alerta" o "No cumple" (el estado nunca se muestra solo con color).
+	measure 'Texto Estado K7' =
+			VAR Estado = [Estado K7]
+			RETURN
+			    IF ( ISBLANK ( Estado ), "Sin dato", SWITCH ( Estado, 1, "Cumple", 0, "Alerta", "No cumple" ) )
+		displayFolder: Visual
+		lineageTag: f6597975-43e2-5289-8434-8fcdc4cb2943
+
+	/// Color del semáforo de K8 (cobertura de recaudación propia) para formato condicional por valor de campo: verde cumple · ámbar alerta · rojo no cumple · gris sin dato. Contraste AA sobre fondo claro.
+	measure 'Color Estado K8' =
+			VAR Estado = [Estado K8]
+			RETURN
+			    IF ( ISBLANK ( Estado ), "#5F6B7A", SWITCH ( Estado, 1, "#1B7F3B", 0, "#8A5A00", "#B42318" ) )
+		displayFolder: Visual
+		lineageTag: 2a1a4f05-c3b8-5e6d-9d16-5ed7e38d7502
+
+	/// Texto del semáforo de K8 (cobertura de recaudación propia): "Cumple", "Alerta" o "No cumple" (el estado nunca se muestra solo con color).
+	measure 'Texto Estado K8' =
+			VAR Estado = [Estado K8]
+			RETURN
+			    IF ( ISBLANK ( Estado ), "Sin dato", SWITCH ( Estado, 1, "Cumple", 0, "Alerta", "No cumple" ) )
+		displayFolder: Visual
+		lineageTag: 71f24288-eeff-510c-b410-ca37330ae78a
+
+	/// Periodo filtrado para los títulos: "Año 2026 (ene–set)", "2021–2026" o la lista de años. No cuenta años posteriores al corte.
+	measure 'Título Periodo' =
+			VAR AnioCorte = YEAR ( [_Fecha Corte] )
+			VAR Anios     = FILTER ( VALUES ( Dim_Calendario[Año] ), Dim_Calendario[Año] <= AnioCorte )
+			VAR Primero   = MINX ( Anios, Dim_Calendario[Año] )
+			VAR Ultimo    = MAXX ( Anios, Dim_Calendario[Año] )
+			VAR N         = COUNTROWS ( Anios )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        N = 0, "Sin datos en el periodo",
+			        N = 1, "Año " & CALCULATE ( MAX ( Dim_Calendario[Año Rótulo] ), Dim_Calendario[Año] = Ultimo ),
+			        N = Ultimo - Primero + 1, Primero & "–" & Ultimo,
+			        CONCATENATEX ( Anios, Dim_Calendario[Año], ", ", Dim_Calendario[Año], ASC )
+			    )
+		displayFolder: Visual
+		lineageTag: a730757f-8fbb-5263-a247-8790e34c430f
+
+	/// Frase de la página 1 (K1 y K6): avance frente a la meta del mes y variación frente al mismo periodo del año anterior.
+	measure 'Hallazgo Pág 1' =
+			VAR Fin     = MIN ( MAX ( Dim_Calendario[Fecha] ), EOMONTH ( [_Fecha Corte], 0 ) )
+			VAR Mes     = MONTH ( Fin )
+			VAR MesTxt  = SWITCH ( Mes, 1, "enero", 2, "febrero", 3, "marzo", 4, "abril", 5, "mayo", 6, "junio", 7, "julio",
+			                            8, "agosto", 9, "setiembre", 10, "octubre", 11, "noviembre", "diciembre" )
+			VAR UnAnio  = HASONEVALUE ( Dim_Calendario[Año] )
+			VAR Avance  = [% Avance Ejecución]
+			VAR Meta    = [Meta K1]
+			VAR Dif     = Avance - Meta
+			VAR YoY     = [Variación Interanual % (YoY)]
+			VAR Inicio  =
+			    IF ( UnAnio, IF ( Mes = 12, "Al cierre de " & YEAR ( Fin ), "A " & MesTxt & " de " & YEAR ( Fin ) ), "En " & [Título Periodo] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( Avance ),
+			        Inicio & " el avance es " & FORMAT ( Avance, "0.0 %", "es-ES" ) & ", "
+			            & FORMAT ( ABS ( Dif ) * 100, "0.0", "es-ES" ) & " pp " & IF ( Dif >= 0, "por encima", "por debajo" )
+			            & IF ( UnAnio && Mes < 12, " de la meta del mes (", " de la meta (" ) & FORMAT ( Meta, "0.0 %", "es-ES" ) & ")."
+			            & IF ( NOT ISBLANK ( YoY ),
+			                   " El devengado acumulado " & IF ( YoY >= 0, "sube ", "baja " ) & FORMAT ( ABS ( YoY ), "0.0 %", "es-ES" )
+			                       & " frente al mismo periodo de " & ( YEAR ( Fin ) - 1 ) & "." )
+			    )
+		displayFolder: Visual
+		lineageTag: d509c217-0146-5499-bbe6-5004e4867d00
+
+	/// Frase de la página 2 (P1, K3): cuántas UE están bajo 70 % de avance, cuál tiene el menor avance y el saldo sin ejecutar.
+	measure 'Hallazgo Pág 2' =
+			VAR UEs     = FILTER (
+			                  ADDCOLUMNS ( VALUES ( Dim_Entidad_UE[SEC_EJEC] ), "@Avance", [% Avance Ejecución], "@PIM", [PIM Vigente] ),
+			                  [@PIM] > 0 && NOT ISBLANK ( [@Avance] )
+			              )
+			VAR Total   = COUNTROWS ( UEs )
+			VAR Bajas   = COUNTROWS ( FILTER ( UEs, [@Avance] < 0.70 ) )
+			VAR Peor    = TOPN ( 1, UEs, [@Avance], ASC )
+			VAR SecPeor = MAXX ( Peor, Dim_Entidad_UE[SEC_EJEC] )
+			VAR AvPeor  = MINX ( Peor, [@Avance] )
+			VAR NomPeor = CALCULATE ( MAX ( Dim_Entidad_UE[UE_Nombre] ), Dim_Entidad_UE[SEC_EJEC] = SecPeor )
+			VAR Saldo   = [Saldo Presupuestal]
+			RETURN
+			    IF (
+			        Total > 0,
+			        Bajas & " de " & Total & " UE tienen un avance menor a 70 %. El menor avance es de " & NomPeor
+			            & " (" & FORMAT ( AvPeor, "0.0 %", "es-ES" ) & ")."
+			            & IF ( NOT ISBLANK ( Saldo ), " Saldo sin ejecutar: S/ " & FORMAT ( Saldo / 1000000, "#,##0.0", "es-ES" ) & " millones." )
+			    )
+		displayFolder: Visual
+		lineageTag: 0a9eea1d-1b26-5afc-b4aa-c28c67a3f132
+
+	/// Frase de la página 3 (P5, K8, K5): peso de las transferencias, cobertura de la recaudación propia y concentración en el 4.º trimestre.
+	measure 'Hallazgo Pág 3' =
+			VAR Dev    = [Devengado Total]
+			VAR Transf = CALCULATE ( [Devengado Total], Dim_FuenteRubro[EsTransferencia] = TRUE () )
+			VAR Cob    = [Cobertura Recaudación Propia]
+			VAR T4     = [% Devengado T4]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( Dev ),
+			        "Las transferencias (FONCOMUN, FONCOR y canon) financian el " & FORMAT ( DIVIDE ( Transf, Dev ), "0.0 %", "es-ES" ) & " del devengado."
+			            & IF ( NOT ISBLANK ( Cob ),
+			                   " La recaudación propia cubre el " & FORMAT ( Cob, "0.0 %", "es-ES" ) & " del gasto de esos rubros (meta "
+			                       & FORMAT ( [Meta K8], "0.0 %", "es-ES" ) & ": " & [Texto Estado K8] & ")." )
+			            & IF ( NOT ISBLANK ( T4 ),
+			                   " En los años cerrados, el 4.º trimestre concentra el " & FORMAT ( T4, "0.0 %", "es-ES" ) & " del gasto anual." )
+			    )
+		displayFolder: Visual
+		lineageTag: c60901eb-82a6-58af-a1f6-72a44058b1d4
+
+	/// Frase de la página 4 (K4, K7): participación del gasto social y ejecución de los proyectos de inversión frente a sus metas.
+	measure 'Hallazgo Pág 4' =
+			VAR Social = [% Gasto Social]
+			VAR Proy   = [% Ejecución Proyectos de Inversión]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( Social ),
+			        "El gasto social es el " & FORMAT ( Social, "0.0 %", "es-ES" ) & " del devengado (meta "
+			            & FORMAT ( [Meta K4], "0.0 %", "es-ES" ) & ": " & [Texto Estado K4] & ")."
+			            & IF ( NOT ISBLANK ( Proy ),
+			                   " Los proyectos de inversión ejecutan el " & FORMAT ( Proy, "0.0 %", "es-ES" ) & " de su PIM (meta "
+			                       & FORMAT ( [Meta K7], "0.0 %", "es-ES" ) & ": " & [Texto Estado K7] & ")." )
+			    )
+		displayFolder: Visual
+		lineageTag: 0c7f5108-a3d0-5ca7-b470-aa27623e17a3
+
 	column Medidas
 		dataType: int64
 		isHidden
@@ -373,5 +616,5 @@ table _Medidas
 
 	partition _Medidas = calculated
 		mode: import
-		source = ROW ( "Medidas", 0 )
-
+		source =
+				ROW ( "Medidas", 0 )

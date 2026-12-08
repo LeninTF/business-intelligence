@@ -165,7 +165,8 @@ def leer_dax(ruta: Path):
     for ln in ruta.read_text(encoding="utf-8").splitlines() + ["-- ="]:
         if SEPARADOR.match(ln):
             desc = [l[3:].strip() for l in actual if l.startswith("///")]
-            dirs = [l[4:].split() for l in actual if l.startswith("-- @")]
+            # 'nombre con espacios' entre comillas simples cuenta como una sola palabra
+            dirs = [[p.strip("'") for p in re.findall(r"'[^']*'|\S+", l[4:])] for l in actual if l.startswith("-- @")]
             i = next((k for k, l in enumerate(actual) if re.match(r"^[^\s\-/].* =\s*$", l)), None)
             if i is not None:
                 cuerpo = [l.rstrip() for l in actual[i + 1:] if l.strip()]
@@ -197,9 +198,22 @@ def tabla_calculada(b, medidas):
     for c, tipo, *flags in cols:
         orden = next((f.split("=", 1)[1] for f in flags if f.startswith("ordenar=")), None)
         out += columna(n, c, TIPOS_DAX[tipo], calculada=True, oculta="oculta" in flags, clave="clave" in flags, ordenar=orden)
+    for _, jer, *niveles in (d for d in b["dirs"] if d[0] == "jerarquia"):
+        out += jerarquia(n, jer, niveles, {c[0] for c in cols})
     out += [f"\tpartition {nombre(n)} = calculated", "\t\tmode: import", "\t\tsource ="]
     out += ["\t\t\t\t" + c for c in b["cuerpo"]]
     return out + [""]
+
+
+def jerarquia(tabla_n, jer, niveles, cols):
+    """-- @jerarquia 'Nombre' Nivel=Columna Nivel=Columna … (de arriba hacia abajo)."""
+    out = [f"\thierarchy {nombre(jer)}", f"\t\tlineageTag: {tag('hierarchy', tabla_n + '/' + jer)}", ""]
+    for nv in niveles:
+        lv, c = nv.split("=", 1)
+        assert c in cols, f"{tabla_n}: la jerarquía {jer} usa la columna {c}, que no existe"
+        out += [f"\t\tlevel {nombre(lv)}", f"\t\t\tlineageTag: {tag('level', tabla_n + '/' + jer + '/' + lv)}",
+                f"\t\t\tcolumn: {nombre(c)}", ""]
+    return out
 
 
 def medida(m):
@@ -230,7 +244,7 @@ def verificar_referencias(textos, tablas_cols, medidas):
                 problemas.append(f"{origen}: tabla {t} no existe")
         if origen == "medidas.dax":
             for c in re.findall(r"(?<![\w\]'])\[([^\]]+)\]", codigo):
-                if c not in nombres_medidas:
+                if c not in nombres_medidas and not c.startswith("@"):   # [@X] = columna local de ADDCOLUMNS
                     problemas.append(f"{origen}: [{c}] no es una medida")
     assert not problemas, "Referencias DAX inválidas:\n  " + "\n  ".join(sorted(set(problemas)))
 

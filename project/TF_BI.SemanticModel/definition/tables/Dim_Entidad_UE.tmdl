@@ -104,4 +104,3 @@ table Dim_Entidad_UE
 				    )
 				RETURN
 				    ADDCOLUMNS ( ConAtributos, "TipoEntidad", IF ( [NivelGobierno] = "R", "Gobierno Regional de Ica", "Municipalidad" ) )
-

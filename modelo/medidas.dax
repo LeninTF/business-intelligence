@@ -4,7 +4,7 @@
 --
 -- Formato de cada bloque (separados por una línea "-- ====="):
 --   /// texto              descripción (se ve al pasar el mouse en Power BI)
---   -- @carpeta X         carpeta de visualización: Base, Tiempo, Cruce, KPI o Auxiliares
+--   -- @carpeta X         carpeta de visualización: Base, Tiempo, Cruce, KPI, Visual o Auxiliares
 --   -- @formato X         cadena de formato (\S\/\ #,##0 · 0.0 % · 0)
 --   -- @oculta            medida auxiliar, oculta
 --   Nombre =              y después la expresión DAX
@@ -395,3 +395,240 @@ VAR Valor = [Cobertura Recaudación Propia]
 VAR Meta  = [Meta K8]
 RETURN
     IF ( NOT ISBLANK ( Valor ) && NOT ISBLANK ( Meta ), IF ( Valor >= Meta, 1, IF ( Valor >= Meta - 0.05, 0, -1 ) ) )
+
+
+-- ===================================== VISUAL (Iteración 4) ================================
+-- Apoyos del tablero: color y texto del semáforo, títulos y frases dinámicas.
+-- Los números de las frases usan FORMAT(…, "es-ES"): coma decimal ("62,4 %"). es-PE usa punto decimal en Windows.
+
+-- ============================================================================================
+/// Color del semáforo de K1 (avance de ejecución) para formato condicional por valor de campo: verde cumple · ámbar alerta · rojo no cumple · gris sin dato. Contraste AA sobre fondo claro.
+-- @carpeta Visual
+Color Estado K1 =
+VAR Estado = [Estado K1]
+RETURN
+    IF ( ISBLANK ( Estado ), "#5F6B7A", SWITCH ( Estado, 1, "#1B7F3B", 0, "#8A5A00", "#B42318" ) )
+
+-- ============================================================================================
+/// Texto del semáforo de K1 (avance de ejecución): "Cumple", "Alerta" o "No cumple" (el estado nunca se muestra solo con color).
+-- @carpeta Visual
+Texto Estado K1 =
+VAR Estado = [Estado K1]
+RETURN
+    IF ( ISBLANK ( Estado ), "Sin dato", SWITCH ( Estado, 1, "Cumple", 0, "Alerta", "No cumple" ) )
+
+-- ============================================================================================
+/// Color del semáforo de K2 (saldo no ejecutado) para formato condicional por valor de campo: verde cumple · ámbar alerta · rojo no cumple · gris sin dato. Contraste AA sobre fondo claro.
+-- @carpeta Visual
+Color Estado K2 =
+VAR Estado = [Estado K2]
+RETURN
+    IF ( ISBLANK ( Estado ), "#5F6B7A", SWITCH ( Estado, 1, "#1B7F3B", 0, "#8A5A00", "#B42318" ) )
+
+-- ============================================================================================
+/// Texto del semáforo de K2 (saldo no ejecutado): "Cumple", "Alerta" o "No cumple" (el estado nunca se muestra solo con color).
+-- @carpeta Visual
+Texto Estado K2 =
+VAR Estado = [Estado K2]
+RETURN
+    IF ( ISBLANK ( Estado ), "Sin dato", SWITCH ( Estado, 1, "Cumple", 0, "Alerta", "No cumple" ) )
+
+-- ============================================================================================
+/// Color del semáforo de K3 (UE con avance bajo) para formato condicional por valor de campo: verde cumple · ámbar alerta · rojo no cumple · gris sin dato. Contraste AA sobre fondo claro.
+-- @carpeta Visual
+Color Estado K3 =
+VAR Estado = [Estado K3]
+RETURN
+    IF ( ISBLANK ( Estado ), "#5F6B7A", SWITCH ( Estado, 1, "#1B7F3B", 0, "#8A5A00", "#B42318" ) )
+
+-- ============================================================================================
+/// Texto del semáforo de K3 (UE con avance bajo): "Cumple", "Alerta" o "No cumple" (el estado nunca se muestra solo con color).
+-- @carpeta Visual
+Texto Estado K3 =
+VAR Estado = [Estado K3]
+RETURN
+    IF ( ISBLANK ( Estado ), "Sin dato", SWITCH ( Estado, 1, "Cumple", 0, "Alerta", "No cumple" ) )
+
+-- ============================================================================================
+/// Color del semáforo de K4 (gasto social) para formato condicional por valor de campo: verde cumple · ámbar alerta · rojo no cumple · gris sin dato. Contraste AA sobre fondo claro.
+-- @carpeta Visual
+Color Estado K4 =
+VAR Estado = [Estado K4]
+RETURN
+    IF ( ISBLANK ( Estado ), "#5F6B7A", SWITCH ( Estado, 1, "#1B7F3B", 0, "#8A5A00", "#B42318" ) )
+
+-- ============================================================================================
+/// Texto del semáforo de K4 (gasto social): "Cumple", "Alerta" o "No cumple" (el estado nunca se muestra solo con color).
+-- @carpeta Visual
+Texto Estado K4 =
+VAR Estado = [Estado K4]
+RETURN
+    IF ( ISBLANK ( Estado ), "Sin dato", SWITCH ( Estado, 1, "Cumple", 0, "Alerta", "No cumple" ) )
+
+-- ============================================================================================
+/// Color del semáforo de K5 (concentración en el 4.º trimestre) para formato condicional por valor de campo: verde cumple · ámbar alerta · rojo no cumple · gris sin dato. Contraste AA sobre fondo claro.
+-- @carpeta Visual
+Color Estado K5 =
+VAR Estado = [Estado K5]
+RETURN
+    IF ( ISBLANK ( Estado ), "#5F6B7A", SWITCH ( Estado, 1, "#1B7F3B", 0, "#8A5A00", "#B42318" ) )
+
+-- ============================================================================================
+/// Texto del semáforo de K5 (concentración en el 4.º trimestre): "Cumple", "Alerta" o "No cumple" (el estado nunca se muestra solo con color).
+-- @carpeta Visual
+Texto Estado K5 =
+VAR Estado = [Estado K5]
+RETURN
+    -- K5 solo aplica a años cerrados: con el año del corte en el filtro el valor queda en blanco
+    IF ( ISBLANK ( Estado ) && MAX ( Dim_Calendario[Año] ) >= YEAR ( [_Fecha Corte] ), "No aplica (año en curso)",
+    IF ( ISBLANK ( Estado ), "Sin dato", SWITCH ( Estado, 1, "Cumple", 0, "Alerta", "No cumple" ) ) )
+
+-- ============================================================================================
+/// Color del semáforo de K6 (variación interanual) para formato condicional por valor de campo: verde cumple · ámbar alerta · rojo no cumple · gris sin dato. Contraste AA sobre fondo claro.
+-- @carpeta Visual
+Color Estado K6 =
+VAR Estado = [Estado K6]
+RETURN
+    IF ( ISBLANK ( Estado ), "#5F6B7A", SWITCH ( Estado, 1, "#1B7F3B", 0, "#8A5A00", "#B42318" ) )
+
+-- ============================================================================================
+/// Texto del semáforo de K6 (variación interanual): "Cumple", "Alerta" o "No cumple" (el estado nunca se muestra solo con color).
+-- @carpeta Visual
+Texto Estado K6 =
+VAR Estado = [Estado K6]
+RETURN
+    IF ( ISBLANK ( Estado ), "Sin dato", SWITCH ( Estado, 1, "Cumple", 0, "Alerta", "No cumple" ) )
+
+-- ============================================================================================
+/// Color del semáforo de K7 (ejecución de proyectos) para formato condicional por valor de campo: verde cumple · ámbar alerta · rojo no cumple · gris sin dato. Contraste AA sobre fondo claro.
+-- @carpeta Visual
+Color Estado K7 =
+VAR Estado = [Estado K7]
+RETURN
+    IF ( ISBLANK ( Estado ), "#5F6B7A", SWITCH ( Estado, 1, "#1B7F3B", 0, "#8A5A00", "#B42318" ) )
+
+-- ============================================================================================
+/// Texto del semáforo de K7 (ejecución de proyectos): "Cumple", "Alerta" o "No cumple" (el estado nunca se muestra solo con color).
+-- @carpeta Visual
+Texto Estado K7 =
+VAR Estado = [Estado K7]
+RETURN
+    IF ( ISBLANK ( Estado ), "Sin dato", SWITCH ( Estado, 1, "Cumple", 0, "Alerta", "No cumple" ) )
+
+-- ============================================================================================
+/// Color del semáforo de K8 (cobertura de recaudación propia) para formato condicional por valor de campo: verde cumple · ámbar alerta · rojo no cumple · gris sin dato. Contraste AA sobre fondo claro.
+-- @carpeta Visual
+Color Estado K8 =
+VAR Estado = [Estado K8]
+RETURN
+    IF ( ISBLANK ( Estado ), "#5F6B7A", SWITCH ( Estado, 1, "#1B7F3B", 0, "#8A5A00", "#B42318" ) )
+
+-- ============================================================================================
+/// Texto del semáforo de K8 (cobertura de recaudación propia): "Cumple", "Alerta" o "No cumple" (el estado nunca se muestra solo con color).
+-- @carpeta Visual
+Texto Estado K8 =
+VAR Estado = [Estado K8]
+RETURN
+    IF ( ISBLANK ( Estado ), "Sin dato", SWITCH ( Estado, 1, "Cumple", 0, "Alerta", "No cumple" ) )
+
+-- ============================================================================================
+/// Periodo filtrado para los títulos: "Año 2026 (ene–set)", "2021–2026" o la lista de años. No cuenta años posteriores al corte.
+-- @carpeta Visual
+Título Periodo =
+VAR AnioCorte = YEAR ( [_Fecha Corte] )
+VAR Anios     = FILTER ( VALUES ( Dim_Calendario[Año] ), Dim_Calendario[Año] <= AnioCorte )
+VAR Primero   = MINX ( Anios, Dim_Calendario[Año] )
+VAR Ultimo    = MAXX ( Anios, Dim_Calendario[Año] )
+VAR N         = COUNTROWS ( Anios )
+RETURN
+    SWITCH (
+        TRUE (),
+        N = 0, "Sin datos en el periodo",
+        N = 1, "Año " & CALCULATE ( MAX ( Dim_Calendario[Año Rótulo] ), Dim_Calendario[Año] = Ultimo ),
+        N = Ultimo - Primero + 1, Primero & "–" & Ultimo,
+        CONCATENATEX ( Anios, Dim_Calendario[Año], ", ", Dim_Calendario[Año], ASC )
+    )
+
+-- ============================================================================================
+/// Frase de la página 1 (K1 y K6): avance frente a la meta del mes y variación frente al mismo periodo del año anterior.
+-- @carpeta Visual
+Hallazgo Pág 1 =
+VAR Fin     = MIN ( MAX ( Dim_Calendario[Fecha] ), EOMONTH ( [_Fecha Corte], 0 ) )
+VAR Mes     = MONTH ( Fin )
+VAR MesTxt  = SWITCH ( Mes, 1, "enero", 2, "febrero", 3, "marzo", 4, "abril", 5, "mayo", 6, "junio", 7, "julio",
+                            8, "agosto", 9, "setiembre", 10, "octubre", 11, "noviembre", "diciembre" )
+VAR UnAnio  = HASONEVALUE ( Dim_Calendario[Año] )
+VAR Avance  = [% Avance Ejecución]
+VAR Meta    = [Meta K1]
+VAR Dif     = Avance - Meta
+VAR YoY     = [Variación Interanual % (YoY)]
+VAR Inicio  =
+    IF ( UnAnio, IF ( Mes = 12, "Al cierre de " & YEAR ( Fin ), "A " & MesTxt & " de " & YEAR ( Fin ) ), "En " & [Título Periodo] )
+RETURN
+    IF (
+        NOT ISBLANK ( Avance ),
+        Inicio & " el avance es " & FORMAT ( Avance, "0.0 %", "es-ES" ) & ", "
+            & FORMAT ( ABS ( Dif ) * 100, "0.0", "es-ES" ) & " pp " & IF ( Dif >= 0, "por encima", "por debajo" )
+            & IF ( UnAnio && Mes < 12, " de la meta del mes (", " de la meta (" ) & FORMAT ( Meta, "0.0 %", "es-ES" ) & ")."
+            & IF ( NOT ISBLANK ( YoY ),
+                   " El devengado acumulado " & IF ( YoY >= 0, "sube ", "baja " ) & FORMAT ( ABS ( YoY ), "0.0 %", "es-ES" )
+                       & " frente al mismo periodo de " & ( YEAR ( Fin ) - 1 ) & "." )
+    )
+
+-- ============================================================================================
+/// Frase de la página 2 (P1, K3): cuántas UE están bajo 70 % de avance, cuál tiene el menor avance y el saldo sin ejecutar.
+-- @carpeta Visual
+Hallazgo Pág 2 =
+VAR UEs     = FILTER (
+                  ADDCOLUMNS ( VALUES ( Dim_Entidad_UE[SEC_EJEC] ), "@Avance", [% Avance Ejecución], "@PIM", [PIM Vigente] ),
+                  [@PIM] > 0 && NOT ISBLANK ( [@Avance] )
+              )
+VAR Total   = COUNTROWS ( UEs )
+VAR Bajas   = COUNTROWS ( FILTER ( UEs, [@Avance] < 0.70 ) )
+VAR Peor    = TOPN ( 1, UEs, [@Avance], ASC )
+VAR SecPeor = MAXX ( Peor, Dim_Entidad_UE[SEC_EJEC] )
+VAR AvPeor  = MINX ( Peor, [@Avance] )
+VAR NomPeor = CALCULATE ( MAX ( Dim_Entidad_UE[UE_Nombre] ), Dim_Entidad_UE[SEC_EJEC] = SecPeor )
+VAR Saldo   = [Saldo Presupuestal]
+RETURN
+    IF (
+        Total > 0,
+        Bajas & " de " & Total & " UE tienen un avance menor a 70 %. El menor avance es de " & NomPeor
+            & " (" & FORMAT ( AvPeor, "0.0 %", "es-ES" ) & ")."
+            & IF ( NOT ISBLANK ( Saldo ), " Saldo sin ejecutar: S/ " & FORMAT ( Saldo / 1000000, "#,##0.0", "es-ES" ) & " millones." )
+    )
+
+-- ============================================================================================
+/// Frase de la página 3 (P5, K8, K5): peso de las transferencias, cobertura de la recaudación propia y concentración en el 4.º trimestre.
+-- @carpeta Visual
+Hallazgo Pág 3 =
+VAR Dev    = [Devengado Total]
+VAR Transf = CALCULATE ( [Devengado Total], Dim_FuenteRubro[EsTransferencia] = TRUE () )
+VAR Cob    = [Cobertura Recaudación Propia]
+VAR T4     = [% Devengado T4]
+RETURN
+    IF (
+        NOT ISBLANK ( Dev ),
+        "Las transferencias (FONCOMUN, FONCOR y canon) financian el " & FORMAT ( DIVIDE ( Transf, Dev ), "0.0 %", "es-ES" ) & " del devengado."
+            & IF ( NOT ISBLANK ( Cob ),
+                   " La recaudación propia cubre el " & FORMAT ( Cob, "0.0 %", "es-ES" ) & " del gasto de esos rubros (meta "
+                       & FORMAT ( [Meta K8], "0.0 %", "es-ES" ) & ": " & [Texto Estado K8] & ")." )
+            & IF ( NOT ISBLANK ( T4 ),
+                   " En los años cerrados, el 4.º trimestre concentra el " & FORMAT ( T4, "0.0 %", "es-ES" ) & " del gasto anual." )
+    )
+
+-- ============================================================================================
+/// Frase de la página 4 (K4, K7): participación del gasto social y ejecución de los proyectos de inversión frente a sus metas.
+-- @carpeta Visual
+Hallazgo Pág 4 =
+VAR Social = [% Gasto Social]
+VAR Proy   = [% Ejecución Proyectos de Inversión]
+RETURN
+    IF (
+        NOT ISBLANK ( Social ),
+        "El gasto social es el " & FORMAT ( Social, "0.0 %", "es-ES" ) & " del devengado (meta "
+            & FORMAT ( [Meta K4], "0.0 %", "es-ES" ) & ": " & [Texto Estado K4] & ")."
+            & IF ( NOT ISBLANK ( Proy ),
+                   " Los proyectos de inversión ejecutan el " & FORMAT ( Proy, "0.0 %", "es-ES" ) & " de su PIM (meta "
+                       & FORMAT ( [Meta K7], "0.0 %", "es-ES" ) & ": " & [Texto Estado K7] & ")." )
+    )

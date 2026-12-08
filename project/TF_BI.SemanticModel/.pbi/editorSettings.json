@@ -3,5 +3,6 @@
   "autodetectRelationships": true,
   "parallelQueryLoading": true,
   "relationshipImportEnabled": true,
-  "shouldNotifyUserOfNameConflictResolution": true
+  "shouldNotifyUserOfNameConflictResolution": true,
+  "typeDetectionEnabled": false
 }
