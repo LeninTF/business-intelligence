@@ -5,7 +5,6 @@
   "displayOption": "FitToPage",
   "height": 720,
   "width": 1280,
-  "visibility": "HiddenInViewMode",
   "filterConfig": {
     "filters": [
       {
@@ -28,7 +27,6 @@
   "pageBinding": {
     "name": "Pod",
     "type": "Drillthrough",
-    "acceptsFilterContext": "Default",
     "parameters": [
       {
         "name": "Param_Filtera6296d97d7300a11e40b151a",
@@ -45,5 +43,6 @@
         }
       }
     ]
-  }
+  },
+  "visibility": "HiddenInViewMode"
 }

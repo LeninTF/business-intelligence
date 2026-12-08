@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "matriz_ue",
   "position": {
     "x": 16,
@@ -28,6 +28,7 @@
               },
               "queryRef": "Dim_Entidad_UE.UE_Nombre",
               "nativeQueryRef": "UE_Nombre",
+              "active": true,
               "displayName": "Unidad ejecutora"
             }
           ]
@@ -127,8 +128,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

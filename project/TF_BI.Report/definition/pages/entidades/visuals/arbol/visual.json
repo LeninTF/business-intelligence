@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "arbol",
   "position": {
-    "x": 16,
-    "y": 472,
+    "x": 16.3265306122449,
+    "y": 471.83673469387753,
     "z": 12000,
-    "height": 232,
-    "width": 1248,
+    "height": 229.38775510204081,
+    "width": 1247.3469387755101,
     "tabOrder": 11000
   },
   "visual": {
@@ -34,6 +34,21 @@
         },
         "ExplainBy": {
           "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_ClasificadorFuncional"
+                    }
+                  },
+                  "Property": "FUNCION_NOMBRE"
+                }
+              },
+              "queryRef": "Dim_ClasificadorFuncional.FUNCION_NOMBRE",
+              "nativeQueryRef": "FUNCION_NOMBRE",
+              "displayName": "Función"
+            },
             {
               "field": {
                 "Column": {
@@ -78,9 +93,24 @@
               "queryRef": "Dim_Entidad_UE.UE_Nombre",
               "nativeQueryRef": "UE_Nombre",
               "displayName": "Unidad ejecutora"
-            },
-            {
-              "field": {
+            }
+          ]
+        }
+      }
+    },
+    "expansionStates": [
+      {
+        "roles": [
+          "ExplainBy"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "Dim_ClasificadorFuncional.FUNCION_NOMBRE"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
@@ -89,14 +119,169 @@
                   },
                   "Property": "FUNCION_NOMBRE"
                 }
-              },
-              "queryRef": "Dim_ClasificadorFuncional.FUNCION_NOMBRE",
-              "nativeQueryRef": "FUNCION_NOMBRE",
-              "displayName": "Función"
-            }
-          ]
+              }
+            ]
+          },
+          {
+            "queryRefs": [
+              "Dim_Entidad_UE.NivelGobierno_Nombre"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Entidad_UE"
+                    }
+                  },
+                  "Property": "NivelGobierno_Nombre"
+                }
+              }
+            ]
+          },
+          {
+            "queryRefs": [
+              "Dim_Ubigeo.Provincia"
+            ],
+            "isCollapsed": true
+          },
+          {
+            "queryRefs": [
+              "Dim_Entidad_UE.UE_Nombre"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Entidad_UE"
+                    }
+                  },
+                  "Property": "UE_Nombre"
+                }
+              }
+            ]
+          }
+        ],
+        "root": {
+          "isToggled": true
         }
       }
+    ],
+    "objects": {
+      "tree": [
+        {
+          "properties": {
+            "effectiveBarsPerLevel": {
+              "expr": {
+                "Literal": {
+                  "Value": "3L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "insights": [
+        {
+          "properties": {
+            "isAINode": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Dim_Entidad_UE"
+                          }
+                        },
+                        "Property": "UE_Nombre"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'MANCOMUNIDAD MUNICIPAL DE LAS CABEZADAS DEL SUR DE LUCANAS - AYACUCHO - MANSURLA'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "isAINode": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Dim_Entidad_UE"
+                          }
+                        },
+                        "Property": "UE_Nombre"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'MANCOMUNIDAD MUNICIPAL DE LAS CABEZADAS DEL SUR DE LUCANAS - AYACUCHO - MANSURLA'"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Dim_ClasificadorFuncional"
+                          }
+                        },
+                        "Property": "FUNCION_NOMBRE"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'PLANEAMIENTO, GESTION Y RESERVA DE CONTINGENCIA'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "general": [

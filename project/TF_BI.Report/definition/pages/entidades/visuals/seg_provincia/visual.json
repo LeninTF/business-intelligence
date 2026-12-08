@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "seg_provincia",
   "position": {
     "x": 644,
@@ -27,16 +27,12 @@
                 }
               },
               "queryRef": "Dim_Ubigeo.Provincia",
-              "nativeQueryRef": "Provincia"
+              "nativeQueryRef": "Provincia",
+              "active": true
             }
           ]
         }
       }
-    },
-    "syncGroup": {
-      "groupName": "sync_provincia",
-      "fieldChanges": true,
-      "filterChanges": true
     },
     "objects": {
       "data": [
@@ -67,6 +63,53 @@
                 "Literal": {
                   "Value": "'Provincia'"
                 }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "filter": {
+              "filter": {
+                "Version": 2,
+                "From": [
+                  {
+                    "Name": "d",
+                    "Entity": "Dim_Ubigeo",
+                    "Type": 0
+                  }
+                ],
+                "Where": [
+                  {
+                    "Condition": {
+                      "In": {
+                        "Expressions": [
+                          {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "d"
+                                }
+                              },
+                              "Property": "Provincia"
+                            }
+                          }
+                        ],
+                        "Values": [
+                          [
+                            {
+                              "Literal": {
+                                "Value": "'ICA'"
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    }
+                  }
+                ]
               }
             }
           }
@@ -121,6 +164,11 @@
           }
         }
       ]
+    },
+    "syncGroup": {
+      "groupName": "sync_provincia",
+      "fieldChanges": true,
+      "filterChanges": true
     }
   }
 }

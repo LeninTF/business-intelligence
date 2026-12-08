@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "seg_anio",
   "position": {
     "x": 16,
@@ -27,16 +27,12 @@
                 }
               },
               "queryRef": "Dim_Calendario.Año",
-              "nativeQueryRef": "Año"
+              "nativeQueryRef": "Año",
+              "active": true
             }
           ]
         }
       }
-    },
-    "syncGroup": {
-      "groupName": "sync_anio",
-      "fieldChanges": true,
-      "filterChanges": true
     },
     "objects": {
       "data": [
@@ -105,7 +101,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "2026L"
+                                "Value": "2024L"
                               }
                             }
                           ]
@@ -168,6 +164,11 @@
           }
         }
       ]
+    },
+    "syncGroup": {
+      "groupName": "sync_anio",
+      "fieldChanges": true,
+      "filterChanges": true
     }
   }
 }
