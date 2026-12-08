@@ -1,0 +1,144 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "qa_pii",
+  "position": {
+    "x": 16,
+    "y": 384,
+    "z": 5000,
+    "height": 320,
+    "width": 800,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "qa_PII"
+                    }
+                  },
+                  "Property": "Fuente"
+                }
+              },
+              "queryRef": "qa_PII.Fuente",
+              "nativeQueryRef": "Fuente"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "qa_PII"
+                    }
+                  },
+                  "Property": "Archivo"
+                }
+              },
+              "queryRef": "qa_PII.Archivo",
+              "nativeQueryRef": "Archivo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "qa_PII"
+                    }
+                  },
+                  "Property": "Columna"
+                }
+              },
+              "queryRef": "qa_PII.Columna",
+              "nativeQueryRef": "Columna"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "qa_PII"
+                    }
+                  },
+                  "Property": "ValoresConArroba"
+                }
+              },
+              "queryRef": "qa_PII.ValoresConArroba",
+              "nativeQueryRef": "ValoresConArroba",
+              "displayName": "Valores con @"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "qa_PII"
+                    }
+                  },
+                  "Property": "ValoresTipoDNI"
+                }
+              },
+              "queryRef": "qa_PII.ValoresTipoDNI",
+              "nativeQueryRef": "ValoresTipoDNI",
+              "displayName": "Valores tipo DNI"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "qa_PII"
+                    }
+                  },
+                  "Property": "Hallazgo"
+                }
+              },
+              "queryRef": "qa_PII.Hallazgo",
+              "nativeQueryRef": "Hallazgo"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tabla con la revisión de columnas y valores que podrían ser datos personales; no se encontraron correos ni DNI'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Verificación de datos personales (Ley 29733)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

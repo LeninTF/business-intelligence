@@ -1,0 +1,181 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "funcion",
+  "position": {
+    "x": 432,
+    "y": 200,
+    "z": 11000,
+    "height": 252,
+    "width": 552,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_ClasificadorFuncional"
+                        }
+                      },
+                      "Hierarchy": "Jerarquía Funcional"
+                    }
+                  },
+                  "Level": "Función"
+                }
+              },
+              "queryRef": "Dim_ClasificadorFuncional.Jerarquía Funcional.Función",
+              "nativeQueryRef": "Función",
+              "active": true
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_ClasificadorFuncional"
+                        }
+                      },
+                      "Hierarchy": "Jerarquía Funcional"
+                    }
+                  },
+                  "Level": "División"
+                }
+              },
+              "queryRef": "Dim_ClasificadorFuncional.Jerarquía Funcional.División",
+              "nativeQueryRef": "División"
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_ClasificadorFuncional"
+                        }
+                      },
+                      "Hierarchy": "Jerarquía Funcional"
+                    }
+                  },
+                  "Level": "Grupo"
+                }
+              },
+              "queryRef": "Dim_ClasificadorFuncional.Jerarquía Funcional.Grupo",
+              "nativeQueryRef": "Grupo"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Devengado Total"
+                }
+              },
+              "queryRef": "_Medidas.Devengado Total",
+              "nativeQueryRef": "Devengado Total",
+              "displayName": "Devengado"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas"
+                  }
+                },
+                "Property": "Devengado Total"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "objects": {
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Barras con el devengado por función de mayor a menor; se puede bajar a división y grupo funcional'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Devengado por función (S/) · bajar a división y grupo'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

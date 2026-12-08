@@ -1,0 +1,153 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "barras_provincia",
+  "position": {
+    "x": 760,
+    "y": 200,
+    "z": 11000,
+    "height": 264,
+    "width": 504,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Ubigeo"
+                        }
+                      },
+                      "Hierarchy": "Jerarquía Ubigeo"
+                    }
+                  },
+                  "Level": "Departamento"
+                }
+              },
+              "queryRef": "Dim_Ubigeo.Jerarquía Ubigeo.Departamento",
+              "nativeQueryRef": "Departamento"
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Ubigeo"
+                        }
+                      },
+                      "Hierarchy": "Jerarquía Ubigeo"
+                    }
+                  },
+                  "Level": "Provincia"
+                }
+              },
+              "queryRef": "Dim_Ubigeo.Jerarquía Ubigeo.Provincia",
+              "nativeQueryRef": "Provincia",
+              "active": true
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Ubigeo"
+                        }
+                      },
+                      "Hierarchy": "Jerarquía Ubigeo"
+                    }
+                  },
+                  "Level": "Distrito"
+                }
+              },
+              "queryRef": "Dim_Ubigeo.Jerarquía Ubigeo.Distrito",
+              "nativeQueryRef": "Distrito"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% Avance Ejecución"
+                }
+              },
+              "queryRef": "_Medidas.% Avance Ejecución",
+              "nativeQueryRef": "% Avance Ejecución",
+              "displayName": "Avance"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas"
+                  }
+                },
+                "Property": "% Avance Ejecución"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Barras horizontales con el avance de ejecución por provincia; se puede bajar a distrito o subir a departamento'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Avance de ejecución por provincia (%)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

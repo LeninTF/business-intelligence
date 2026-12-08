@@ -501,6 +501,78 @@ table _Medidas
 		displayFolder: Visual
 		lineageTag: 71f24288-eeff-510c-b410-ca37330ae78a
 
+	/// Título de la tarjeta K1: estado en texto y meta, p. ej. "Alerta · meta ≥ 65,0 %". Se colorea con [Color Estado K1].
+	measure 'Rótulo Estado K1' =
+			VAR Meta = [Meta K1]
+			RETURN
+			    [Texto Estado K1] & IF ( NOT ISBLANK ( Meta ), " · meta ≥ " & FORMAT ( Meta, "0.0 %", "es-ES" ) )
+		displayFolder: Visual
+		lineageTag: 2eba2f31-cfed-56e4-be3e-69e315e01b2b
+
+	/// Título de la tarjeta K2: estado en texto y meta, p. ej. "Alerta · meta ≤ 65,0 %". Se colorea con [Color Estado K2].
+	measure 'Rótulo Estado K2' =
+			VAR Meta = [Meta K2]
+			RETURN
+			    [Texto Estado K2] & IF ( NOT ISBLANK ( Meta ), " · meta ≤ " & FORMAT ( Meta, "0.0 %", "es-ES" ) )
+		displayFolder: Visual
+		lineageTag: 778b14f8-d7b2-5635-bef5-135f156c290d
+
+	/// Título de la tarjeta K3: estado en texto y meta, p. ej. "Alerta · meta ≤ 65,0 %". Se colorea con [Color Estado K3].
+	measure 'Rótulo Estado K3' =
+			VAR Meta = [Meta K3]
+			RETURN
+			    [Texto Estado K3] & IF ( NOT ISBLANK ( Meta ), " · meta ≤ " & FORMAT ( Meta, "0.0 %", "es-ES" ) )
+		displayFolder: Visual
+		lineageTag: 03c75d96-f2a6-548b-bcd9-cd78349b6f67
+
+	/// Título de la tarjeta K4: estado en texto y meta, p. ej. "Alerta · meta ≥ 65,0 %". Se colorea con [Color Estado K4].
+	measure 'Rótulo Estado K4' =
+			VAR Meta = [Meta K4]
+			RETURN
+			    [Texto Estado K4] & IF ( NOT ISBLANK ( Meta ), " · meta ≥ " & FORMAT ( Meta, "0.0 %", "es-ES" ) )
+		displayFolder: Visual
+		lineageTag: d772e6ab-2239-555b-9cbd-3f6d0dc9ab02
+
+	/// Título de la tarjeta K5: estado en texto y meta, p. ej. "Alerta · meta ≤ 65,0 %". Se colorea con [Color Estado K5].
+	measure 'Rótulo Estado K5' =
+			VAR Texto = [Texto Estado K5]
+			VAR Meta  = [Meta K5]
+			RETURN
+			    IF ( Texto = "No aplica (año en curso)", Texto, Texto & " · meta ≤ " & FORMAT ( Meta, "0.0 %", "es-ES" ) )
+		displayFolder: Visual
+		lineageTag: ef7de7fe-6c58-5db6-afa5-7c790c600423
+
+	/// Título de la tarjeta K6: estado en texto y meta, p. ej. "Alerta · meta ≥ 65,0 %". Se colorea con [Color Estado K6].
+	measure 'Rótulo Estado K6' =
+			VAR Meta = [Meta K6]
+			RETURN
+			    [Texto Estado K6] & IF ( NOT ISBLANK ( Meta ), " · meta ≥ " & IF ( Meta >= 0, "+", "" ) & FORMAT ( Meta, "0.0 %", "es-ES" ) )
+		displayFolder: Visual
+		lineageTag: 6a8cae00-c38b-5c77-bd8b-20b5fe92f667
+
+	/// Título de la tarjeta K7: estado en texto y meta, p. ej. "Alerta · meta ≥ 65,0 %". Se colorea con [Color Estado K7].
+	measure 'Rótulo Estado K7' =
+			VAR Meta = [Meta K7]
+			RETURN
+			    [Texto Estado K7] & IF ( NOT ISBLANK ( Meta ), " · meta ≥ " & FORMAT ( Meta, "0.0 %", "es-ES" ) )
+		displayFolder: Visual
+		lineageTag: ab9ae612-02a8-5e01-a1cb-a3181660fe3b
+
+	/// Título de la tarjeta K8: estado en texto y meta, p. ej. "Alerta · meta ≥ 65,0 %". Se colorea con [Color Estado K8].
+	measure 'Rótulo Estado K8' =
+			VAR Meta = [Meta K8]
+			RETURN
+			    [Texto Estado K8] & IF ( NOT ISBLANK ( Meta ), " · meta ≥ " & FORMAT ( Meta, "0.0 %", "es-ES" ) )
+		displayFolder: Visual
+		lineageTag: 890c6a10-eb00-553a-a06b-7ea642d4bd01
+
+	/// Parte del devengado financiada con transferencias (FONCOMUN, FONCOR y canon; columna EsTransferencia, D5). Pregunta P5.
+	measure '% Transferencias' =
+			DIVIDE ( CALCULATE ( [Devengado Total], Dim_FuenteRubro[EsTransferencia] = TRUE () ), [Devengado Total] )
+		formatString: 0.0 %
+		displayFolder: Visual
+		lineageTag: 1ea4e64e-6a5d-5091-8851-d8c8060dc7cb
+
 	/// Periodo filtrado para los títulos: "Año 2026 (ene–set)", "2021–2026" o la lista de años. No cuenta años posteriores al corte.
 	measure 'Título Periodo' =
 			VAR AnioCorte = YEAR ( [_Fecha Corte] )
@@ -571,13 +643,12 @@ table _Medidas
 	/// Frase de la página 3 (P5, K8, K5): peso de las transferencias, cobertura de la recaudación propia y concentración en el 4.º trimestre.
 	measure 'Hallazgo Pág 3' =
 			VAR Dev    = [Devengado Total]
-			VAR Transf = CALCULATE ( [Devengado Total], Dim_FuenteRubro[EsTransferencia] = TRUE () )
 			VAR Cob    = [Cobertura Recaudación Propia]
 			VAR T4     = [% Devengado T4]
 			RETURN
 			    IF (
 			        NOT ISBLANK ( Dev ),
-			        "Las transferencias (FONCOMUN, FONCOR y canon) financian el " & FORMAT ( DIVIDE ( Transf, Dev ), "0.0 %", "es-ES" ) & " del devengado."
+			        "Las transferencias (FONCOMUN, FONCOR y canon) financian el " & FORMAT ( [% Transferencias], "0.0 %", "es-ES" ) & " del devengado."
 			            & IF ( NOT ISBLANK ( Cob ),
 			                   " La recaudación propia cubre el " & FORMAT ( Cob, "0.0 %", "es-ES" ) & " del gasto de esos rubros (meta "
 			                       & FORMAT ( [Meta K8], "0.0 %", "es-ES" ) & ": " & [Texto Estado K8] & ")." )

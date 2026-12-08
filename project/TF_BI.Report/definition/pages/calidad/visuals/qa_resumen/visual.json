@@ -1,0 +1,142 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "qa_resumen",
+  "position": {
+    "x": 16,
+    "y": 64,
+    "z": 4000,
+    "height": 304,
+    "width": 800,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "qa_Calidad_Resumen"
+                    }
+                  },
+                  "Property": "Fuente"
+                }
+              },
+              "queryRef": "qa_Calidad_Resumen.Fuente",
+              "nativeQueryRef": "Fuente"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "qa_Calidad_Resumen"
+                    }
+                  },
+                  "Property": "Registros iniciales"
+                }
+              },
+              "queryRef": "qa_Calidad_Resumen.Registros iniciales",
+              "nativeQueryRef": "Registros iniciales"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "qa_Calidad_Resumen"
+                    }
+                  },
+                  "Property": "Registros eliminados"
+                }
+              },
+              "queryRef": "qa_Calidad_Resumen.Registros eliminados",
+              "nativeQueryRef": "Registros eliminados"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "qa_Calidad_Resumen"
+                    }
+                  },
+                  "Property": "Motivo técnico"
+                }
+              },
+              "queryRef": "qa_Calidad_Resumen.Motivo técnico",
+              "nativeQueryRef": "Motivo técnico"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "qa_Calidad_Resumen"
+                    }
+                  },
+                  "Property": "Ajustes estructurales (unpivot, agregación, marco anual)"
+                }
+              },
+              "queryRef": "qa_Calidad_Resumen.Ajustes estructurales (unpivot, agregación, marco anual)",
+              "nativeQueryRef": "Ajustes estructurales (unpivot, agregación, marco anual)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "qa_Calidad_Resumen"
+                    }
+                  },
+                  "Property": "Registros finales"
+                }
+              },
+              "queryRef": "qa_Calidad_Resumen.Registros finales",
+              "nativeQueryRef": "Registros finales"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tabla con los registros iniciales, eliminados y finales de cada fuente y el motivo de cada ajuste'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cuadro de calidad: registros por fuente'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

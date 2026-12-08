@@ -1,0 +1,478 @@
+# =============================================================================================
+# Tablero TF Inteligencia de Negocios · Región Ica 2021–2026 (Iteración 4)
+# Fuente legible del informe. La escribe en project/TF_BI.Report/ el comando
+#     python scripts/fase3/generar_informe.py        (con Power BI Desktop CERRADO)
+# Lo que se edite a mano en Desktop se pierde al regenerar si no se copia aquí.
+#
+# Cómo se escriben los campos:
+#   "[Medida]"                       medida de la tabla _Medidas
+#   "Tabla[Columna]"                 columna
+#   "Tabla[Jerarquía].Nivel"         nivel de una jerarquía (el nivel con * es el que se ve al abrir)
+#   "min(Tabla[Columna])"            columna con agregación: suma, min, max
+#   {campo: …, nombre: "Texto"}      mismo campo con otro nombre visible
+# Posición: [x, y, ancho, alto] en píxeles sobre el lienzo de 1280 × 720.
+# Orden de tabulación = orden de los visuales en esta lista (los comunes primero).
+# "responde" alimenta la trazabilidad de docs/guia_tablero.md.
+# =============================================================================================
+
+lienzo: {ancho: 1280, alto: 720, margen: 16, espacio: 8}
+
+# Cuadrícula fija (se define una sola vez): todas las páginas usan estas franjas
+franjas:
+  cabecera:      {y: 0,   alto: 56}    # fondo, título, periodo y corte
+  segmentadores: {y: 64,  alto: 80}    # páginas 1 a 5 (80 = encabezado 28 + selector 32 + relleno 8/8)
+  hallazgo:      {y: 152, alto: 40}    # frase dinámica de la página
+  cuerpo:        {y: 200, alto: 504}   # hasta y = 704 (margen inferior de 16)
+
+tema: informe/tema.json
+
+# ---------------------------------------------------------------------------- bloques comunes
+comunes:
+  cabecera:
+    - id: fondo_cabecera
+      tipo: shape
+      fondo: true                       # forma de fondo: puede quedar debajo de otros visuales
+      pos: [0, 0, 1280, 56]
+      color: "#1F3A5F"
+      alt: "Franja de encabezado"
+    - id: periodo
+      tipo: cardVisual
+      pos: [552, 4, 352, 48]
+      campos: {Data: ["[Título Periodo]"]}
+      estilo: cabecera
+      etiqueta: "Periodo filtrado"
+      alt: "Periodo que muestran los visuales de la página según el filtro de Año"
+    - id: corte
+      tipo: cardVisual
+      pos: [912, 4, 352, 48]
+      campos: {Data: ["[_Fecha Corte]"]}
+      estilo: cabecera
+      formato_valor: "yyyy-mm"
+      etiqueta: "Corte de datos (último mes cerrado)"
+      alt: "Fecha de corte de los datos: setiembre de 2026"
+
+  segmentadores:                         # misma posición y grupo de sincronización en las páginas 1 a 5
+    - id: seg_anio
+      tipo: slicer
+      pos: [16, 64, 306, 80]
+      campos: {Values: ["Dim_Calendario[Año]"]}
+      encabezado: "Año"
+      sincronizar: sync_anio
+      seleccion: [2026]                 # estado inicial
+      alt: "Segmentador de año; al abrir está seleccionado 2026 (enero a setiembre)"
+    - id: seg_nivel
+      tipo: slicer
+      pos: [330, 64, 306, 80]
+      campos: {Values: ["Dim_Entidad_UE[NivelGobierno_Nombre]"]}
+      encabezado: "Nivel de gobierno"
+      sincronizar: sync_nivel
+      alt: "Segmentador de nivel de gobierno: regional o local"
+    - id: seg_provincia
+      tipo: slicer
+      pos: [644, 64, 306, 80]
+      campos: {Values: ["Dim_Ubigeo[Provincia]"]}
+      encabezado: "Provincia"
+      sincronizar: sync_provincia
+      alt: "Segmentador de provincia de la sede de la unidad ejecutora"
+    - id: seg_grupo
+      tipo: slicer
+      pos: [958, 64, 306, 80]
+      campos: {Values: ["Dim_FuenteRubro[GrupoRecurso]"]}
+      encabezado: "Grupo de recurso"
+      sincronizar: sync_grupo
+      alt: "Segmentador de grupo de recurso (fuente y rubro)"
+
+# ---------------------------------------------------------------------------- páginas
+paginas:
+
+  # =========================================================================== 1
+  - id: resumen
+    nombre: "1. Resumen ejecutivo"
+    titulo: "Resumen ejecutivo · Balanced Scorecard"
+    comunes: [cabecera, segmentadores]
+    sin_filtro_de_anio: [avance_anual]          # el gráfico por año ignora el segmentador de Año
+    visuales:
+      - id: hallazgo1
+        tipo: cardVisual
+        pos: [16, 152, 1248, 40]
+        campos: {Data: ["[Hallazgo Pág 1]"]}
+        estilo: hallazgo
+        alt: "Frase con el avance de ejecución frente a la meta del mes y la variación interanual"
+        responde: [K1, K6, P6]
+
+      # Tarjetas BSC: valor, título = estado en texto + meta (color del semáforo), etiqueta = nombre del KPI
+      - {id: k1, tipo: cardVisual, pos: [16, 200, 149, 120],   kpi: 1, campos: {Data: ["[% Avance Ejecución]"]},                 etiqueta: "K1 · Avance de ejecución",       responde: [K1, P6], alt: "K1, avance de ejecución frente a su meta del mes"}
+      - {id: k2, tipo: cardVisual, pos: [173, 200, 149, 120],  kpi: 2, campos: {Data: ["[% Saldo No Ejecutado]"]},              etiqueta: "K2 · Saldo no ejecutado",         responde: [K2],     alt: "K2, saldo no ejecutado sobre el PIM frente a su meta"}
+      - {id: k3, tipo: cardVisual, pos: [330, 200, 149, 120],  kpi: 3, campos: {Data: ["[% UE con Avance Bajo]"]},              etiqueta: "K3 · UE con avance < 70 %",       responde: [K3],     alt: "K3, porcentaje de unidades ejecutoras con avance menor a 70 por ciento"}
+      - {id: k4, tipo: cardVisual, pos: [487, 200, 149, 120],  kpi: 4, campos: {Data: ["[% Gasto Social]"]},                    etiqueta: "K4 · Gasto social",               responde: [K4],     alt: "K4, participación del gasto social frente a la meta de 45 por ciento"}
+      - {id: k5, tipo: cardVisual, pos: [644, 200, 149, 120],  kpi: 5, campos: {Data: ["[% Devengado T4]"]},                    etiqueta: "K5 · Gasto en el 4.º trimestre",  responde: [K5, P2], alt: "K5, concentración del gasto en el cuarto trimestre; no aplica al año en curso"}
+      - {id: k6, tipo: cardVisual, pos: [801, 200, 149, 120],  kpi: 6, campos: {Data: ["[Variación Interanual % (YoY)]"]},      etiqueta: "K6 · Variación interanual",       responde: [K6, P6], alt: "K6, variación del devengado acumulado frente al mismo periodo del año anterior"}
+      - {id: k7, tipo: cardVisual, pos: [958, 200, 149, 120],  kpi: 7, campos: {Data: ["[% Ejecución Proyectos de Inversión]"]}, etiqueta: "K7 · Ejecución de proyectos",     responde: [K7],     alt: "K7, ejecución de los proyectos de inversión frente a la meta de 80 por ciento"}
+      - {id: k8, tipo: cardVisual, pos: [1115, 200, 149, 120], kpi: 8, campos: {Data: ["[Cobertura Recaudación Propia]"]},      etiqueta: "K8 · Cobertura recaudación",      responde: [K8, P5], alt: "K8, cobertura de la recaudación propia frente a la línea base más 2 puntos"}
+
+      - id: avance_mes
+        tipo: lineChart
+        pos: [16, 328, 616, 188]
+        titulo: "Avance acumulado frente a la meta de K1, por mes (%)"
+        campos:
+          Category: ["Dim_Calendario[MesNombre]"]
+          Y: [{campo: "[% Avance Ejecución]", nombre: "Avance"}, {campo: "[Meta K1]", nombre: "Meta K1"}]
+        leyenda: true
+        alt: "Líneas por mes del avance acumulado de ejecución y de la meta de K1; leer con un solo año seleccionado"
+        responde: [K1, P6]
+      - id: avance_anual
+        tipo: lineClusteredColumnComboChart
+        pos: [640, 328, 624, 188]
+        titulo: "Avance de ejecución por año frente a la meta (%)"
+        campos:
+          Category: ["Dim_Calendario[Año Rótulo]"]
+          Y: [{campo: "[% Avance Ejecución]", nombre: "Avance"}]
+          Y2: [{campo: "[Meta K1]", nombre: "Meta K1"}]
+        leyenda: true
+        alt: "Columnas con el avance de ejecución de cada año 2021 a 2026 y línea con la meta; 2026 llega a setiembre"
+        responde: [K1, P1]
+      - id: ytd_sply
+        tipo: lineChart
+        pos: [16, 524, 616, 180]
+        titulo: "Devengado acumulado del año frente al mismo periodo del año anterior (S/)"
+        campos:
+          Category: ["Dim_Calendario[MesNombre]"]
+          Y: [{campo: "[Devengado YTD]", nombre: "Año seleccionado"}, {campo: "[Devengado SPLY YTD]", nombre: "Año anterior"}]
+        unidades: millones
+        leyenda: true
+        alt: "Dos líneas por mes: devengado acumulado del año y del año anterior hasta el mismo mes"
+        responde: [P6, K6]
+      - id: ue_riesgo
+        tipo: tableEx
+        pos: [640, 524, 624, 180]
+        titulo: "Unidades ejecutoras que no cumplen la meta de K1"
+        campos:
+          Values:
+            - {campo: "Dim_Entidad_UE[UE_Nombre]", nombre: "Unidad ejecutora"}
+            - {campo: "[% Avance Ejecución]", nombre: "Avance"}
+            - {campo: "[Meta K1]", nombre: "Meta"}
+            - {campo: "[Saldo Presupuestal]", nombre: "Saldo (S/)"}
+        filtros:
+          - {campo: "[Estado K1]", igual: -1}
+        orden: {campo: "[% Avance Ejecución]", dir: asc}
+        color_texto: {"[% Avance Ejecución]": "[Color Estado K1]"}
+        alt: "Tabla de unidades ejecutoras con estado No cumple en K1, de menor a mayor avance; clic derecho para ver el detalle"
+        responde: [P6, K1]
+
+  # =========================================================================== 2
+  - id: entidades
+    nombre: "2. Entidades y territorio"
+    titulo: "Ejecución por entidad y territorio"
+    comunes: [cabecera, segmentadores]
+    visuales:
+      - id: hallazgo2
+        tipo: cardVisual
+        pos: [16, 152, 1248, 40]
+        campos: {Data: ["[Hallazgo Pág 2]"]}
+        estilo: hallazgo
+        alt: "Frase con el número de unidades ejecutoras bajo 70 por ciento, la de menor avance y el saldo sin ejecutar"
+        responde: [P1, K3]
+      - id: matriz_ue
+        tipo: pivotTable
+        pos: [16, 200, 736, 264]
+        titulo: "Avance por unidad ejecutora (clic derecho → Obtener detalles)"
+        campos:
+          Rows: [{campo: "Dim_Entidad_UE[UE_Nombre]", nombre: "Unidad ejecutora"}]
+          Values:
+            - {campo: "[PIM Vigente]", nombre: "PIM (S/)"}
+            - {campo: "[Devengado Total]", nombre: "Devengado (S/)"}
+            - {campo: "[% Avance Ejecución]", nombre: "Avance"}
+            - {campo: "[Saldo Presupuestal]", nombre: "Saldo (S/)"}
+            - {campo: "[Texto Estado K1]", nombre: "Estado K1"}
+        orden: {campo: "[% Avance Ejecución]", dir: asc}
+        color_texto: {"[% Avance Ejecución]": "[Color Estado K1]", "[Texto Estado K1]": "[Color Estado K1]"}
+        alt: "Matriz de unidades ejecutoras con PIM, devengado, avance, saldo y estado de K1, ordenada de menor a mayor avance"
+        responde: [P1, K1, K2]
+      - id: barras_provincia
+        tipo: clusteredBarChart
+        pos: [760, 200, 504, 264]
+        titulo: "Avance de ejecución por provincia (%)"
+        campos:
+          Category:
+            - "Dim_Ubigeo[Jerarquía Ubigeo].Departamento"
+            - "Dim_Ubigeo[Jerarquía Ubigeo].Provincia*"
+            - "Dim_Ubigeo[Jerarquía Ubigeo].Distrito"
+          Y: [{campo: "[% Avance Ejecución]", nombre: "Avance"}]
+        orden: {campo: "[% Avance Ejecución]", dir: asc}
+        alt: "Barras horizontales con el avance de ejecución por provincia; se puede bajar a distrito o subir a departamento"
+        responde: [P1]
+      - id: arbol
+        tipo: decompositionTreeVisual
+        pos: [16, 472, 1248, 232]
+        titulo: "¿Dónde está el devengado? Nivel → provincia → unidad ejecutora → función (S/)"
+        campos:
+          Analyze: [{campo: "[Devengado Total]", nombre: "Devengado"}]
+          ExplainBy:
+            - {campo: "Dim_Entidad_UE[NivelGobierno_Nombre]", nombre: "Nivel de gobierno"}
+            - {campo: "Dim_Ubigeo[Provincia]", nombre: "Provincia"}
+            - {campo: "Dim_Entidad_UE[UE_Nombre]", nombre: "Unidad ejecutora"}
+            - {campo: "Dim_ClasificadorFuncional[FUNCION_NOMBRE]", nombre: "Función"}
+        alt: "Árbol de descomposición del devengado por nivel de gobierno, provincia, unidad ejecutora y función"
+        responde: [P1]
+
+  # =========================================================================== 3
+  - id: fuentes
+    nombre: "3. Fuentes y transferencias"
+    titulo: "Fuentes de financiamiento y transferencias"
+    comunes: [cabecera, segmentadores]
+    sin_filtro_de_anio: [composicion, k8_anual, k5_anual]
+    visuales:
+      - id: hallazgo3
+        tipo: cardVisual
+        pos: [16, 152, 1248, 40]
+        campos: {Data: ["[Hallazgo Pág 3]"]}
+        estilo: hallazgo
+        alt: "Frase con el peso de las transferencias, la cobertura de la recaudación propia y la concentración en el cuarto trimestre"
+        responde: [P5, K8, K5]
+      - id: composicion
+        tipo: hundredPercentStackedColumnChart
+        pos: [16, 200, 616, 252]
+        titulo: "Composición del devengado por grupo de recurso y año (%)"
+        campos:
+          Category: ["Dim_Calendario[Año Rótulo]"]
+          Series: [{campo: "Dim_FuenteRubro[GrupoRecurso]", nombre: "Grupo de recurso"}]
+          Y: [{campo: "[Devengado Total]", nombre: "Devengado"}]
+        leyenda: true
+        alt: "Columnas apiladas al 100 por ciento por año con la participación de cada grupo de recurso, incluidos FONCOR, FONCOMUN y canon por separado"
+        responde: [P5]
+      - id: k8_anual
+        tipo: lineClusteredColumnComboChart
+        pos: [640, 200, 416, 252]
+        titulo: "K8 · Cobertura de la recaudación propia por año (%)"
+        campos:
+          Category: ["Dim_Calendario[Año Rótulo]"]
+          Y: [{campo: "[Cobertura Recaudación Propia]", nombre: "Cobertura"}]
+          Y2: [{campo: "[Meta K8]", nombre: "Meta K8"}]
+        leyenda: true
+        alt: "Columnas con la cobertura de la recaudación propia por año y línea con la meta: línea base 2021 a 2025 más 2 puntos"
+        responde: [K8, P5]
+      - id: transferencias
+        tipo: cardVisual
+        pos: [1064, 200, 200, 252]
+        campos: {Data: ["[% Transferencias]"]}
+        etiqueta: "Devengado financiado con transferencias (FONCOMUN, FONCOR y canon)"
+        alt: "Porcentaje del devengado financiado con transferencias"
+        responde: [P5]
+      - id: recaudado_devengado
+        tipo: lineChart
+        pos: [16, 460, 816, 244]
+        titulo: "Recaudado frente a devengado por mes (S/)"
+        campos:
+          Category:
+            - "Dim_Calendario[Jerarquía Calendario].Año"
+            - "Dim_Calendario[Jerarquía Calendario].Trimestre"
+            - "Dim_Calendario[Jerarquía Calendario].Mes*"
+          Y: [{campo: "[Recaudación Total]", nombre: "Recaudado"}, {campo: "[Devengado Total]", nombre: "Devengado"}]
+        unidades: millones
+        leyenda: true
+        alt: "Líneas por mes del ingreso recaudado y del gasto devengado; se puede subir a trimestre o año"
+        responde: [P5, P2]
+      - id: k5_anual
+        tipo: lineClusteredColumnComboChart
+        pos: [840, 460, 424, 244]
+        titulo: "K5 · Gasto del 4.º trimestre por año cerrado (%)"
+        campos:
+          Category: ["Dim_Calendario[Año Rótulo]"]
+          Y: [{campo: "[% Devengado T4]", nombre: "Gasto en T4"}]
+          Y2: [{campo: "[Meta K5]", nombre: "Meta K5"}]
+        leyenda: true
+        alt: "Columnas con la parte del gasto anual devengada en el cuarto trimestre, 2021 a 2025, y línea con la meta de 35 por ciento"
+        responde: [K5, P2]
+
+  # =========================================================================== 4
+  - id: social_inversion
+    nombre: "4. Gasto social e inversión"
+    titulo: "Gasto social e inversión pública"
+    comunes: [cabecera, segmentadores]
+    sin_filtro_de_anio: [k4_anual]
+    visuales:
+      - id: hallazgo4
+        tipo: cardVisual
+        pos: [16, 152, 1248, 40]
+        campos: {Data: ["[Hallazgo Pág 4]"]}
+        estilo: hallazgo
+        alt: "Frase con el gasto social y la ejecución de los proyectos de inversión frente a sus metas"
+        responde: [K4, K7]
+      - id: k4_anual
+        tipo: lineClusteredColumnComboChart
+        pos: [16, 200, 408, 252]
+        titulo: "K4 · Gasto social por año frente a la meta de 45 % (%)"
+        campos:
+          Category: ["Dim_Calendario[Año Rótulo]"]
+          Y: [{campo: "[% Gasto Social]", nombre: "Gasto social"}]
+          Y2: [{campo: "[Meta K4]", nombre: "Meta K4"}]
+        leyenda: true
+        alt: "Columnas con la participación del gasto social por año y línea con la meta de 45 por ciento"
+        responde: [K4]
+      - id: funcion
+        tipo: clusteredBarChart
+        pos: [432, 200, 552, 252]
+        titulo: "Devengado por función (S/) · bajar a división y grupo"
+        campos:
+          Category:
+            - "Dim_ClasificadorFuncional[Jerarquía Funcional].Función*"
+            - "Dim_ClasificadorFuncional[Jerarquía Funcional].División"
+            - "Dim_ClasificadorFuncional[Jerarquía Funcional].Grupo"
+          Y: [{campo: "[Devengado Total]", nombre: "Devengado"}]
+        orden: {campo: "[Devengado Total]", dir: desc}
+        unidades: millones
+        alt: "Barras con el devengado por función de mayor a menor; se puede bajar a división y grupo funcional"
+        responde: [K4, P1]
+      - {id: k4, tipo: cardVisual, pos: [992, 200, 272, 122], kpi: 4, campos: {Data: ["[% Gasto Social]"]}, etiqueta: "K4 · Gasto social", responde: [K4], alt: "K4, participación del gasto social frente a la meta de 45 por ciento"}
+      - {id: k7, tipo: cardVisual, pos: [992, 330, 272, 122], kpi: 7, campos: {Data: ["[% Ejecución Proyectos de Inversión]"]}, etiqueta: "K7 · Ejecución de proyectos", responde: [K7], alt: "K7, ejecución de los proyectos de inversión frente a la meta de 80 por ciento"}
+      - id: dispersion
+        tipo: scatterChart
+        pos: [16, 460, 560, 244]
+        titulo: "Proyectos: costo actualizado frente a avance financiero acumulado"
+        campos:
+          Category: [{campo: "Dim_Proyecto[CUI_KEY]", nombre: "CUI"}]
+          X: [{campo: "suma(Dim_Proyecto[CostoActualizado])", nombre: "Costo actualizado (S/)"}]
+          Y: [{campo: "suma(Dim_Proyecto[AvanceFinancieroAcum])", nombre: "Avance financiero"}]
+          Tooltips: [{campo: "[Devengado Total]", nombre: "Devengado en el periodo (S/)"}]
+        filtros:
+          - {campo: "[Devengado Total]", no_vacio: true}     # responde a los segmentadores
+          - {campo: "Dim_Proyecto[EsProyecto]", igual: true}
+        alt: "Dispersión de proyectos de inversión con gasto en el periodo: costo actualizado en el eje X y avance financiero acumulado en el eje Y"
+        responde: [P4, K7]
+      - id: brecha
+        tipo: tableEx
+        pos: [584, 460, 680, 244]
+        titulo: "Proyectos con mayor brecha entre costo y devengado acumulado"
+        campos:
+          Values:
+            - {campo: "Dim_Proyecto[CUI_KEY]", nombre: "CUI"}
+            - {campo: "Dim_Proyecto[NombreInversion]", nombre: "Proyecto"}
+            - {campo: "suma(Dim_Proyecto[CostoActualizado])", nombre: "Costo (S/)"}
+            - {campo: "suma(Dim_Proyecto[DevengadoAcumulado])", nombre: "Devengado acum. (S/)"}
+            - {campo: "suma(Dim_Proyecto[BrechaCostoDevengado])", nombre: "Brecha (S/)"}
+            - {campo: "suma(Dim_Proyecto[AvanceFinancieroAcum])", nombre: "Avance"}
+        filtros:
+          - {campo: "[Devengado Total]", no_vacio: true}
+          - {campo: "Dim_Proyecto[EsProyecto]", igual: true}
+        orden: {campo: "suma(Dim_Proyecto[BrechaCostoDevengado])", dir: desc}
+        alt: "Tabla de proyectos con gasto en el periodo, ordenada por la brecha entre costo actualizado y devengado acumulado, de mayor a menor"
+        responde: [P4]
+
+  # =========================================================================== 5
+  - id: detalle_ue
+    nombre: "5. Detalle de UE"
+    titulo: "Detalle de la unidad ejecutora"
+    oculta: true
+    obtener_detalles:                    # drill-through
+      campo: "Dim_Entidad_UE[UE_Nombre]"
+      mantener_filtros: true
+    comunes: [cabecera, segmentadores]
+    titulo_pos: [120, 4, 424, 48]       # deja sitio al botón Atrás
+    visuales:
+      - id: atras
+        tipo: actionButton
+        accion: Back
+        pos: [16, 8, 96, 40]
+        texto: "← Atrás"
+        alt: "Botón para volver a la página anterior"
+      - id: ue_nombre
+        tipo: cardVisual
+        pos: [16, 152, 1248, 40]
+        campos: {Data: [{campo: "min(Dim_Entidad_UE[UE_Nombre])", nombre: "Unidad ejecutora"}]}
+        estilo: hallazgo
+        alt: "Nombre de la unidad ejecutora elegida"
+        responde: [P1]
+      - id: serie_ue
+        tipo: lineChart
+        pos: [16, 200, 816, 252]
+        titulo: "Devengado y recaudado por mes de la unidad ejecutora (S/)"
+        campos:
+          Category: ["Dim_Calendario[MesNombre]"]
+          Y: [{campo: "[Devengado Total]", nombre: "Devengado"}, {campo: "[Recaudación Total]", nombre: "Recaudado"}]
+        unidades: millones
+        leyenda: true
+        alt: "Líneas por mes con el devengado y el recaudado de la unidad ejecutora"
+        responde: [P1, P5]
+      - id: fuente_ue
+        tipo: clusteredBarChart
+        pos: [840, 200, 424, 252]
+        titulo: "Devengado por grupo de recurso (S/)"
+        campos:
+          Category: [{campo: "Dim_FuenteRubro[GrupoRecurso]", nombre: "Grupo de recurso"}]
+          Y: [{campo: "[Devengado Total]", nombre: "Devengado"}]
+        orden: {campo: "[Devengado Total]", dir: desc}
+        unidades: millones
+        alt: "Barras con el devengado de la unidad ejecutora por grupo de recurso"
+        responde: [P5]
+      - id: proyectos_ue
+        tipo: tableEx
+        pos: [16, 460, 1248, 244]
+        titulo: "Proyectos de inversión de la unidad ejecutora"
+        campos:
+          Values:
+            - {campo: "Dim_Proyecto[CUI_KEY]", nombre: "CUI"}
+            - {campo: "Dim_Proyecto[NombreInversion]", nombre: "Proyecto"}
+            - {campo: "[Devengado Total]", nombre: "Devengado en el periodo (S/)"}
+            - {campo: "suma(Dim_Proyecto[CostoActualizado])", nombre: "Costo (S/)"}
+            - {campo: "suma(Dim_Proyecto[AvanceFinancieroAcum])", nombre: "Avance financiero acum."}
+        filtros:
+          - {campo: "[Devengado Total]", no_vacio: true}
+          - {campo: "Dim_Proyecto[EsProyecto]", igual: true}
+        orden: {campo: "[Devengado Total]", dir: desc}
+        alt: "Tabla de proyectos de inversión de la unidad ejecutora con su devengado en el periodo, costo y avance acumulado"
+        responde: [P4]
+
+  # =========================================================================== 6
+  - id: calidad
+    nombre: "6. Calidad de datos y notas"
+    titulo: "Calidad de datos y notas"
+    comunes: [cabecera]                  # sin segmentadores: las tablas qa_* no tienen relaciones
+    sin_periodo: true
+    visuales:
+      - id: qa_resumen
+        tipo: tableEx
+        pos: [16, 64, 800, 304]
+        titulo: "Cuadro de calidad: registros por fuente"
+        campos:
+          Values:
+            - "qa_Calidad_Resumen[Fuente]"
+            - "qa_Calidad_Resumen[Registros iniciales]"
+            - "qa_Calidad_Resumen[Registros eliminados]"
+            - "qa_Calidad_Resumen[Motivo técnico]"
+            - "qa_Calidad_Resumen[Ajustes estructurales (unpivot, agregación, marco anual)]"
+            - "qa_Calidad_Resumen[Registros finales]"
+        alt: "Tabla con los registros iniciales, eliminados y finales de cada fuente y el motivo de cada ajuste"
+        responde: [Calidad]
+      - id: qa_pii
+        tipo: tableEx
+        pos: [16, 384, 800, 320]
+        titulo: "Verificación de datos personales (Ley 29733)"
+        campos:
+          Values:
+            - "qa_PII[Fuente]"
+            - "qa_PII[Archivo]"
+            - "qa_PII[Columna]"
+            - {campo: "qa_PII[ValoresConArroba]", nombre: "Valores con @"}
+            - {campo: "qa_PII[ValoresTipoDNI]", nombre: "Valores tipo DNI"}
+            - "qa_PII[Hallazgo]"
+        alt: "Tabla con la revisión de columnas y valores que podrían ser datos personales; no se encontraron correos ni DNI"
+        responde: [Calidad]
+      - id: notas
+        tipo: textbox
+        pos: [824, 64, 440, 640]
+        alt: "Notas sobre la fuente, el corte, el alcance y las limitaciones del tablero"
+        texto:
+          - {estilo: subtitulo, t: "Fuente"}
+          - "Ministerio de Economía y Finanzas (MEF), Datos Abiertos: Gasto devengado mensual (F1), Ingreso recaudado mensual (F2) y Seguimiento de proyectos de inversión (F3)."
+          - "Fecha de descarga de los datos: 07/12/2026."
+          - {estilo: subtitulo, t: "Corte"}
+          - "Datos de 2021 a setiembre de 2026 (último mes cerrado común a F1 y F2). 2026 se rotula \"2026 (ene–set)\"."
+          - {estilo: subtitulo, t: "Alcance"}
+          - "Unidades ejecutoras con sede en Ica, niveles Regional (17 UE del GORE Ica) y Local (44 UE: 43 municipalidades y la mancomunidad MANSURLA, registrada en Ica)."
+          - "Se excluye el Gobierno Nacional, que también ejecuta en Ica: S/ 1 647 millones entre 2021 y 2026."
+          - {estilo: subtitulo, t: "Proyectos de inversión"}
+          - "El costo actualizado y el avance financiero de cada proyecto son acumulados de toda la vida del proyecto (último archivo de F3 en que aparece el CUI), no del año filtrado."
+          - {estilo: subtitulo, t: "Datos personales"}
+          - "Ley 29733: se revisaron nombres de columna y valores; no hay correos ni DNI. El tablero usa solo datos institucionales."
+          - {estilo: subtitulo, t: "Metas"}
+          - "K1 crece en línea recta de 40 % (junio) a 90 % (diciembre). K4: 45 % (decisión D7). K5 solo se calcula para años cerrados."
