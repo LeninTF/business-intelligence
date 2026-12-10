@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "recaudado_devengado",
   "position": {
     "x": 16,
@@ -32,7 +32,8 @@
                 }
               },
               "queryRef": "Dim_Calendario.Jerarquía Calendario.Año",
-              "nativeQueryRef": "Año"
+              "nativeQueryRef": "Año",
+              "active": false
             },
             {
               "field": {
@@ -51,7 +52,8 @@
                 }
               },
               "queryRef": "Dim_Calendario.Jerarquía Calendario.Trimestre",
-              "nativeQueryRef": "Trimestre"
+              "nativeQueryRef": "Trimestre",
+              "active": false
             },
             {
               "field": {

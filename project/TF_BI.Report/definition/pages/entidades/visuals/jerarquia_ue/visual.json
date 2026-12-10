@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "jerarquia_ue",
   "position": {
     "x": 16,
@@ -28,6 +28,7 @@
               },
               "queryRef": "Dim_Entidad_UE.NivelGobierno_Nombre",
               "nativeQueryRef": "NivelGobierno_Nombre",
+              "active": true,
               "displayName": "Nivel de gobierno"
             },
             {
@@ -43,6 +44,7 @@
               },
               "queryRef": "Dim_Ubigeo.Provincia",
               "nativeQueryRef": "Provincia",
+              "active": true,
               "displayName": "Provincia"
             },
             {
@@ -58,6 +60,7 @@
               },
               "queryRef": "Dim_Entidad_UE.UE_Nombre",
               "nativeQueryRef": "UE_Nombre",
+              "active": false,
               "displayName": "Unidad ejecutora"
             }
           ]
@@ -127,8 +130,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "expansionStates": [
@@ -141,7 +143,6 @@
             "queryRefs": [
               "Dim_Entidad_UE.NivelGobierno_Nombre"
             ],
-            "isCollapsed": false,
             "identityKeys": [
               {
                 "Column": {
@@ -160,7 +161,6 @@
             "queryRefs": [
               "Dim_Ubigeo.Provincia"
             ],
-            "isCollapsed": false,
             "identityKeys": [
               {
                 "Column": {
@@ -297,5 +297,23 @@
         }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "ea11972b7066b0305500",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_Entidad_UE"
+              }
+            },
+            "Property": "UE_Nombre"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

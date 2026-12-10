@@ -109,3 +109,4 @@ table Dim_FuenteRubro
 				RETURN
 				    -- D5: transferencias para la pregunta P5 = FONCOMUN (07), FONCOR (15) y Canon (18)
 				    ADDCOLUMNS ( ConGrupo, "EsTransferencia", [RUBRO] IN { "07", "15", "18" } )
+

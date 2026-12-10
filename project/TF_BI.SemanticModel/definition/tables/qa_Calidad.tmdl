@@ -62,7 +62,7 @@ table qa_Calidad
 
 	partition qa_Calidad = m
 		mode: import
-		queryGroup: '04_Calidad'
+		queryGroup: 04_Calidad
 		source =
 				// qa_Calidad (CARGA: sí) — detalle completo por archivo (anexo del informe). F1 y F2 con fnFilasCalidad; F3 aquí (A13):
 				// iniciales − fuera de Ica − nivel − CUI vacío = filas de brz_Proyectos_PI (F3 no hace unpivot ni agregación).
@@ -98,3 +98,4 @@ table qa_Calidad
 				    Tipado
 
 	annotation PBI_ResultType = Table
+

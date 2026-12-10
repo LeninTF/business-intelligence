@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "funcion",
   "position": {
     "x": 432,
@@ -52,7 +52,8 @@
                 }
               },
               "queryRef": "Dim_ClasificadorFuncional.Jerarquía Funcional.División",
-              "nativeQueryRef": "División"
+              "nativeQueryRef": "División",
+              "active": false
             },
             {
               "field": {
@@ -71,7 +72,8 @@
                 }
               },
               "queryRef": "Dim_ClasificadorFuncional.Jerarquía Funcional.Grupo",
-              "nativeQueryRef": "Grupo"
+              "nativeQueryRef": "Grupo",
+              "active": false
             }
           ]
         },
@@ -110,8 +112,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

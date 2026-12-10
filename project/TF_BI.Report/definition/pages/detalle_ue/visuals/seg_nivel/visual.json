@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "seg_nivel",
   "position": {
     "x": 330,
@@ -27,16 +27,12 @@
                 }
               },
               "queryRef": "Dim_Entidad_UE.NivelGobierno_Nombre",
-              "nativeQueryRef": "NivelGobierno_Nombre"
+              "nativeQueryRef": "NivelGobierno_Nombre",
+              "active": true
             }
           ]
         }
       }
-    },
-    "syncGroup": {
-      "groupName": "sync_nivel",
-      "fieldChanges": true,
-      "filterChanges": true
     },
     "objects": {
       "data": [
@@ -70,6 +66,11 @@
               }
             }
           }
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
         }
       ]
     },
@@ -121,6 +122,11 @@
           }
         }
       ]
+    },
+    "syncGroup": {
+      "groupName": "sync_nivel",
+      "fieldChanges": true,
+      "filterChanges": true
     }
   }
 }
