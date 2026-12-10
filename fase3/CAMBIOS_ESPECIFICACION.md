@@ -77,6 +77,17 @@ No se pudo abrir Power BI: lo marcado "por verificar" se revisa con `fase3/lista
 - `generar_informe.py`: claves nuevas del YAML `subtitulo`, `eje_y`, `eje_x`, `anchos`, `totales`, `expandir` y el filtro
   `max` (descritas al inicio de `informe/paginas.yaml`); comprueba que los anchos fijos quepan en el visual.
 
+## 4-bis. Segunda revisión: A1 y A4 seguían fallando
+
+El equipo revisó en Power BI las correcciones A1–A14: todo bien salvo A1 y A4. `validate`: 0 errores, 1 aviso (el de §1).
+
+| # | Problema | Causa real | Corrección |
+|---|---|---|---|
+| A1-bis | "Periodo filtrado" y "Corte de datos" seguían como recuadros blancos con el texto invisible | La tarjeta nueva (`cardVisual`) no tiene un fondo, sino **tres**, según el catálogo de `powerbi-report-author`: el del contenedor de tarjetas (`layout.backgroundShow`/`backgroundFillColor`), el del área del valor (`cardCalloutArea.backgroundFillColor`) y el de cada tarjeta (`fillCustom`). La corrección A1 solo apagó `fillCustom`; los otros dos siguen en blanco por el tema base Fluent2, y el texto es blanco. Sin Power BI no se puede saber cuál de los dos pinta el recuadro. | Se aplicó la alternativa simple del prompt: **tarjeta clásica (`card`)**, que solo tiene el fondo del contenedor (`background.show = false`). Valor en blanco a 12 pt (`labels`) y etiqueta en gris claro a 9 pt (`categoryLabels`); la etiqueta es el nombre visible del campo. La tarjeta clásica no tiene formato propio, así que el corte usa la medida nueva `Texto Corte` = `FORMAT([_Fecha Corte], "yyyy-mm")`. La página 7 usa el mismo bloque `cabecera`. Por verificar en Power BI. |
+| A4-bis | La matriz nivel → provincia → UE abría solo en el primer nivel | El generador escribía `expansionStates` con `isCollapsed = false`, que no abre nada. El `visual.json` que guardó Desktop después de *Expandir → Todo* muestra lo que de verdad usa PBIR: (1) en las proyecciones de `Rows`, **`"active": true`** en Nivel y Provincia y `"active": false` en UE; (2) en `expansionStates`, cada nivel con hijos lleva **`isPinned: true`** (expandir todo en ese nivel) y ya no lleva `isCollapsed`. Sin `active`, la matriz muestra solo el primer nivel. | `expandir: true` del YAML escribe ahora exactamente eso. Anchos: la columna de filas (escalonada) 520 px y las tres de valores **parejas, 220 px** cada una (total 1 180 px de 1 248). El generador cuenta una sola vez el ancho de las filas de la matriz. Desktop también agregó un filtro vacío de `UE_Nombre` (filtro por defecto del visual), que no hace falta y no se copió. |
+| Menor | Ícono de filtros ("Filter") en la cabecera de tablas y matrices | El ícono es `visualHeader.showFilterRestatementButton` (catálogo: "Filter icon"). | `false` en todas las tablas (`tableEx`) y matrices (`pivotTable`). |
+| Menor | "No cumple" en dos renglones en la columna Estado K1 | La columna medía 64 px; "No cumple" mide 65 px a 10 pt (`powerbi-report-author text measure`), más el relleno de la celda. | Estado K1 = 84 px y Unidad ejecutora = 240 px (la tabla sigue sumando 704 px). |
+
 ## 5. Pendientes para la Iteración 5 (predicción)
 
 - **Página nueva "Predicción":** se agrega en `informe/paginas.yaml` con el mismo tema, la misma cuadrícula y los mismos

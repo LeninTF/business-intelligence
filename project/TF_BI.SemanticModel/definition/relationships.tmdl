@@ -37,4 +37,3 @@ relationship 8588aa29-57d8-5531-af5b-971740256492
 relationship 2920b3e6-84d6-52fc-a057-138eac8c9e52
 	fromColumn: Fact_GastoDevengado.CUI_KEY
 	toColumn: Dim_Proyecto.CUI_KEY
-

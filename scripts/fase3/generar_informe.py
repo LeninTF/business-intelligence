@@ -253,6 +253,8 @@ def construir_visual(v, pagina_id, orden, modelo, errores):
         vco["visualLink"] = [props(show=lit(True), type=lit(v["accion"]))]
     elif tipo == "cardVisual":
         tarjeta(v, obj, vco)
+    elif tipo == "card":
+        tarjeta_clasica(obj, vco)
     elif tipo == "slicer":
         obj["data"] = [props(mode=lit("Dropdown"))]
         obj["header"] = [props(show=lit(True), text=lit(v["encabezado"]))]
@@ -268,6 +270,11 @@ def construir_visual(v, pagina_id, orden, modelo, errores):
         expansion = grafico(v, tipo, obj, vco, campos, todos, modelo, errores)
         if expansion:
             vis["expansionStates"] = expansion
+            # A4-bis: así lo guardó Desktop tras "Expandir → Todo": active = true en los niveles abiertos
+            # (todos menos el último) y false en el último. Sin "active", la matriz abre solo en el primer nivel.
+            filas = vis["query"]["queryState"]["Rows"]["projections"]
+            for i, p in enumerate(filas):
+                p["active"] = i < len(filas) - 1
 
     if v.get("filtros"):
         lista = []
@@ -280,6 +287,19 @@ def construir_visual(v, pagina_id, orden, modelo, errores):
     vis["visualContainerObjects"] = vco
     cont["visual"] = vis
     return cont
+
+
+def tarjeta_clasica(obj, vco):
+    """A1-bis: tarjeta clásica de la cabecera. La tarjeta nueva (cardVisual) tiene tres fondos propios (layout,
+    cardCalloutArea y fillCustom) y seguía pintando un recuadro blanco; la clásica solo tiene el fondo del contenedor.
+    Valor en blanco y etiqueta (displayName del campo) en gris claro, sobre la franja azul."""
+    obj["labels"] = [props(color=color("#FFFFFF"), fontSize=num(12))]
+    obj["categoryLabels"] = [props(show=lit(True), color=color("#D6E0EB"), fontSize=num(9))]
+    obj["wordWrap"] = [props(show=lit(False))]
+    vco["background"] = [props(show=lit(False))]
+    vco["border"] = [props(show=lit(False))]
+    vco["title"] = [props(show=lit(False))]
+    vco["padding"] = [props(top=num(0), bottom=num(0), left=num(0), right=num(0))]
 
 
 def tarjeta(v, obj, vco):
@@ -352,6 +372,7 @@ def grafico(v, tipo, obj, vco, campos, todos, modelo, errores):
             if p:
                 obj[objeto] = [props(**p)]
     if tipo in ("tableEx", "pivotTable"):
+        vco["visualHeader"] = [props(showFilterRestatementButton=lit(False))]
         expansion = tabla_formato(v, tipo, obj, campos, todos, errores)
         filas = []
         for objetivo, fuente in (v.get("color_texto") or {}).items():
@@ -382,7 +403,8 @@ def tabla_formato(v, tipo, obj, campos, todos, errores):
                 errores.append(f"{v['id']}: anchos nombra {texto}, que no está en el visual")
                 continue
             obj["columnWidth"].append({"properties": {"value": num(px)}, "selector": {"metadata": c.query_ref}})
-        ancho_total = sum(v["anchos"].values())
+        filas = {c.texto for c in campos.get("Rows", [])} if tipo == "pivotTable" else set()
+        ancho_total = sum(px for t, px in v["anchos"].items() if t not in filas) +             max((px for t, px in v["anchos"].items() if t in filas), default=0)
         if ancho_total > v["pos"][2] - 32:     # 16 px de relleno + barra de desplazamiento
             errores.append(f"{v['id']}: los anchos suman {ancho_total} px y el visual mide {v['pos'][2]} px")
     obj["columnHeaders"] = [props(**enc)]
@@ -394,9 +416,10 @@ def tabla_formato(v, tipo, obj, campos, todos, errores):
     if tipo == "pivotTable" and v.get("expandir"):
         filas = campos.get("Rows", [])
         obj["rowHeaders"] = [props(stepped=lit(True), showExpandCollapseButtons=lit(True))]
-        # isCollapsed = false en cada nivel con hijos: la matriz abre con toda la jerarquía desplegada (A4)
+        # A4-bis: isPinned = "expandir todo" en ese nivel (copiado del visual.json que guardó Desktop);
+        # isCollapsed no abre la matriz
         return [{"roles": ["Rows"],
-                 "levels": [{"queryRefs": [c.query_ref], "isCollapsed": False, "identityKeys": [c.expr()], "isPinned": True}
+                 "levels": [{"queryRefs": [c.query_ref], "identityKeys": [c.expr()], "isPinned": True}
                             for c in filas[:-1]],
                  "root": {}}]
     return None

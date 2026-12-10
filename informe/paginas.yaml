@@ -16,7 +16,8 @@
 #   eje_x / eje_y: {titulo, unidades: millones, log: true}   dispersión (A8)
 #   anchos: {campo: px}              tabla/matriz con anchos fijos (A3); deben caber en el visual
 #   totales: false                   tabla sin fila de total
-#   expandir: true                   matriz con todos los niveles abiertos al cargar (A4)
+#   expandir: true                   matriz con todos los niveles abiertos al cargar (A4-bis: active + isPinned)
+#   tipo: card                       tarjeta clásica (cabecera, A1-bis): etiqueta = nombre visible del campo
 #   filtros: igual / no_vacio / max (menor o igual)
 # Posición: [x, y, ancho, alto] en píxeles sobre el lienzo de 1280 × 720.
 # Orden de tabulación = orden de los visuales en esta lista (los comunes primero).
@@ -43,20 +44,16 @@ comunes:
       pos: [0, 0, 1280, 56]
       color: "#1F3A5F"
       alt: "Franja de encabezado"
+    # A1-bis: tarjeta clásica (card); la etiqueta es el nombre visible del campo
     - id: periodo
-      tipo: cardVisual
+      tipo: card
       pos: [552, 4, 352, 48]
-      campos: {Data: ["[Título Periodo]"]}
-      estilo: cabecera
-      etiqueta: "Periodo filtrado"
+      campos: {Values: [{campo: "[Título Periodo]", nombre: "Periodo filtrado"}]}
       alt: "Periodo que muestran los visuales de la página según el filtro de Año"
     - id: corte
-      tipo: cardVisual
+      tipo: card
       pos: [912, 4, 352, 48]
-      campos: {Data: ["[_Fecha Corte]"]}
-      estilo: cabecera
-      formato_valor: "yyyy-mm"
-      etiqueta: "Corte de datos (último mes cerrado)"
+      campos: {Values: [{campo: "[Texto Corte]", nombre: "Corte de datos (último mes cerrado)"}]}   # texto "2026-09"
       alt: "Fecha de corte de los datos: setiembre de 2026"
 
   segmentadores:                         # misma posición y grupo de sincronización en las páginas 1 a 5
@@ -201,8 +198,9 @@ paginas:
             - {campo: "[Texto Estado K1]", nombre: "Estado K1"}
         orden: {campo: "[% Avance Ejecución]", dir: asc}
         color_texto: {"[% Avance Ejecución]": "[Color Estado K1]", "[Texto Estado K1]": "[Color Estado K1]"}
-        anchos: {"Dim_Entidad_UE[UE_Nombre]": 260, "[PIM Vigente]": 105, "[Devengado Total]": 105, "[% Avance Ejecución]": 65,
-                 "[Saldo Presupuestal]": 105, "[Texto Estado K1]": 64}
+        # Estado K1 = 84 px: "No cumple" mide 65 px a 10 pt + relleno de celda (un solo renglón)
+        anchos: {"Dim_Entidad_UE[UE_Nombre]": 240, "[PIM Vigente]": 105, "[Devengado Total]": 105, "[% Avance Ejecución]": 65,
+                 "[Saldo Presupuestal]": 105, "[Texto Estado K1]": 84}
         alt: "Tabla de unidades ejecutoras con PIM, devengado, avance, saldo y estado de K1, ordenada de menor a mayor avance"
         responde: [P1, K1, K2]
       - id: barras_provincia
@@ -234,7 +232,10 @@ paginas:
             - {campo: "[PIM Vigente]", nombre: "PIM (S/)"}
             - {campo: "[% Avance Ejecución]", nombre: "Avance"}
         orden: {campo: "[Devengado Total]", dir: desc}
-        expandir: true
+        expandir: true                   # A4-bis: niveles abiertos como los guardó Desktop (active + isPinned)
+        # columna de filas (escalonada, una sola) 520 px y las tres de valores parejas, 220 px cada una
+        anchos: {"Dim_Entidad_UE[NivelGobierno_Nombre]": 520, "Dim_Ubigeo[Provincia]": 520, "Dim_Entidad_UE[UE_Nombre]": 520,
+                 "[Devengado Total]": 220, "[PIM Vigente]": 220, "[% Avance Ejecución]": 220}
         alt: "Matriz con el devengado, el PIM y el avance por nivel de gobierno, provincia y unidad ejecutora; los niveles se pueden contraer con los botones + y −"
         responde: [P1]
 

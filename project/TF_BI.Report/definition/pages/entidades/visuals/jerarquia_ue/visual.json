@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "jerarquia_ue",
   "position": {
     "x": 16,
@@ -28,8 +28,8 @@
               },
               "queryRef": "Dim_Entidad_UE.NivelGobierno_Nombre",
               "nativeQueryRef": "NivelGobierno_Nombre",
-              "active": true,
-              "displayName": "Nivel de gobierno"
+              "displayName": "Nivel de gobierno",
+              "active": true
             },
             {
               "field": {
@@ -44,8 +44,8 @@
               },
               "queryRef": "Dim_Ubigeo.Provincia",
               "nativeQueryRef": "Provincia",
-              "active": true,
-              "displayName": "Provincia"
+              "displayName": "Provincia",
+              "active": true
             },
             {
               "field": {
@@ -60,8 +60,8 @@
               },
               "queryRef": "Dim_Entidad_UE.UE_Nombre",
               "nativeQueryRef": "UE_Nombre",
-              "active": false,
-              "displayName": "Unidad ejecutora"
+              "displayName": "Unidad ejecutora",
+              "active": false
             }
           ]
         },
@@ -130,7 +130,8 @@
             },
             "direction": "Descending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
     "expansionStates": [
@@ -180,6 +181,92 @@
       }
     ],
     "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "520D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Dim_Entidad_UE.NivelGobierno_Nombre"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "520D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Dim_Ubigeo.Provincia"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "520D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Dim_Entidad_UE.UE_Nombre"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "220D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Devengado Total"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "220D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.PIM Vigente"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "220D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.% Avance Ejecución"
+          }
+        }
+      ],
       "columnHeaders": [
         {
           "properties": {
@@ -187,6 +274,20 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'fixedWidth'"
                 }
               }
             }
@@ -295,25 +396,20 @@
             }
           }
         }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "showFilterRestatementButton": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "ea11972b7066b0305500",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Entidad_UE"
-              }
-            },
-            "Property": "UE_Nombre"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

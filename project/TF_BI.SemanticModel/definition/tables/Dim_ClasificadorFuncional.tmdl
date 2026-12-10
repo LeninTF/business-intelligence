@@ -60,11 +60,11 @@ table Dim_ClasificadorFuncional
 	hierarchy 'Jerarquía Funcional'
 		lineageTag: 563ebfbe-713e-5323-8415-7eec0e2f1c4d
 
-		level Función
+		level 'Función'
 			lineageTag: 83ad4574-4c91-5e91-afe0-1ac814a18f8e
 			column: FUNCION_NOMBRE
 
-		level División
+		level 'División'
 			lineageTag: 728300f9-1a65-5982-9fcf-c79cdddad392
 			column: DIVISION_NOMBRE
 
@@ -95,4 +95,3 @@ table Dim_ClasificadorFuncional
 				    -- Funciones sociales (KPI K4), códigos verificados en fase0/codigos_funcion.csv:
 				    -- 18 Saneamiento · 20 Salud · 22 Educación · 23 Protección social
 				    ADDCOLUMNS ( ConAtributos, "EsFuncionSocial", [FUNCION] IN { "18", "20", "22", "23" } )
-

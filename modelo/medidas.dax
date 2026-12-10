@@ -612,6 +612,12 @@ RETURN
 DIVIDE ( CALCULATE ( [Devengado Total], Dim_FuenteRubro[EsTransferencia] = TRUE () ) + 0, [Devengado Total] )
 
 -- ============================================================================================
+/// Corte de datos como texto "2026-09" para la tarjeta clásica de la cabecera (A1-bis: la tarjeta clásica no tiene formato propio).
+-- @carpeta Visual
+Texto Corte =
+FORMAT ( [_Fecha Corte], "yyyy-mm" )
+
+-- ============================================================================================
 /// Periodo filtrado para los títulos: "Año 2026 (ene–set)", "2021–2026" o la lista de años. No cuenta años posteriores al corte.
 -- @carpeta Visual
 Título Periodo =

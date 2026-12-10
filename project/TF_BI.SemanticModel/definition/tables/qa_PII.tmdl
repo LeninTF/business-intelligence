@@ -61,7 +61,7 @@ table qa_PII
 
 	partition qa_PII = m
 		mode: import
-		queryGroup: 04_Calidad
+		queryGroup: '04_Calidad'
 		source =
 				// qa_PII (CARGA: sí) — (a) nombres de columna sospechosos; (b) valores con patrón de correo o DNI en una muestra de cada fuente
 				let
@@ -95,4 +95,3 @@ table qa_PII
 				    Tipado
 
 	annotation PBI_ResultType = Table
-
