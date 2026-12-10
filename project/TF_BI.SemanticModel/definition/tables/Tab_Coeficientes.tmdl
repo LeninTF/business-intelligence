@@ -1,0 +1,96 @@
+/// Coeficientes de la regresión (scripts/fase4/regresion_devengado.py). Y y montos en log(1+x); numéricas estandarizadas; CambioPct = % de cambio del devengado por +1 desviación estándar o frente a la categoría base.
+table Tab_Coeficientes
+	lineageTag: 4e1c8930-e407-5ecb-9930-7e3e53a799fe
+
+	column Variable
+		dataType: string
+		lineageTag: cf54ad48-d24f-574b-8256-f581b36feea9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Variable]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: 108d7876-6e54-5053-8f4c-45e1cd29c117
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Tipo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Coeficiente
+		dataType: double
+		formatString: 0.000
+		lineageTag: 0785fe3f-56cd-53c7-a5b3-809db3fc4bc5
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Coeficiente]
+
+		annotation SummarizationSetBy = Automatic
+
+	column CambioPct
+		dataType: double
+		formatString: 0.0 %
+		lineageTag: 02c05ba4-9ee9-58cb-8cc6-3cb345b0b094
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [CambioPct]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Magnitud
+		dataType: double
+		formatString: 0.000
+		lineageTag: cf837125-9cd8-5faf-be1c-27a1bb5160b6
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Magnitud]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Efecto
+		dataType: string
+		lineageTag: dd16bfd0-3bb0-5f80-9087-4e75c22d6425
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Efecto]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tab_Coeficientes = calculated
+		mode: import
+		source =
+				-- generado desde fase4/coeficientes_regresion.csv; no editar aquí
+				DATATABLE ( "Variable", STRING, "Tipo", STRING, "Coeficiente", DOUBLE, "CambioPct", DOUBLE, "Magnitud", DOUBLE, "Efecto", STRING,
+				    {
+				        { "Mes: 12", "Categoría", 1.809932, 5.110035, 1.809932, "Aumenta el devengado" },
+				        { "PIM del año", "Numérica (log, estandarizada)", 1.423327, 3.150908, 1.423327, "Aumenta el devengado" },
+				        { "Mes: 11", "Categoría", 1.086736, 1.964582, 1.086736, "Aumenta el devengado" },
+				        { "Mes: 7", "Categoría", 1.059838, 1.885904, 1.059838, "Aumenta el devengado" },
+				        { "Mes: 6", "Categoría", 1.054245, 1.869809, 1.054245, "Aumenta el devengado" },
+				        { "Mes: 3", "Categoría", 1.044478, 1.841914, 1.044478, "Aumenta el devengado" },
+				        { "Mes: 10", "Categoría", 1.042714, 1.836907, 1.042714, "Aumenta el devengado" },
+				        { "Mes: 8", "Categoría", 1.038024, 1.823633, 1.038024, "Aumenta el devengado" },
+				        { "Mes: 9", "Categoría", 1.022236, 1.779401, 1.022236, "Aumenta el devengado" },
+				        { "Mes: 5", "Categoría", 1.014238, 1.757261, 1.014238, "Aumenta el devengado" },
+				        { "Mes: 4", "Categoría", 0.922062, 1.51447, 0.922062, "Aumenta el devengado" },
+				        { "Mes: 2", "Categoría", 0.602899, 0.82741, 0.602899, "Aumenta el devengado" },
+				        { "Función: EDUCACION", "Categoría", 0.465669, 0.59308, 0.465669, "Aumenta el devengado" },
+				        { "Función: SALUD", "Categoría", 0.405908, 0.500664, 0.405908, "Aumenta el devengado" },
+				        { "Función: ORDEN PUBLICO Y SEGURIDAD", "Categoría", -0.284632, -0.247709, 0.284632, "Reduce el devengado" },
+				        { "Función: CULTURA Y DEPORTE", "Categoría", 0.243181, 0.2753, 0.243181, "Aumenta el devengado" },
+				        { "Fuente: RECURSOS ORDINARIOS", "Categoría", -0.199162, -0.180583, 0.199162, "Reduce el devengado" },
+				        { "Función: SANEAMIENTO", "Categoría", 0.180431, 0.197733, 0.180431, "Aumenta el devengado" },
+				        { "Ratio de inversión", "Numérica (estandarizada)", -0.168093, -0.154725, 0.168093, "Reduce el devengado" },
+				        { "Función: PLANEAMIENTO, GESTION Y RESERVA DE CONTINGENCIA", "Categoría", 0.157662, 0.170771, 0.157662, "Aumenta el devengado" },
+				        { "Función: TRANSPORTE", "Categoría", 0.116495, 0.123551, 0.116495, "Aumenta el devengado" },
+				        { "Nivel: R", "Categoría", 0.113787, 0.120513, 0.113787, "Aumenta el devengado" },
+				        { "Fuente: RECURSOS POR OPERACIONES OFICIALES DE CREDITO", "Categoría", -0.105582, -0.100199, 0.105582, "Reduce el devengado" },
+				        { "Función: VIVIENDA Y DESARROLLO URBANO", "Categoría", 0.077366, 0.080438, 0.077366, "Aumenta el devengado" },
+				        { "Fuente: RECURSOS DETERMINADOS", "Categoría", -0.033149, -0.032606, 0.033149, "Reduce el devengado" },
+				        { "Recaudado del mes", "Numérica (log, estandarizada)", 0.017901, 0.018062, 0.017901, "Aumenta el devengado" },
+				        { "Recaudado del mes anterior", "Numérica (log, estandarizada)", 0.013089, 0.013176, 0.013089, "Aumenta el devengado" }
+				    }
+				)

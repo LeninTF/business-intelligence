@@ -30,9 +30,21 @@ locales con unidades ejecutoras en el departamento de Ica), **2021–2026**, con
   siempre con Power BI Desktop **CERRADO**. Antes de escribir comprueba campos contra los `.tmdl` y la cuadrícula; al final
   ejecuta `powerbi-report-author validate`. Lo que se edite a mano en el informe desde Desktop se pierde al regenerar si
   no se copia al YAML.
-- Orden al regenerar todo: primero `generar_tmdl.py` (modelo), luego `generar_informe.py` (informe).
+- **Predicción (fase 4):** `powershell -ExecutionPolicy Bypass -File scriptsase4un.ps1` (entorno propio en
+  `scripts/fase4/.venv`). `reg_entrenamiento.py` replica `Reg_Entrenamiento` con DuckDB y `regresion_devengado.py`
+  (también es el script del visual de Python) escribe en `fase4/` los coeficientes, las métricas, el PNG, la robustez
+  con PIA, las correlaciones de fuga y el contraste ETS. `generar_tmdl.py` convierte esos CSV en `Tab_Coeficientes`,
+  `Tab_Metricas` y `Tab_Backtest_ETS` (DATATABLE). El equipo solo edita a mano `fase4/backtest_ets.csv` (los 3
+  pronósticos de V1).
+- Orden al regenerar todo: `scriptsase4un.ps1` (si cambiaron los datos), `generar_tmdl.py` (modelo) y
+  `generar_informe.py` (informe).
+- El pronóstico ETS (panel Análisis) se configura a mano en Desktop: PBIR no documenta `forecast.transform`. La clave
+  `conservar: [forecast]` del YAML lo copia del `visual.json` guardado al regenerar.
 - `fase3/` (tablero): `lista_revision.md` (valores esperados por visual) y `CAMBIOS_ESPECIFICACION.md`.
-- `docs/guia_tablero.md`: guía de sustentación (visual por visual, trazabilidad P/K y guion de demo).
+- `docs/guia_tablero.md`: guía de sustentación (visual por visual, trazabilidad P/K, pasos manuales de la página 7 y
+  guion de demo).
+- `fase4/` (predicción): `CAMBIOS_ESPECIFICACION.md`, `consultas_validacion_pred.dax` + `totales_esperados_pred.csv`,
+  `PRUEBA_SIN_PYTHON.md`. Análisis (criterio 6): `docs/analisis_prediccion.md`.
 - `fase1/` (ETL) y `fase2/` (modelo): totales esperados, consultas de validación DAX y `CAMBIOS_ESPECIFICACION.md`, con las diferencias respecto de la especificación y los pendientes.
 - `docs/diccionario_datos.md` y `docs/modelo_relaciones.md`: diccionario y diagrama del modelo final.
 - Comprobar nombres de columnas: `python scripts/fase0/fase0.py --verificar-config`. Revisa `config_propuesta.pq` y `etl.pq`.
@@ -49,8 +61,14 @@ locales con unidades ejecutoras en el departamento de Ica), **2021–2026**, con
 - **D7** Meta del K4 (participación del gasto social): ≥ 45 %.
 - **D6** MANSURLA se queda dentro del filtro de Ica.
 - **D8** Fecha de descarga de los datos del MEF: 07/12/2026.
-- **D9** Informe de 6 páginas (Iteración 4): 1 Resumen, 2 Entidades, 3 Fuentes, 4 Social e inversión, 5 Detalle de UE
-  (drill-through, oculta), 6 Calidad y notas. La predicción (P2 pronóstico, P3) es la Iteración 5 y se agrega al mismo YAML.
+- **D9** Informe de 7 páginas: 1 Resumen, 2 Entidades, 3 Fuentes, 4 Social e inversión, 5 Detalle de UE
+  (drill-through, oculta), 6 Calidad y notas, 7 Predicción 2026–2027 (Iteración 5: 1280 × 1640, sin segmentador de Año).
+- **D10** Predicción:
+  - ETS nativo: V1 (prueba) con longitud 3, omitir 3, estacionalidad 12 e IC 95 %; V2 con 15 meses (2026-10 a
+    2027-12), omitir 0, estacionalidad 12 e IC 95 %.
+  - Regresión: Y = devengado por UE y mes; X = Recaudado, Recaudado_t1, PIM, NivelGobierno, FuentePrincipal,
+    FuncionPrincipal, Mes y RatioInversion; prueba = últimos 12 meses; robustez con PIA.
+  - Métricas R², MAE, RMSE y WAPE (sin MAPE en la regresión).
 - Frases dinámicas con `FORMAT(…, "es-ES")`: es-PE usa punto decimal en Windows.
 - `pValorTipoProyecto = "PROYECTO"`; `pAliasColumnas = {{"ANO_DOC","ANO_EJE"}}`; UTF-8 (65001), separador coma.
 

@@ -1,0 +1,88 @@
+// ============================================================================================
+// Iteración 5 · B1 — Consultas de validación de la PREDICCIÓN (no son medidas)
+// Dónde: Power BI Desktop → Vista de consultas DAX → pegar UNA consulta (desde EVALUATE) → Ejecutar.
+// Comparar con fase4/totales_esperados_pred.csv (lo escribe scripts/fase4/reg_entrenamiento.py desde datos_ica/):
+// el número de cada consulta = columna "prueba", el nombre de cada columna = "indicador" y la primera columna,
+// cuando la hay, = "detalle". Diferencia aceptable: < 0.01 en soles y < 0.0001 en RatioInversion.
+// Si algo no cuadra: enviar la consulta, el valor de Power BI y el del CSV.
+// ============================================================================================
+
+
+// ---- 1 Reg_Entrenamiento: filas, rango de meses, sumas de Y y de cada X numérica, conteos de cada X categórica ----
+EVALUATE
+ROW (
+    "Filas",                     COUNTROWS ( Reg_Entrenamiento ),
+    "UE distintas",              DISTINCTCOUNT ( Reg_Entrenamiento[SEC_EJEC] ),
+    "Meses distintos",           DISTINCTCOUNT ( Reg_Entrenamiento[FechaMes] ),
+    "Primer mes",                FORMAT ( MIN ( Reg_Entrenamiento[FechaMes] ), "yyyy-mm-dd" ),
+    "Último mes",                FORMAT ( MAX ( Reg_Entrenamiento[FechaMes] ), "yyyy-mm-dd" ),
+    "Suma Devengado",            SUM ( Reg_Entrenamiento[Devengado] ),
+    "Suma Recaudado",            SUM ( Reg_Entrenamiento[Recaudado] ),
+    "Suma Recaudado_t1",         SUM ( Reg_Entrenamiento[Recaudado_t1] ),
+    "Suma PIM",                  SUM ( Reg_Entrenamiento[PIM] ),
+    "Suma PIA",                  SUM ( Reg_Entrenamiento[PIA] ),
+    "Suma RatioInversion",       SUM ( Reg_Entrenamiento[RatioInversion] ),
+    "Distintos NivelGobierno",   DISTINCTCOUNTNOBLANK ( Reg_Entrenamiento[NivelGobierno] ),
+    "Vacíos NivelGobierno",      COUNTBLANK ( Reg_Entrenamiento[NivelGobierno] ) + 0,
+    "Distintos FuncionPrincipal", DISTINCTCOUNTNOBLANK ( Reg_Entrenamiento[FuncionPrincipal] ),
+    "Vacíos FuncionPrincipal",   COUNTBLANK ( Reg_Entrenamiento[FuncionPrincipal] ) + 0,
+    "Distintos FuentePrincipal", DISTINCTCOUNTNOBLANK ( Reg_Entrenamiento[FuentePrincipal] ),
+    "Vacíos FuentePrincipal",    COUNTBLANK ( Reg_Entrenamiento[FuentePrincipal] ) + 0,
+    "Distintos Mes",             DISTINCTCOUNTNOBLANK ( Reg_Entrenamiento[Mes] ),
+    "Vacíos Mes",                COUNTBLANK ( Reg_Entrenamiento[Mes] ) + 0
+)
+
+
+// ---- 2 Filas por categoría (si no cuadra: diferencia en la función o fuente con mayor PIM) ----
+EVALUATE
+UNION (
+    SELECTCOLUMNS ( SUMMARIZECOLUMNS ( Reg_Entrenamiento[NivelGobierno], "n", COUNTROWS ( Reg_Entrenamiento ) ),
+                    "detalle", "NivelGobierno = " & Reg_Entrenamiento[NivelGobierno], "Filas", [n] ),
+    SELECTCOLUMNS ( SUMMARIZECOLUMNS ( Reg_Entrenamiento[FuncionPrincipal], "n", COUNTROWS ( Reg_Entrenamiento ) ),
+                    "detalle", "FuncionPrincipal = " & Reg_Entrenamiento[FuncionPrincipal], "Filas", [n] ),
+    SELECTCOLUMNS ( SUMMARIZECOLUMNS ( Reg_Entrenamiento[FuentePrincipal], "n", COUNTROWS ( Reg_Entrenamiento ) ),
+                    "detalle", "FuentePrincipal = " & Reg_Entrenamiento[FuentePrincipal], "Filas", [n] )
+)
+ORDER BY [detalle]
+
+
+// ---- 3 Por año: sumas de Y y de las X numéricas, y filas ----
+EVALUATE
+VAR T = ADDCOLUMNS ( Reg_Entrenamiento, "anio", FORMAT ( Reg_Entrenamiento[FechaMes], "yyyy" ) )
+RETURN
+    GROUPBY (
+        T, [anio],
+        "Suma Devengado",      SUMX ( CURRENTGROUP (), Reg_Entrenamiento[Devengado] ),
+        "Suma Recaudado",      SUMX ( CURRENTGROUP (), Reg_Entrenamiento[Recaudado] ),
+        "Suma Recaudado_t1",   SUMX ( CURRENTGROUP (), Reg_Entrenamiento[Recaudado_t1] ),
+        "Suma PIM",            SUMX ( CURRENTGROUP (), Reg_Entrenamiento[PIM] ),
+        "Suma RatioInversion", SUMX ( CURRENTGROUP (), Reg_Entrenamiento[RatioInversion] ),
+        "Filas",               COUNTX ( CURRENTGROUP (), Reg_Entrenamiento[SEC_EJEC] )
+    )
+ORDER BY [anio]
+
+
+// ---- 4 Prueba del ETS: real de los 3 meses ocultos de V1, pronóstico copiado y MAPE ----
+// Pronostico y MAPE quedan vacíos hasta que se copien los 3 valores de V1 en fase4/backtest_ets.csv y se regenere.
+EVALUATE
+ADDCOLUMNS (
+    VALUES ( Tab_Backtest_ETS[FechaMes] ),
+    "Real Backtest ETS", [Real Backtest ETS],
+    "Pronostico",        CALCULATE ( MAX ( Tab_Backtest_ETS[Pronostico] ) ),
+    "MAPE Backtest ETS (los 3 meses)", [MAPE Backtest ETS]
+)
+ORDER BY Tab_Backtest_ETS[FechaMes]
+
+
+// ---- 5 Tablas estáticas: mismas filas que los CSV de fase4 y métricas de la página 7 ----
+// Esperado: Tab_Coeficientes = filas de fase4/coeficientes_regresion.csv (27); Tab_Metricas = 12;
+// R² Prueba, WAPE Prueba, MAE Prueba y R² Entrenamiento = fase4/metricas_regresion.csv.
+EVALUATE
+ROW (
+    "Filas Tab_Coeficientes", COUNTROWS ( Tab_Coeficientes ),
+    "Filas Tab_Metricas",     COUNTROWS ( Tab_Metricas ),
+    "R² Prueba",              [R² Prueba],
+    "WAPE Prueba",            [WAPE Prueba],
+    "MAE Prueba",             [MAE Prueba],
+    "R² Entrenamiento",       [R² Entrenamiento]
+)

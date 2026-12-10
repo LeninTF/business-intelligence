@@ -6,7 +6,8 @@
     "fuentes",
     "social_inversion",
     "detalle_ue",
-    "calidad"
+    "calidad",
+    "prediccion"
   ],
   "activePageName": "resumen"
 }

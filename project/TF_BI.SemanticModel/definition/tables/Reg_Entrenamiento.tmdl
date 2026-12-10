@@ -1,0 +1,172 @@
+/// Datos de entrenamiento de la regresión (§5.2.1, Iteración 5). Grano: unidad ejecutora × mes, solo hasta el corte; filas con devengado > 0 y PIM. Sin relaciones: los segmentadores no la filtran. La replica scripts/fase4/reg_entrenamiento.py. Sin Girado, Compromiso ni Certificado (fuga de información).
+table Reg_Entrenamiento
+	lineageTag: 313d7593-0cc2-5f7e-b0c9-efcf8bad9186
+
+	column SEC_EJEC
+		dataType: string
+		lineageTag: 6c9598f3-4e3e-5a4b-8a3b-761e3c5130c7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [SEC_EJEC]
+
+		annotation SummarizationSetBy = Automatic
+
+	column NivelGobierno
+		dataType: string
+		lineageTag: 07749a43-b296-5b3e-b203-9f9e939936ef
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [NivelGobierno]
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaMes
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cca36871-bb58-543a-995e-843c1e246327
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [FechaMes]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Devengado
+		dataType: double
+		formatString: \S\/\ #,##0
+		lineageTag: 6e8afb37-1988-5d28-995d-87fa0d3ea4bc
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Devengado]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Recaudado
+		dataType: double
+		formatString: \S\/\ #,##0
+		lineageTag: f4caf8b2-90fe-5f28-80a2-2abf9d7018a2
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Recaudado]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Recaudado_t1
+		dataType: double
+		formatString: \S\/\ #,##0
+		lineageTag: 745a5cd3-a0cb-5ccb-bea5-83f70f807366
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Recaudado_t1]
+
+		annotation SummarizationSetBy = Automatic
+
+	column PIM
+		dataType: double
+		formatString: \S\/\ #,##0
+		lineageTag: 6662a126-c4ff-558c-a8f4-f1dc99e79abc
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [PIM]
+
+		annotation SummarizationSetBy = Automatic
+
+	column PIA
+		dataType: double
+		formatString: \S\/\ #,##0
+		lineageTag: f90afa9f-b1f8-5d1a-8ecb-d7668126c87f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [PIA]
+
+		annotation SummarizationSetBy = Automatic
+
+	column RatioInversion
+		dataType: double
+		formatString: 0.0 %
+		lineageTag: 677ddd6d-a1a7-5b0e-8e5c-0df39dc8d207
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [RatioInversion]
+
+		annotation SummarizationSetBy = Automatic
+
+	column FuncionPrincipal
+		dataType: string
+		lineageTag: 3f4a5537-7e5a-5c72-8e32-d931bb25da8a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [FuncionPrincipal]
+
+		annotation SummarizationSetBy = Automatic
+
+	column FuentePrincipal
+		dataType: string
+		lineageTag: b9b4bb50-1d2b-5b67-9c5e-6c26aab55e4e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [FuentePrincipal]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: string
+		lineageTag: 90d03a89-678a-571d-894a-8ecb47f6dbfa
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Reg_Entrenamiento = calculated
+		mode: import
+		source =
+				VAR FinCorte = EOMONTH ( [_Fecha Corte], 0 )
+				VAR Base =
+				    SUMMARIZECOLUMNS (
+				        Dim_Entidad_UE[SEC_EJEC],
+				        Dim_Entidad_UE[NivelGobierno],
+				        Dim_Calendario[FechaMes],
+				        FILTER ( ALL ( Dim_Calendario[FechaMes] ), Dim_Calendario[FechaMes] <= FinCorte ),
+				        "Devengado", [Devengado Total]
+				    )
+				VAR ConX =
+				    ADDCOLUMNS (
+				        Base,
+				        "Recaudado", COALESCE ( [Recaudación Total], 0 ),
+				        -- La §5.2.1 usaba PREVIOUSMONTH dentro de CALCULATE: ese filtro se evalúa ANTES de la transición de contexto
+				        -- (sin el mes de la fila) y daba vacío. Aquí el mes anterior se calcula con EDATE sobre el mes de la fila.
+				        "Recaudado_t1",
+				            VAR MesFila = Dim_Calendario[FechaMes]
+				            RETURN COALESCE ( CALCULATE ( [Recaudación Total], Dim_Calendario[FechaMes] = EDATE ( MesFila, -1 ) ), 0 ),
+				        "PIM", [PIM Vigente],
+				        "PIA", [PIA Inicial],
+				        -- Sin proyectos el numerador es vacío: 0, para no perder la fila en el script (descarta vacíos)
+				        "RatioInversion", COALESCE ( DIVIDE ( CALCULATE ( [PIM Vigente], Dim_Proyecto[EsProyecto] = TRUE () ), [PIM Vigente] ), 0 ),
+				        -- Función y fuente con mayor PIM de la UE en el año (PIM Vigente ya mira el año completo); empate: el mayor nombre
+				        "FuncionPrincipal",
+				            CALCULATE ( MAXX ( TOPN ( 1, VALUES ( Dim_ClasificadorFuncional[FUNCION_NOMBRE] ), [PIM Vigente] ),
+				                               Dim_ClasificadorFuncional[FUNCION_NOMBRE] ) ),
+				        "FuentePrincipal",
+				            CALCULATE ( MAXX ( TOPN ( 1, VALUES ( Dim_FuenteRubro[FUENTE_NOMBRE] ), [PIM Vigente] ),
+				                               Dim_FuenteRubro[FUENTE_NOMBRE] ) ),
+				        -- Texto "01"…"12": es categórica (estacionalidad); como número, influenciadores clave la trataría como continua
+				        "Mes", FORMAT ( MONTH ( Dim_Calendario[FechaMes] ), "00" )
+				    )
+				RETURN
+				    SELECTCOLUMNS (
+				        FILTER ( ConX, [Devengado] > 0 && NOT ISBLANK ( [PIM] ) ),
+				        "SEC_EJEC",         Dim_Entidad_UE[SEC_EJEC],
+				        "NivelGobierno",    Dim_Entidad_UE[NivelGobierno],
+				        "FechaMes",         Dim_Calendario[FechaMes],
+				        "Devengado",        [Devengado],
+				        "Recaudado",        [Recaudado],
+				        "Recaudado_t1",     [Recaudado_t1],
+				        "PIM",              [PIM],
+				        "PIA",              [PIA],
+				        "RatioInversion",   [RatioInversion],
+				        "FuncionPrincipal", [FuncionPrincipal],
+				        "FuentePrincipal",  [FuentePrincipal],
+				        "Mes",              [Mes]
+				    )

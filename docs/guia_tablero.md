@@ -11,10 +11,13 @@ usa, cómo se lee y cómo recrearlo a mano en Power BI Desktop.
 
 ## Cómo está armado
 
-- **Lienzo:** 1280 × 720, con la misma cuadrícula en todas las páginas:
-  - cabecera azul (título, periodo y corte). El periodo (`Título Periodo`) y el corte (`_Fecha Corte`, formato
-    `yyyy-mm`) son tarjetas con texto blanco y **relleno de tarjeta desactivado** (Formato → Tarjetas → Fondo:
-    desactivado); con el relleno blanco por defecto el texto no se veía;
+- **Lienzo:** 1280 × 720, con la misma cuadrícula en todas las páginas. La página 7 es más alta (1280 × 1640, se
+  recorre hacia abajo) y conserva las mismas franjas de arriba:
+  - cabecera azul (título, periodo y corte). El periodo (`Título Periodo`) y el corte (`Texto Corte`, "2026-09") son
+    **tarjetas clásicas** (A1-bis) con el fondo desactivado: valor en blanco y etiqueta en gris claro. La tarjeta nueva
+    tenía tres fondos blancos propios y tapaba el texto. Para recrearlas: visual **Tarjeta** (no "Tarjeta (nueva)") →
+    Formato → General → Efectos → Fondo: desactivado; Valor de llamada: blanco, 12 pt; Etiqueta de categoría: gris
+    claro, 9 pt;
   - franja de segmentadores (páginas 1 a 5);
   - frase de hallazgo;
   - cuerpo.
@@ -36,7 +39,13 @@ usa, cómo se lee y cómo recrearlo a mano en Power BI Desktop.
   - `Hallazgo Pág 1…4`: frase dinámica;
   - `% Transferencias`;
   - `Mensaje UE Bajo Meta K1` y `Mensaje Proyectos`: subtítulos que avisan cuando una tabla queda vacía;
-  - `Título Detalle UE` y `_UE Elegida` (oculta): página de detalle.
+  - `Título Detalle UE` y `_UE Elegida` (oculta): página de detalle;
+  - `Texto Corte`: corte como texto para la cabecera;
+  - `Hallazgo Pág 7`: frase de la página de predicción.
+- **Medidas de la carpeta Predicción:** `Real Backtest ETS`, `MAPE Backtest ETS`, `R² Prueba`, `R² Entrenamiento`,
+  `WAPE Prueba`, `MAE Prueba` y `RMSE Prueba`.
+- **Tablas de la predicción (sin relaciones):** `Reg_Entrenamiento` (DAX, UE × mes) y `Tab_Coeficientes`,
+  `Tab_Metricas` y `Tab_Backtest_ETS` (DATATABLE que `generar_tmdl.py` escribe desde los CSV de `fase4/`).
 - **Metas (`Meta K1…K8`):** devuelven BLANK cuando no hay devengado. Así los gráficos por año no muestran 2027.
 - **Gráficos por año que no usan el segmentador de Año:** "avance por año", "composición", "K8 por año", "K5 por año"
   y "K4 por año" muestran siempre 2021–2026. Así se ve la tendencia aunque esté seleccionado 2026 (Formato → Editar
@@ -177,6 +186,9 @@ Para el Gerente de Planeamiento: en 10 segundos, ¿vamos bien este año?
   `[PIM Vigente]` y `[% Avance Ejecución]`.
 - **Cómo se lee:** abre con todos los niveles desplegados: primero el nivel (Regional o Local), dentro cada provincia y
   dentro cada UE, con sus subtotales. Muestra dónde se concentra el gasto. Con los botones + y − se contrae un nivel.
+- **Cómo queda abierta (A4-bis):** PBIR guarda el estado de *Expandir → Todo* en dos lugares: `"active": true` en los
+  campos de fila abiertos (nivel y provincia) e `isPinned: true` en cada nivel con hijos. El generador escribe eso
+  (`expandir: true` en el YAML). Columnas de valores parejas (220 px) y la de nombres de 520 px.
 - **Cómo recrearlo:**
   1. Insertar una **Matriz**. Filas: los 3 campos, en ese orden. Valores: las 3 medidas, renombradas.
   2. Ordenar por Devengado descendente.
@@ -343,14 +355,116 @@ Para el Gerente de Planeamiento: en 10 segundos, ¿vamos bien este año?
 
 ---
 
+## Página 7 · Predicción 2026–2027 (P2 pronóstico, P3; criterios 5 y 6)
+
+- **Página alta:** 1280 × 1640, ajustada al ancho; se recorre hacia abajo. Tiene la misma cabecera, la franja de
+  segmentadores y la frase de hallazgo.
+- **Sin segmentador de Año:** el pronóstico necesita la serie completa (2021-01 a 2026-09). En su lugar hay un aviso.
+  Nivel, Provincia y Grupo de recurso siguen sincronizados con las otras páginas y filtran V1, V2 y la tabla de la
+  prueba. La regresión (`Reg_Entrenamiento`, `Tab_*`) no tiene relaciones: no responde a los segmentadores.
+- **Frase (`Hallazgo Pág 7`) · P2, P3:**
+  - R² y WAPE de la prueba de la regresión;
+  - la variable de mayor peso y la numérica de mayor peso (de `Tab_Coeficientes`);
+  - el error del ETS (`MAPE Backtest ETS`), o el aviso de que faltan los 3 valores de V1.
+
+### V1 · Prueba del pronóstico (backtesting) · P2
+- **Campos:** eje `Dim_Calendario[FechaMes]` (campo, no jerarquía) con **eje continuo**; valor `[Devengado Total]`. Una
+  sola medida, sin leyenda: si no, la opción Previsión no aparece.
+- **Pronóstico: se configura a mano** (ver "Pasos manuales" abajo). PBIR guarda esos parámetros en
+  `forecast.transform`, que el catálogo de `powerbi-report-author` no documenta (tipo "unknown"). Por eso el generador no
+  los escribe. Una vez configurados en Desktop y guardados, el generador los **conserva** al regenerar
+  (`conservar: [forecast]` en el YAML).
+- **Cómo se lee:** la línea real llega hasta set-2026. El pronóstico "olvida" jul, ago y set y los vuelve a predecir;
+  la distancia entre los dos es el error de la prueba.
+- **Tarjeta "Error del pronóstico en la prueba":** `[MAPE Backtest ETS]`. Muestra "—" hasta copiar los 3 valores.
+- **Tabla "Prueba: real frente a pronóstico V1":**
+  - `Tab_Backtest_ETS[FechaMes]`;
+  - `[Real Backtest ETS]`: devengado real de Ica, sin filtros;
+  - `Tab_Backtest_ETS[Pronostico]`: lo que se copió de V1.
+
+### V2 · Pronóstico oct-2026 a dic-2027 · P2 (K5)
+- **Campos:** iguales que V1.
+- **Pronóstico:** 15 meses, sin ignorar puntos, estacionalidad 12 e IC 95 %.
+- **Cómo se lee:** línea del pronóstico con la banda sombreada del IC 95 %. Repite el pico de diciembre, y la banda se
+  ensancha hacia 2027. Los totales (cierre de 2026 y 2027) se leen con la descripción emergente; ver
+  `docs/analisis_prediccion.md`.
+
+### Regresión: respaldo nativo (§5.3) · P3
+Estos visuales se ven aunque la PC no tenga Python.
+- **Nota:** "la regresión muestra asociaciones, no prueba causalidad…".
+- **Coeficientes:** barras apiladas de `Tab_Coeficientes`:
+  - categoría `Variable`; valor `Coeficiente`; color por `Efecto` (aumenta / reduce);
+  - ordenadas por `Magnitud` (de mayor a menor peso);
+  - la descripción emergente da `CambioPct`: el % de cambio del devengado.
+- **Tarjetas:** `[R² Prueba]`, `[WAPE Prueba]`, `[MAE Prueba]` (millones por UE y mes) y `[R² Entrenamiento]`, desde
+  `Tab_Metricas`.
+- **Influenciadores clave:**
+  - Analizar: `Reg_Entrenamiento[Devengado]` (suma).
+  - Explicar por: Recaudado, Recaudado_t1, PIM, RatioInversion, NivelGobierno, FuentePrincipal, FuncionPrincipal y Mes.
+  - Expandir por: SEC_EJEC y FechaMes, que fijan el grano UE × mes.
+  - `Mes` es texto ("01"…"12") para que se trate como categoría.
+- **Imagen fija:** `fase4/regresion_devengado.png`, registrada como recurso del informe (RegisteredResources). Es la
+  misma figura que dibuja el visual de Python.
+
+### Visual de Python · P3
+- **Script:** `scripts/fase4/regresion_devengado.py`. El generador lo copia dentro del visual: es el mismo archivo que
+  corre fuera de Power BI, así que hay una sola versión del script.
+- **Campos (todos sin resumir, de `Reg_Entrenamiento`):** SEC_EJEC, FechaMes, Devengado, Recaudado, Recaudado_t1, PIM,
+  RatioInversion, NivelGobierno, FuentePrincipal, FuncionPrincipal y Mes. SEC_EJEC y FechaMes evitan que Power BI junte
+  filas repetidas.
+- **Necesita:** Python con pandas, numpy, matplotlib y scikit-learn. En una PC sin Python solo este visual muestra un
+  aviso; ver `fase4/PRUEBA_SIN_PYTHON.md`.
+
+### Pasos manuales (una vez, en la PC del equipo)
+1. **Python:** *Archivo → Opciones y configuración → Opciones → Scripts de Python* → elegir la carpeta de Python.
+   - Antes, en una terminal: `pip install pandas numpy matplotlib scikit-learn`.
+   - Al abrir el informe, si aparece "Habilitar objetos visuales de script", pulsar **Habilitar**.
+2. **Pronóstico de V1:**
+   1. Seleccionar V1 → panel *Visualizaciones* → ícono **Análisis** (lupa) → **Previsión** → Activar → *Opciones*:
+      - Unidades = **Puntos**;
+      - Longitud de la previsión = **3**;
+      - Omitir los últimos = **3** puntos;
+      - Intervalo de confianza = **95 %**;
+      - Estacionalidad = **12** puntos (escribirlo; no dejarlo en automático).
+   2. **Aplicar**.
+3. **Pronóstico de V2:** igual, con longitud = **15**, omitir los últimos = **0**, IC **95 %** y estacionalidad **12**.
+4. Si *Previsión* no aparece en el panel:
+   - revisar que el eje sea `FechaMes` (campo, no jerarquía) y que el tipo de eje sea **Continuo**;
+   - revisar que haya una sola medida y ninguna leyenda.
+5. **Guardar** (Ctrl + S). El pronóstico queda en el `visual.json` de `prediccion/v1_prueba` y `prediccion/v2_pronostico`,
+   y el generador lo conserva al regenerar. Enviar esos dos archivos para fijarlos también en el YAML.
+6. **Prueba del ETS:**
+   1. Quitar los filtros de Nivel, Provincia y Grupo.
+   2. Pasar el mouse por jul, ago y set de 2026 en la línea de pronóstico de V1.
+   3. Copiar el valor pronosticado de cada mes, en soles y sin separadores, en `fase4/backtest_ets.csv` (columna
+      `Pronostico`).
+   4. Cerrar Power BI y ejecutar `python scripts/fase1/generar_tmdl.py`.
+   5. Abrir de nuevo: la tarjeta y la frase muestran el MAPE.
+7. **Si la imagen no se ve:** *Insertar → Imagen* → `fase4/regresion_devengado.png`, en la misma posición
+   (16, 768, 1248 × 424), y avisar.
+8. **Si el visual de Python sale vacío o sin script:**
+   1. Seleccionarlo → editor de scripts (abajo).
+   2. Pegar el contenido de `scripts/fase4/regresion_devengado.py` → ▶ Ejecutar.
+   3. Avisar.
+
+### Cómo recrear la página a mano
+1. Duplicar la página 6 para conservar la cabecera; en *Formato de página → Lienzo* poner alto 1640.
+2. Copiar desde la página 1 los segmentadores Nivel, Provincia y Grupo (*Sincronizar* al pegar).
+3. Insertar V1 y V2 (*Gráfico de líneas*), la tarjeta y la tabla de la prueba, las barras de coeficientes, las cuatro
+   tarjetas, *Influenciadores clave*, la imagen y el visual de Python (*Objeto visual de Python*), con los campos de
+   arriba.
+4. Seguir los pasos manuales.
+
+---
+
 ## Trazabilidad: preguntas y KPI → página y visual
 
 | Código | Pregunta o KPI | Página · visual |
 |---|---|---|
 | P1 | UE y funciones con menor avance y PIM sin ejecutar | 2 · tabla de UE, barras por provincia, matriz nivel → provincia → UE, frase · 1 · avance por año · 4 · devengado por función · 5 · detalle |
 | P2 | Concentración en el 4.º trimestre y su corrección | 3 · K5 por año, recaudado vs devengado mensual · 1 · tarjeta K5 |
-| P2 | Pronóstico mensual 2027 con IC 95 % | **Iteración 5** |
-| P3 | Regresión: recaudación del mes y del mes anterior → devengado | **Iteración 5** |
+| P2 | Pronóstico mensual 2027 con IC 95 % | 7 · V1 (prueba) + MAPE, V2 (pronóstico 15 meses), frase |
+| P3 | Regresión: recaudación del mes y del mes anterior → devengado | 7 · coeficientes, tarjetas R²/WAPE/MAE, influenciadores clave, imagen, visual de Python, frase |
 | P4 | Proyectos (CUI) con saldo y brecha costo–devengado | 4 · dispersión, tabla de brecha · 5 · proyectos de la UE |
 | P5 | Dependencia de transferencias frente a recaudación propia | 3 · composición, % transferencias, K8 por año, recaudado vs devengado, frase · 5 · devengado por grupo |
 | P6 | Avance YTD frente a años anteriores y UE en riesgo | 1 · tarjetas K1 y K6, avance por mes, YTD vs SPLY, tabla de UE en riesgo, frase |
@@ -365,7 +479,7 @@ Para el Gerente de Planeamiento: en 10 segundos, ¿vamos bien este año?
 
 ---
 
-## Guion de demo (5 minutos)
+## Guion de demo (6 minutos)
 
 1. **(0:00–0:40) Contexto.** Página 1 con Año = 2026: "Ejecución presupuestal del GORE Ica y las municipalidades,
    datos del MEF al corte de setiembre de 2026". Señalar la cabecera: periodo y corte.
@@ -390,7 +504,13 @@ Para el Gerente de Planeamiento: en 10 segundos, ¿vamos bien este año?
 6. **(4:20–5:00) Página 6 · confianza en los datos.**
    - Balance de registros (control = 0 en F1, F2 y F3) y verificación de datos personales.
    - Alcance: Gobierno Nacional excluido (S/ 1,647.0 M), MANSURLA incluida.
-   - Cierre: "la predicción (P2 2027 y P3) se presenta en la siguiente iteración".
+7. **(5:00–6:00) Página 7 · predicción (P2, P3).**
+   - Leer la frase.
+   - V1: "el ETS oculta jul–set y los vuelve a predecir con un error de X %" (tarjeta MAPE).
+   - V2: el pronóstico hasta dic-2027 con su banda del 95 %. Señalar el pico de diciembre y el cierre esperado de 2026.
+   - Bajar a la regresión: pesan el mes (diciembre ×6) y el PIM; la recaudación casi nada (respuesta a P3).
+   - Con PIA el R² de prueba cae de 0.61 a 0.42.
+   - Cierre: "explica, no prueba causalidad"; si la PC no tiene Python, la imagen y las barras muestran lo mismo.
 
 ---
 

@@ -7,7 +7,7 @@ Fuentes (las únicas que se editan):
 Genera (y sobrescribe) en project/TF_BI.Report/:
   definition/pages/                         todas las páginas (se borra y se escribe de nuevo)
   definition/report.json                    solo el registro del tema propio
-  StaticResources/RegisteredResources/      el archivo del tema
+  StaticResources/RegisteredResources/      el archivo del tema y las imágenes (tipo image)
 Antes de escribir comprueba que cada tabla, columna, medida y jerarquía exista en los .tmdl del modelo; si algo
 falta, termina sin escribir nada. Al final ejecuta `powerbi-report-author validate` y falla si hay errores.
 Power BI Desktop debe estar CERRADO.
@@ -255,6 +255,17 @@ def construir_visual(v, pagina_id, orden, modelo, errores):
         tarjeta(v, obj, vco)
     elif tipo == "card":
         tarjeta_clasica(obj, vco)
+    elif tipo == "image":
+        # Iteración 5: imagen registrada en RegisteredResources (respaldo nativo §5.3); el archivo lo copia main()
+        archivo = recurso_imagen(v["imagen"])
+        obj["image"] = [props(sourceType=lit("image"), sourceFile={"image": {
+            "name": lit(Path(v["imagen"]).name),
+            "url": {"expr": {"ResourcePackageItem": {"PackageName": "RegisteredResources", "PackageType": 1, "ItemName": archivo}}},
+            "scaling": lit("Fit")}})]
+        obj["imageScaling"] = [props(imageScalingType=lit("Fit"))]
+    elif tipo == "pythonVisual":
+        # Iteración 5: el script es el mismo archivo que corre fuera de Power BI (una sola fuente)
+        obj["script"] = [props(source=lit((RAIZ / v["script"]).read_text(encoding="utf-8")), provider=lit("Python"))]
     elif tipo == "slicer":
         obj["data"] = [props(mode=lit("Dropdown"))]
         obj["header"] = [props(show=lit(True), text=lit(v["encabezado"]))]
@@ -324,7 +335,7 @@ def tarjeta(v, obj, vco):
         obj["accentBar"] = [props("default", show=lit(True), position=lit("Left"), width=num(4), color=color("#1F3A5F"))]
         pad = num(0)
     else:
-        grande = 20 if v.get("kpi") else 28
+        grande = v.get("tamano_valor") or (20 if v.get("kpi") else 28)
         obj["value"] = [props("default", fontSize=num(grande), showBlankAs=lit("—"))]
         obj["label"] = [props("default", show=lit(True), text=lit(v["etiqueta"]), fontSize=num(9), textWrap=lit(True))]
     if v.get("formato_valor"):
@@ -343,6 +354,9 @@ def grafico(v, tipo, obj, vco, campos, todos, modelo, errores):
         obj["lineStyles"] = [props(lineChartType=lit("linear"))]
     if tipo == "lineChart":
         obj["labels"] = [props(show=lit(False))]
+    if v.get("eje_continuo"):
+        # eje de fecha continuo: requisito del pronóstico (panel Análisis → Previsión, §5.1)
+        obj["categoryAxis"] = [props(axisType=lit("Scalar"))]
     if tipo == "lineClusteredColumnComboChart":
         # Eje Y fijo (eje_y: [inicio, fin]) y el secundario oculto con la MISMA escala: la meta (Y2) se lee contra las columnas
         eje = v.get("eje_y") or [0]
@@ -451,7 +465,7 @@ def construir_pagina(pag, conf, modelo, errores):
     lista = []
     for bloque in pag.get("comunes", []):
         for v in conf["comunes"][bloque]:
-            if v["id"] == "periodo" and pag.get("sin_periodo"):
+            if v["id"] == "periodo" and pag.get("sin_periodo") or v["id"] in pag.get("omitir", []):
                 continue
             lista.append(v)
             if v["id"] == "fondo_cabecera":
@@ -461,10 +475,13 @@ def construir_pagina(pag, conf, modelo, errores):
     for d in {i for i in ids if ids.count(i) > 1}:
         errores.append(f"{pag['id']}: id de visual repetido: {d}")
     visuales = [(v, construir_visual(v, pag["id"], i, modelo, errores)) for i, v in enumerate(lista)]
-    revisar_lienzo(pag["id"], lista, conf["lienzo"], errores)
+    # alto: página más alta que el lienzo (se recorre con desplazamiento vertical; ajustada al ancho)
+    lienzo = {**conf["lienzo"], "alto": pag.get("alto", conf["lienzo"]["alto"])}
+    revisar_lienzo(pag["id"], lista, lienzo, errores)
 
-    page = {"$schema": ESQ_PAGINA, "name": pag["id"], "displayName": pag["nombre"], "displayOption": "FitToPage",
-            "height": conf["lienzo"]["alto"], "width": conf["lienzo"]["ancho"]}
+    page = {"$schema": ESQ_PAGINA, "name": pag["id"], "displayName": pag["nombre"],
+            "displayOption": "FitToWidth" if "alto" in pag else "FitToPage",
+            "height": lienzo["alto"], "width": lienzo["ancho"]}
     if pag.get("oculta"):
         page["visibility"] = "HiddenInViewMode"
     if pag.get("obtener_detalles"):
@@ -498,7 +515,18 @@ def revisar_lienzo(pid, lista, lienzo, errores):
                 errores.append(f"{pid}: {a[0]} se superpone con {b[0]}")
 
 
-# ------------------------------------------------------------------ tema y escritura
+# ------------------------------------------------------------------ tema, imágenes y escritura
+IMAGENES = {}   # ruta en el repo → nombre del archivo registrado (con hash, como el tema)
+
+
+def recurso_imagen(ruta):
+    origen = RAIZ / ruta
+    assert origen.exists(), f"falta la imagen {ruta}"
+    nombre = f"{origen.stem}-{hashlib.sha1(origen.read_bytes()).hexdigest()[:8]}{origen.suffix}"
+    IMAGENES[ruta] = nombre
+    return nombre
+
+
 def registrar_tema():
     contenido = TEMA.read_bytes()
     tema = json.loads(contenido)
@@ -510,6 +538,11 @@ def registrar_tema():
     for viejo in carpeta.glob(f"{nombre}-*.json"):
         viejo.unlink()
     escribir_json(carpeta / archivo, tema)
+    for ruta, img in IMAGENES.items():
+        stem = Path(ruta).stem
+        for viejo in carpeta.glob(f"{stem}-*{Path(ruta).suffix}"):
+            viejo.unlink()
+        shutil.copyfile(RAIZ / ruta, carpeta / img)
     ruta = DEF / "report.json"
     rep = json.loads(ruta.read_text(encoding="utf-8"))
     base = rep["themeCollection"]["baseTheme"]
@@ -517,7 +550,8 @@ def registrar_tema():
                                              "type": "RegisteredResources"}
     paquetes = [p for p in rep.get("resourcePackages", []) if p["type"] != "RegisteredResources"]
     paquetes.append({"name": "RegisteredResources", "type": "RegisteredResources",
-                     "items": [{"name": archivo, "path": archivo, "type": "CustomTheme"}]})
+                     "items": [{"name": archivo, "path": archivo, "type": "CustomTheme"}]
+                     + [{"name": img, "path": img, "type": "Image"} for img in IMAGENES.values()]})
     rep["resourcePackages"] = paquetes
     escribir_json(ruta, rep)
 
@@ -525,6 +559,18 @@ def registrar_tema():
 def escribir_json(ruta, datos):
     ruta.parent.mkdir(parents=True, exist_ok=True)
     ruta.write_text(json.dumps(datos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+
+def conservar_de_desktop(ruta, v, cont):
+    """conservar: [objeto] — copia ese objeto del visual.json actual (guardado por Desktop) al nuevo. Sirve para lo que
+    PBIR no documenta y el equipo configura a mano, como el pronóstico (forecast.transform, panel Análisis)."""
+    if not v.get("conservar") or not ruta.exists():
+        return
+    viejos = json.loads(ruta.read_text(encoding="utf-8")).get("visual", {}).get("objects", {})
+    for nombre in v["conservar"]:
+        if nombre in viejos:
+            cont["visual"].setdefault("objects", {})[nombre] = viejos[nombre]
+            print(f"  conservado de Desktop: {v['id']}.{nombre}")
 
 
 def validar():
@@ -550,6 +596,9 @@ def main():
         sys.exit(1)
 
     carpeta = DEF / "pages"
+    for pag, _, visuales in paginas:
+        for v, cont in visuales:
+            conservar_de_desktop(carpeta / pag["id"] / "visuals" / v["id"] / "visual.json", v, cont)
     if carpeta.exists():
         shutil.rmtree(carpeta)
     for pag, page, visuales in paginas:

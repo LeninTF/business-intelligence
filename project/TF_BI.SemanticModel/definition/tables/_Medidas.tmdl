@@ -735,6 +735,93 @@ table _Medidas
 		displayFolder: Visual
 		lineageTag: c50fe21a-4098-5c1c-9d38-437292e19744
 
+	/// Devengado real de Ica en cada mes de Tab_Backtest_ETS (2026-07 a 2026-09). Sin relación: usa TREATAS. Ignora los segmentadores, igual que los valores que se copian de V1 sin filtros.
+	measure 'Real Backtest ETS' =
+			CALCULATE (
+			    [Devengado Total],
+			    REMOVEFILTERS ( Dim_Calendario ),
+			    REMOVEFILTERS ( Dim_Entidad_UE ),
+			    REMOVEFILTERS ( Dim_Ubigeo ),
+			    REMOVEFILTERS ( Dim_FuenteRubro ),
+			    TREATAS ( VALUES ( Tab_Backtest_ETS[FechaMes] ), Dim_Calendario[FechaMes] )
+			)
+		formatString: \S\/\ #,##0
+		displayFolder: Predicción
+		lineageTag: ebb7713d-d0ee-5f70-af54-06932262ef4b
+
+	/// Error porcentual absoluto medio (MAPE) del pronóstico ETS en los 3 meses de prueba (§5.1). Vacío hasta que el equipo copie los 3 pronósticos de V1 en fase4/backtest_ets.csv. Aquí sí vale el MAPE: el devengado mensual de Ica nunca es 0.
+	measure 'MAPE Backtest ETS' =
+			VAR Filas = FILTER ( Tab_Backtest_ETS, NOT ISBLANK ( Tab_Backtest_ETS[Pronostico] ) )
+			RETURN
+			    IF (
+			        COUNTROWS ( Filas ) = COUNTROWS ( Tab_Backtest_ETS ),
+			        AVERAGEX (
+			            Filas,
+			            VAR Real = [Real Backtest ETS]
+			            RETURN DIVIDE ( ABS ( Real - Tab_Backtest_ETS[Pronostico] ), Real )
+			        )
+			    )
+		formatString: 0.0 %
+		displayFolder: Predicción
+		lineageTag: 9db809ba-6a15-5fb2-a0b4-e3a0150362db
+
+	/// R² de la regresión en la prueba (últimos 12 meses), en soles. Sale de Tab_Metricas.
+	measure 'R² Prueba' =
+			CALCULATE ( MAX ( Tab_Metricas[Valor] ), Tab_Metricas[Metrica] = "R2", Tab_Metricas[Conjunto] = "Prueba" )
+		formatString: 0.00
+		displayFolder: Predicción
+		lineageTag: 90e48813-5f0a-585a-b17f-aa721acb34b9
+
+	/// R² de la regresión en el entrenamiento (2021-01 a 2025-09), en soles. Sale de Tab_Metricas.
+	measure 'R² Entrenamiento' =
+			CALCULATE ( MAX ( Tab_Metricas[Valor] ), Tab_Metricas[Metrica] = "R2", Tab_Metricas[Conjunto] = "Entrenamiento" )
+		formatString: 0.00
+		displayFolder: Predicción
+		lineageTag: 6b869d10-53c4-54c9-bb21-3ce44438c227
+
+	/// WAPE de la prueba: suma de los errores absolutos / suma del devengado real. Reemplaza al MAPE, que no sirve con meses de devengado cercano a 0.
+	measure 'WAPE Prueba' =
+			CALCULATE ( MAX ( Tab_Metricas[Valor] ), Tab_Metricas[Metrica] = "WAPE", Tab_Metricas[Conjunto] = "Prueba" )
+		formatString: 0.0 %
+		displayFolder: Predicción
+		lineageTag: 1cafd967-71db-5d1e-917d-d79a14f2c7ad
+
+	/// Error absoluto medio de la prueba, en soles por UE y mes. Sale de Tab_Metricas.
+	measure 'MAE Prueba' =
+			CALCULATE ( MAX ( Tab_Metricas[Valor] ), Tab_Metricas[Metrica] = "MAE", Tab_Metricas[Conjunto] = "Prueba" )
+		formatString: \S\/\ #,##0.00,,\ \M
+		displayFolder: Predicción
+		lineageTag: 16540b9d-19f0-5989-aaa5-2a851623ed10
+
+	/// Raíz del error cuadrático medio de la prueba, en soles por UE y mes. Sale de Tab_Metricas.
+	measure 'RMSE Prueba' =
+			CALCULATE ( MAX ( Tab_Metricas[Valor] ), Tab_Metricas[Metrica] = "RMSE", Tab_Metricas[Conjunto] = "Prueba" )
+		formatString: \S\/\ #,##0.00,,\ \M
+		displayFolder: Predicción
+		lineageTag: f45f784c-e3ff-5aa9-a2c6-0bdb1ac41421
+
+	/// Frase de la página 7: calidad de la regresión en la prueba, las variables que más pesan y el error del pronóstico ETS (o qué falta para calcularlo).
+	measure 'Hallazgo Pág 7' =
+			VAR TopVar = MAXX ( TOPN ( 1, Tab_Coeficientes, Tab_Coeficientes[Magnitud] ), Tab_Coeficientes[Variable] )
+			VAR TopNum =
+			    MAXX (
+			        TOPN ( 1, FILTER ( Tab_Coeficientes, Tab_Coeficientes[Tipo] <> "Categoría" ), Tab_Coeficientes[Magnitud] ),
+			        Tab_Coeficientes[Variable]
+			    )
+			VAR Mape = [MAPE Backtest ETS]
+			RETURN
+			    "Regresión: explica el " & FORMAT ( [R² Prueba], "0.0 %", "en-US" )
+			        & " de la variación del devengado por UE y mes en los 12 meses de prueba (WAPE "
+			        & FORMAT ( [WAPE Prueba], "0.0 %", "en-US" ) & "); lo que más pesa es «" & TopVar & "» y, entre las numéricas, «"
+			        & TopNum & "». "
+			        & IF (
+			            ISBLANK ( Mape ),
+			            "Pronóstico ETS: falta copiar los 3 valores de la prueba (V1) en Tab_Backtest_ETS.",
+			            "Pronóstico ETS: error de " & FORMAT ( Mape, "0.0 %", "en-US" ) & " en los 3 meses de prueba (jul–set 2026)."
+			        )
+		displayFolder: Visual
+		lineageTag: fc063c37-04a8-5561-a550-175a83612202
+
 	column Medidas
 		dataType: int64
 		isHidden

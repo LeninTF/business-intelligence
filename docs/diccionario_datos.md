@@ -100,6 +100,17 @@ Todas sus columnas están **ocultas**. Para los visuales se usan las medidas de 
 - `Dim_Ubigeo[CodProvincia]`.
 - `Dim_ClasificadorFuncional[ClasifFuncKey]` y `Dim_FuenteRubro[FuenteRubroKey]`: llaves compuestas.
 
+### Tablas de la predicción (Iteración 5; sin relaciones)
+
+Los segmentadores no las filtran. Detalle en `fase4/CAMBIOS_ESPECIFICACION.md`.
+
+| Tabla | Origen | Grano | Columnas |
+|---|---|---|---|
+| `Reg_Entrenamiento` | DAX (`modelo/tablas_calculadas.dax`); réplica en `scripts/fase4/reg_entrenamiento.py` | UE × mes hasta el corte, con devengado > 0 y PIM | SEC_EJEC, NivelGobierno (R/M), FechaMes, **Devengado (Y)**, Recaudado, Recaudado_t1 (mes anterior), PIM, PIA (solo robustez), RatioInversion (PIM de proyectos / PIM), FuncionPrincipal y FuentePrincipal (mayor PIM de la UE en el año), Mes ("01"…"12") |
+| `Tab_Coeficientes` | DATATABLE desde `fase4/coeficientes_regresion.csv` | Una fila por coeficiente (27) | Variable, Tipo, Coeficiente, CambioPct (% de cambio del devengado), Magnitud (valor absoluto), Efecto |
+| `Tab_Metricas` | DATATABLE desde `fase4/metricas_regresion.csv` | Métrica × conjunto (12) | Metrica (R2, MAE, RMSE, WAPE, R2 en log, Filas), Conjunto (Entrenamiento / Prueba), Valor |
+| `Tab_Backtest_ETS` | DATATABLE desde `fase4/backtest_ets.csv` (lo completa el equipo) | Mes de prueba del ETS (3) | FechaMes (2026-07 a 2026-09), Pronostico (copiado de V1) |
+
 ## 2. Medidas (tabla `_Medidas`)
 
 | Carpeta | Medida | Formato | Qué calcula |
@@ -122,6 +133,10 @@ Todas sus columnas están **ocultas**. Para los visuales se usan las medidas de 
 | Visual | Color Estado K1 … K8 · Texto Estado K1 … K8 · Rótulo Estado K1 … K8 | Texto | Semáforo: color hexadecimal, "Cumple / Alerta / No cumple" y estado + meta para el título de las tarjetas |
 | Visual | Título Periodo · Hallazgo Pág 1 … 4 | Texto | Periodo filtrado y frase dinámica de cada página |
 | Visual | % Transferencias | % | Devengado con FONCOMUN, FONCOR y canon / devengado (P5) |
+| Visual | Texto Corte · Hallazgo Pág 7 | Texto | Corte "2026-09" para la cabecera (A1-bis) y frase de la página 7 |
+| Predicción | Real Backtest ETS | S/ | Devengado real de Ica (sin filtros) en los meses de `Tab_Backtest_ETS` |
+| Predicción | MAPE Backtest ETS | % | Error porcentual medio del ETS en los 3 meses de prueba (vacío hasta copiar los pronósticos de V1) |
+| Predicción | R² Prueba · R² Entrenamiento · WAPE Prueba · MAE Prueba · RMSE Prueba | 0.00 · % · S/ M | Métricas de la regresión, leídas de `Tab_Metricas` |
 | Auxiliares (ocultas) | _Fecha Corte · _Devengado Acumulado Periodo | — | Fecha de corte común y numerador del avance |
 
 La fórmula y la descripción de cada medida están en `modelo/medidas.dax`. Las descripciones también se ven en Power BI al pasar el mouse sobre la medida.

@@ -1,0 +1,13 @@
+Metrica,Conjunto,Valor
+R2,Entrenamiento,0.67275
+MAE,Entrenamiento,1292588.043629
+RMSE,Entrenamiento,4079685.339142
+WAPE,Entrenamiento,0.313975
+R2 (escala log),Entrenamiento,0.896355
+Filas,Entrenamiento,3466.0
+R2,Prueba,0.606489
+MAE,Prueba,2201029.424855
+RMSE,Prueba,7009639.150361
+WAPE,Prueba,0.370777
+R2 (escala log),Prueba,0.887343
+Filas,Prueba,727.0

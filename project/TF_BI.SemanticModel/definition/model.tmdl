@@ -48,6 +48,10 @@ ref table Dim_Ubigeo
 ref table Dim_ClasificadorFuncional
 ref table Dim_FuenteRubro
 ref table Dim_Proyecto
+ref table Reg_Entrenamiento
 ref table _Medidas
+ref table Tab_Coeficientes
+ref table Tab_Metricas
+ref table Tab_Backtest_ETS
 
 ref cultureInfo en-US

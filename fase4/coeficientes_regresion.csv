@@ -1,0 +1,28 @@
+Variable,Tipo,Coeficiente,CambioPct,Magnitud,Efecto
+Mes: 12,Categoría,1.809932,5.110035,1.809932,Aumenta el devengado
+PIM del año,"Numérica (log, estandarizada)",1.423327,3.150908,1.423327,Aumenta el devengado
+Mes: 11,Categoría,1.086736,1.964582,1.086736,Aumenta el devengado
+Mes: 7,Categoría,1.059838,1.885904,1.059838,Aumenta el devengado
+Mes: 6,Categoría,1.054245,1.869809,1.054245,Aumenta el devengado
+Mes: 3,Categoría,1.044478,1.841914,1.044478,Aumenta el devengado
+Mes: 10,Categoría,1.042714,1.836907,1.042714,Aumenta el devengado
+Mes: 8,Categoría,1.038024,1.823633,1.038024,Aumenta el devengado
+Mes: 9,Categoría,1.022236,1.779401,1.022236,Aumenta el devengado
+Mes: 5,Categoría,1.014238,1.757261,1.014238,Aumenta el devengado
+Mes: 4,Categoría,0.922062,1.51447,0.922062,Aumenta el devengado
+Mes: 2,Categoría,0.602899,0.82741,0.602899,Aumenta el devengado
+Función: EDUCACION,Categoría,0.465669,0.59308,0.465669,Aumenta el devengado
+Función: SALUD,Categoría,0.405908,0.500664,0.405908,Aumenta el devengado
+Función: ORDEN PUBLICO Y SEGURIDAD,Categoría,-0.284632,-0.247709,0.284632,Reduce el devengado
+Función: CULTURA Y DEPORTE,Categoría,0.243181,0.2753,0.243181,Aumenta el devengado
+Fuente: RECURSOS ORDINARIOS,Categoría,-0.199162,-0.180583,0.199162,Reduce el devengado
+Función: SANEAMIENTO,Categoría,0.180431,0.197733,0.180431,Aumenta el devengado
+Ratio de inversión,Numérica (estandarizada),-0.168093,-0.154725,0.168093,Reduce el devengado
+"Función: PLANEAMIENTO, GESTION Y RESERVA DE CONTINGENCIA",Categoría,0.157662,0.170771,0.157662,Aumenta el devengado
+Función: TRANSPORTE,Categoría,0.116495,0.123551,0.116495,Aumenta el devengado
+Nivel: R,Categoría,0.113787,0.120513,0.113787,Aumenta el devengado
+Fuente: RECURSOS POR OPERACIONES OFICIALES DE CREDITO,Categoría,-0.105582,-0.100199,0.105582,Reduce el devengado
+Función: VIVIENDA Y DESARROLLO URBANO,Categoría,0.077366,0.080438,0.077366,Aumenta el devengado
+Fuente: RECURSOS DETERMINADOS,Categoría,-0.033149,-0.032606,0.033149,Reduce el devengado
+Recaudado del mes,"Numérica (log, estandarizada)",0.017901,0.018062,0.017901,Aumenta el devengado
+Recaudado del mes anterior,"Numérica (log, estandarizada)",0.013089,0.013176,0.013089,Aumenta el devengado

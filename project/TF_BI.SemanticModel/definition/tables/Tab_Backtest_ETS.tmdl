@@ -1,0 +1,37 @@
+/// Prueba del pronóstico ETS (visual V1): los 3 meses ocultos y el valor pronosticado que el equipo copia de la descripción emergente de V1 en fase4/backtest_ets.csv. El real lo da la medida Real Backtest ETS.
+table Tab_Backtest_ETS
+	lineageTag: 3bad37f5-0798-595f-a9a7-a6671a02f3f8
+
+	column FechaMes
+		dataType: dateTime
+		formatString: yyyy-mm
+		lineageTag: a54dba71-e3bc-535a-9541-6f7195a7b1a1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [FechaMes]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Pronostico
+		dataType: double
+		formatString: \S\/\ #,##0
+		lineageTag: da4af981-e097-5f36-98ae-f8ea6710c67f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Pronostico]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tab_Backtest_ETS = calculated
+		mode: import
+		source =
+				-- generado desde fase4/backtest_ets.csv; no editar aquí
+				DATATABLE ( "FechaMes", DATETIME, "Pronostico", DOUBLE,
+				    {
+				        { "2026-07-01", BLANK () },
+				        { "2026-08-01", BLANK () },
+				        { "2026-09-01", BLANK () }
+				    }
+				)

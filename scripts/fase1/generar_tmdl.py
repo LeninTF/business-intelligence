@@ -6,6 +6,7 @@ Fuentes:
   modelo/tablas_calculadas.dax  hechos y dimensiones en DAX (Iteración 3)
   modelo/relaciones.txt         relaciones 1 → * (Iteración 3)
   modelo/medidas.dax            medidas, en la tabla _Medidas (Iteración 3)
+  fase4/*.csv                   Tab_Coeficientes, Tab_Metricas y Tab_Backtest_ETS (Iteración 5, ver TABLAS_CSV)
 Genera (y sobrescribe) en project/TF_BI.SemanticModel/:
   definition/expressions.tmdl   parámetros, funciones y consultas sin carga (expresiones compartidas)
   definition/tables/<t>.tmdl    brz_* y qa_* (partición M) + tablas calculadas (partición DAX) + medidas
@@ -18,6 +19,7 @@ Power BI Desktop debe estar CERRADO.
 
 Uso: python scripts/fase1/generar_tmdl.py
 """
+import csv
 import json
 import re
 import uuid
@@ -33,6 +35,23 @@ TIPOS_M = {"type text": "string", "type number": "double", "type date": "dateTim
 TIPOS_DAX = {"texto": "string", "decimal": "double", "fecha": "dateTime", "entero": "int64", "logico": "boolean"}
 SIN_SUMA = {"Anio", "Orden", "Año", "MesNum", "AñoMes", "AnioUltimoReporte", "Medidas"}
 SEPARADOR = re.compile(r"^-- =+$")
+# Iteración 5: tablas estáticas (DATATABLE) escritas desde los CSV de fase4/; así se regeneran con un comando.
+# (tabla, csv, descripción, [(columna, tipo, formato)])
+TABLAS_CSV = [
+    ("Tab_Coeficientes", "coeficientes_regresion.csv",
+     "Coeficientes de la regresión (scripts/fase4/regresion_devengado.py). Y y montos en log(1+x); numéricas estandarizadas; "
+     "CambioPct = % de cambio del devengado por +1 desviación estándar o frente a la categoría base.",
+     [("Variable", "texto", None), ("Tipo", "texto", None), ("Coeficiente", "decimal", "0.000"),
+      ("CambioPct", "decimal", "0.0 %"), ("Magnitud", "decimal", "0.000"), ("Efecto", "texto", None)]),
+    ("Tab_Metricas", "metricas_regresion.csv",
+     "Métricas de la regresión en entrenamiento y prueba (últimos 12 meses: 2025-10 a 2026-09). R2, MAE, RMSE y WAPE en soles.",
+     [("Metrica", "texto", None), ("Conjunto", "texto", None), ("Valor", "decimal", None)]),
+    ("Tab_Backtest_ETS", "backtest_ets.csv",
+     "Prueba del pronóstico ETS (visual V1): los 3 meses ocultos y el valor pronosticado que el equipo copia de la descripción "
+     "emergente de V1 en fase4/backtest_ets.csv. El real lo da la medida Real Backtest ETS.",
+     [("FechaMes", "fecha", "yyyy-mm"), ("Pronostico", "decimal", r"\S\/\ #,##0")]),
+]
+TIPO_DATATABLE = {"texto": "STRING", "decimal": "DOUBLE", "fecha": "DATETIME"}
 
 
 def nombre(n):
@@ -185,6 +204,37 @@ def leer_dax(ruta: Path):
     return bloques
 
 
+def tablas_csv():
+    """Bloques de tabla calculada (como los de leer_dax) con un DATATABLE por cada CSV de fase4/."""
+    bloques = []
+    for n, archivo, desc, cols in TABLAS_CSV:
+        ruta = RAIZ / "fase4" / archivo
+        assert ruta.exists(), f"falta {ruta.relative_to(RAIZ)}: corra scripts/fase4/run.ps1"
+        with ruta.open(encoding="utf-8-sig", newline="") as fh:
+            filas = list(csv.DictReader(fh))
+        assert filas, f"{archivo} está vacío"
+
+        def valor(v, tipo):
+            v = (v or "").strip()
+            if v == "":
+                return "BLANK ()"
+            if tipo == "texto":
+                return '"' + v.replace('"', '""') + '"'
+            if tipo == "fecha":
+                return f'"{v}"'
+            if re.fullmatch(r"-?\d+(\.\d+)?", v):            # tal como viene del CSV (sin ruido de coma flotante)
+                return v
+            return f"{float(v):.10f}".rstrip("0").rstrip(".")   # notación científica → decimal fijo
+        enc = ", ".join(f'"{c}", {TIPO_DATATABLE[t]}' for c, t, _ in cols)
+        datos = [", ".join(valor(f[c], t) for c, t, _ in cols) for f in filas]
+        cuerpo = [f"-- generado desde fase4/{archivo}; no editar aquí", f"DATATABLE ( {enc},", "    {"]
+        cuerpo += [f"        {{ {d} }}" + ("," if i < len(datos) - 1 else "") for i, d in enumerate(datos)]
+        cuerpo += ["    }", ")"]
+        dirs = [["col", c, t] + ([f"formato={f}"] if f else []) for c, t, f in cols]
+        bloques.append({"nombre": n, "desc": [desc], "dirs": dirs, "cuerpo": cuerpo})
+    return bloques
+
+
 def tabla_calculada(b, medidas):
     n = b["nombre"]
     out = [f"/// {' '.join(b['desc'])}"] if b["desc"] else []
@@ -315,7 +365,7 @@ def main():
             escribir(carpeta / f"{b['nombre']}.tmdl", tabla(b))
             tablas_cols[b["nombre"]] = {c for c, _ in columnas(b)}
     # Iteración 3: tablas calculadas, medidas (en _Medidas) y relaciones
-    calculadas = leer_dax(MODELO_DAX / "tablas_calculadas.dax")
+    calculadas = leer_dax(MODELO_DAX / "tablas_calculadas.dax") + tablas_csv()
     medidas = leer_dax(MODELO_DAX / "medidas.dax")
     assert "_Medidas" in {c["nombre"] for c in calculadas}, "falta la tabla _Medidas"
     for c in calculadas:
@@ -324,7 +374,8 @@ def main():
         tablas_cols[c["nombre"]] = {d[1] for d in c["dirs"] if d[0] == "col"}
     verificar_referencias([(p.name, p.read_text(encoding="utf-8")) for p in
                            (MODELO_DAX / "tablas_calculadas.dax", MODELO_DAX / "medidas.dax",
-                            RAIZ / "fase2" / "consultas_validacion_modelo.dax") if p.exists()], tablas_cols, medidas)
+                            RAIZ / "fase2" / "consultas_validacion_modelo.dax",
+                            RAIZ / "fase4" / "consultas_validacion_pred.dax") if p.exists()], tablas_cols, medidas)
     escribir(DEF / "relationships.tmdl", relaciones(tablas_cols))
     escribir(DEF / "model.tmdl", modelo(bloques, calculadas))
     ajustes = MODELO / ".pbi" / "editorSettings.json"

@@ -35,10 +35,9 @@ def llaves(dep="DEPARTAMENTO_EJECUTORA", prov="PROVINCIA_EJECUTORA", dist="DISTR
     return f"{dos(dep)} || {dos(prov)} || {dos(dist)} AS ubigeo, FUENTE_FINANCIAMIENTO || '|' || RUBRO AS fr"
 
 
-def main():
-    if not (te.DATOS_ICA / "manifiesto.csv").exists():
-        print("Falta datos_ica/ (corra primero scripts\\fase1\\run.ps1)")
-        return 1
+def construir():
+    """Reconstruye brz_Gasto_Ica (tabla bg) y brz_Ingreso_Ica (tabla bi) en DuckDB desde datos_ica/.
+    La reutiliza scripts/fase4/reg_entrenamiento.py."""
     te.DATOS = te.DATOS_ICA          # misma lógica, pero leyendo la copia filtrada de Ica
     con = duckdb.connect()
     res, ue, control = {}, {"F1": set(), "F2": set()}, {}
@@ -51,13 +50,23 @@ def main():
     cui = ("CASE WHEN TIPO_ACT_PROY = 'PROYECTO' AND PRODUCTO_PROYECTO <> '' THEN "
            "(CASE WHEN length(PRODUCTO_PROYECTO) < 7 THEN lpad(PRODUCTO_PROYECTO, 7, '0') ELSE PRODUCTO_PROYECTO END) "
            "ELSE 'SIN_CUI' END AS cui_key")
-    comunes = f"anio, SEC_EJEC AS sec, {llaves()}, FUNCION AS funcion, RUBRO AS rubro, " \
-              f"FUNCION || '|' || DIVISION_FUNCIONAL || '|' || GRUPO_FUNCIONAL AS cf, {cui}"
+    # nivel, funcion_nombre y fuente_nombre: atributos de las dimensiones (los usa la fase 4)
+    comunes = (f"anio, SEC_EJEC AS sec, {llaves()}, FUNCION AS funcion, RUBRO AS rubro, "
+               f"FUNCION || '|' || DIVISION_FUNCIONAL || '|' || GRUPO_FUNCIONAL AS cf, {cui}, "
+               "NIVEL_GOBIERNO AS nivel, FUNCION_NOMBRE AS funcion_nombre, FUENTE_FINANCIAMIENTO_NOMBRE AS fuente_nombre")
     con.execute(f"""CREATE TABLE bg AS
-        SELECT {comunes}, mes, monto AS dev, NULL::DOUBLE AS pim, 'Ejecución' AS tipo FROM F1_ejec
+        SELECT {comunes}, mes, monto AS dev, NULL::DOUBLE AS pia, NULL::DOUBLE AS pim, 'Ejecución' AS tipo FROM F1_ejec
         UNION ALL
-        SELECT {comunes}, NULL AS mes, NULL AS dev, pim, 'Marco anual' FROM F1_marco""")
+        SELECT {comunes}, NULL AS mes, NULL AS dev, pia, pim, 'Marco anual' FROM F1_marco""")
     con.execute(f"CREATE TABLE bi AS SELECT anio, mes, SEC_EJEC AS sec, {llaves()}, RUBRO AS rubro, monto AS rec FROM F2_ejec")
+    return con, res, ue, control
+
+
+def main():
+    if not (te.DATOS_ICA / "manifiesto.csv").exists():
+        print("Falta datos_ica/ (corra primero scripts\\fase1\\run.ps1)")
+        return 1
+    con, res, ue, control = construir()
 
     filas = []
 

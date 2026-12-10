@@ -766,3 +766,93 @@ IF (
     "Unidad ejecutora: " & SELECTEDVALUE ( Dim_Entidad_UE[UE_Nombre] ),
     "Llegue aquí con clic derecho → Obtener detalles sobre una UE (páginas 1 y 2)."
 )
+
+
+-- ===================================== PREDICCIÓN (§5, Iteración 5) ========================
+
+-- ============================================================================================
+/// Devengado real de Ica en cada mes de Tab_Backtest_ETS (2026-07 a 2026-09). Sin relación: usa TREATAS. Ignora los segmentadores, igual que los valores que se copian de V1 sin filtros.
+-- @carpeta Predicción
+-- @formato \S\/\ #,##0
+Real Backtest ETS =
+CALCULATE (
+    [Devengado Total],
+    REMOVEFILTERS ( Dim_Calendario ),
+    REMOVEFILTERS ( Dim_Entidad_UE ),
+    REMOVEFILTERS ( Dim_Ubigeo ),
+    REMOVEFILTERS ( Dim_FuenteRubro ),
+    TREATAS ( VALUES ( Tab_Backtest_ETS[FechaMes] ), Dim_Calendario[FechaMes] )
+)
+
+-- ============================================================================================
+/// Error porcentual absoluto medio (MAPE) del pronóstico ETS en los 3 meses de prueba (§5.1). Vacío hasta que el equipo copie los 3 pronósticos de V1 en fase4/backtest_ets.csv. Aquí sí vale el MAPE: el devengado mensual de Ica nunca es 0.
+-- @carpeta Predicción
+-- @formato 0.0 %
+MAPE Backtest ETS =
+VAR Filas = FILTER ( Tab_Backtest_ETS, NOT ISBLANK ( Tab_Backtest_ETS[Pronostico] ) )
+RETURN
+    IF (
+        COUNTROWS ( Filas ) = COUNTROWS ( Tab_Backtest_ETS ),
+        AVERAGEX (
+            Filas,
+            VAR Real = [Real Backtest ETS]
+            RETURN DIVIDE ( ABS ( Real - Tab_Backtest_ETS[Pronostico] ), Real )
+        )
+    )
+
+-- ============================================================================================
+/// R² de la regresión en la prueba (últimos 12 meses), en soles. Sale de Tab_Metricas.
+-- @carpeta Predicción
+-- @formato 0.00
+R² Prueba =
+CALCULATE ( MAX ( Tab_Metricas[Valor] ), Tab_Metricas[Metrica] = "R2", Tab_Metricas[Conjunto] = "Prueba" )
+
+-- ============================================================================================
+/// R² de la regresión en el entrenamiento (2021-01 a 2025-09), en soles. Sale de Tab_Metricas.
+-- @carpeta Predicción
+-- @formato 0.00
+R² Entrenamiento =
+CALCULATE ( MAX ( Tab_Metricas[Valor] ), Tab_Metricas[Metrica] = "R2", Tab_Metricas[Conjunto] = "Entrenamiento" )
+
+-- ============================================================================================
+/// WAPE de la prueba: suma de los errores absolutos / suma del devengado real. Reemplaza al MAPE, que no sirve con meses de devengado cercano a 0.
+-- @carpeta Predicción
+-- @formato 0.0 %
+WAPE Prueba =
+CALCULATE ( MAX ( Tab_Metricas[Valor] ), Tab_Metricas[Metrica] = "WAPE", Tab_Metricas[Conjunto] = "Prueba" )
+
+-- ============================================================================================
+/// Error absoluto medio de la prueba, en soles por UE y mes. Sale de Tab_Metricas.
+-- @carpeta Predicción
+-- @formato \S\/\ #,##0.00,,\ \M
+MAE Prueba =
+CALCULATE ( MAX ( Tab_Metricas[Valor] ), Tab_Metricas[Metrica] = "MAE", Tab_Metricas[Conjunto] = "Prueba" )
+
+-- ============================================================================================
+/// Raíz del error cuadrático medio de la prueba, en soles por UE y mes. Sale de Tab_Metricas.
+-- @carpeta Predicción
+-- @formato \S\/\ #,##0.00,,\ \M
+RMSE Prueba =
+CALCULATE ( MAX ( Tab_Metricas[Valor] ), Tab_Metricas[Metrica] = "RMSE", Tab_Metricas[Conjunto] = "Prueba" )
+
+-- ============================================================================================
+/// Frase de la página 7: calidad de la regresión en la prueba, las variables que más pesan y el error del pronóstico ETS (o qué falta para calcularlo).
+-- @carpeta Visual
+Hallazgo Pág 7 =
+VAR TopVar = MAXX ( TOPN ( 1, Tab_Coeficientes, Tab_Coeficientes[Magnitud] ), Tab_Coeficientes[Variable] )
+VAR TopNum =
+    MAXX (
+        TOPN ( 1, FILTER ( Tab_Coeficientes, Tab_Coeficientes[Tipo] <> "Categoría" ), Tab_Coeficientes[Magnitud] ),
+        Tab_Coeficientes[Variable]
+    )
+VAR Mape = [MAPE Backtest ETS]
+RETURN
+    "Regresión: explica el " & FORMAT ( [R² Prueba], "0.0 %", "en-US" )
+        & " de la variación del devengado por UE y mes en los 12 meses de prueba (WAPE "
+        & FORMAT ( [WAPE Prueba], "0.0 %", "en-US" ) & "); lo que más pesa es «" & TopVar & "» y, entre las numéricas, «"
+        & TopNum & "». "
+        & IF (
+            ISBLANK ( Mape ),
+            "Pronóstico ETS: falta copiar los 3 valores de la prueba (V1) en Tab_Backtest_ETS.",
+            "Pronóstico ETS: error de " & FORMAT ( Mape, "0.0 %", "en-US" ) & " en los 3 meses de prueba (jul–set 2026)."
+        )

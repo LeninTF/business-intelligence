@@ -1,0 +1,247 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "influenciadores",
+  "position": {
+    "x": 720,
+    "y": 504,
+    "z": 20000,
+    "height": 256,
+    "width": 544,
+    "tabOrder": 19000
+  },
+  "visual": {
+    "visualType": "keyDriversVisual",
+    "query": {
+      "queryState": {
+        "Target": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Reg_Entrenamiento"
+                        }
+                      },
+                      "Property": "Devengado"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Reg_Entrenamiento.Devengado)",
+              "nativeQueryRef": "Suma de Devengado",
+              "displayName": "Devengado"
+            }
+          ]
+        },
+        "ExplainBy": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Reg_Entrenamiento"
+                    }
+                  },
+                  "Property": "Recaudado"
+                }
+              },
+              "queryRef": "Reg_Entrenamiento.Recaudado",
+              "nativeQueryRef": "Recaudado",
+              "displayName": "Recaudado"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Reg_Entrenamiento"
+                    }
+                  },
+                  "Property": "Recaudado_t1"
+                }
+              },
+              "queryRef": "Reg_Entrenamiento.Recaudado_t1",
+              "nativeQueryRef": "Recaudado_t1",
+              "displayName": "Recaudado del mes anterior"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Reg_Entrenamiento"
+                    }
+                  },
+                  "Property": "PIM"
+                }
+              },
+              "queryRef": "Reg_Entrenamiento.PIM",
+              "nativeQueryRef": "PIM",
+              "displayName": "PIM"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Reg_Entrenamiento"
+                    }
+                  },
+                  "Property": "RatioInversion"
+                }
+              },
+              "queryRef": "Reg_Entrenamiento.RatioInversion",
+              "nativeQueryRef": "RatioInversion",
+              "displayName": "Ratio de inversión"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Reg_Entrenamiento"
+                    }
+                  },
+                  "Property": "NivelGobierno"
+                }
+              },
+              "queryRef": "Reg_Entrenamiento.NivelGobierno",
+              "nativeQueryRef": "NivelGobierno",
+              "displayName": "Nivel de gobierno"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Reg_Entrenamiento"
+                    }
+                  },
+                  "Property": "FuentePrincipal"
+                }
+              },
+              "queryRef": "Reg_Entrenamiento.FuentePrincipal",
+              "nativeQueryRef": "FuentePrincipal",
+              "displayName": "Fuente principal"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Reg_Entrenamiento"
+                    }
+                  },
+                  "Property": "FuncionPrincipal"
+                }
+              },
+              "queryRef": "Reg_Entrenamiento.FuncionPrincipal",
+              "nativeQueryRef": "FuncionPrincipal",
+              "displayName": "Función principal"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Reg_Entrenamiento"
+                    }
+                  },
+                  "Property": "Mes"
+                }
+              },
+              "queryRef": "Reg_Entrenamiento.Mes",
+              "nativeQueryRef": "Mes",
+              "displayName": "Mes"
+            }
+          ]
+        },
+        "Details": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Reg_Entrenamiento"
+                    }
+                  },
+                  "Property": "SEC_EJEC"
+                }
+              },
+              "queryRef": "Reg_Entrenamiento.SEC_EJEC",
+              "nativeQueryRef": "SEC_EJEC"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Reg_Entrenamiento"
+                    }
+                  },
+                  "Property": "FechaMes"
+                }
+              },
+              "queryRef": "Reg_Entrenamiento.FechaMes",
+              "nativeQueryRef": "FechaMes"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Influenciadores clave: qué factores se asocian a un devengado mensual más alto por unidad ejecutora'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Influenciadores clave del devengado por UE y mes'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

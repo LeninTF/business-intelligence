@@ -1,0 +1,53 @@
+/// Métricas de la regresión en entrenamiento y prueba (últimos 12 meses: 2025-10 a 2026-09). R2, MAE, RMSE y WAPE en soles.
+table Tab_Metricas
+	lineageTag: 90d086a4-77ed-558c-bac5-c7365ea6530d
+
+	column Metrica
+		dataType: string
+		lineageTag: 69d62da6-544d-5c78-99e5-6302381ee341
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Metrica]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Conjunto
+		dataType: string
+		lineageTag: 132241a3-140f-5228-87a9-b33cead01c7f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Conjunto]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor
+		dataType: double
+		lineageTag: 60ae2e65-6c51-5c38-bfb8-571021ee63dd
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Valor]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Tab_Metricas = calculated
+		mode: import
+		source =
+				-- generado desde fase4/metricas_regresion.csv; no editar aquí
+				DATATABLE ( "Metrica", STRING, "Conjunto", STRING, "Valor", DOUBLE,
+				    {
+				        { "R2", "Entrenamiento", 0.67275 },
+				        { "MAE", "Entrenamiento", 1292588.043629 },
+				        { "RMSE", "Entrenamiento", 4079685.339142 },
+				        { "WAPE", "Entrenamiento", 0.313975 },
+				        { "R2 (escala log)", "Entrenamiento", 0.896355 },
+				        { "Filas", "Entrenamiento", 3466.0 },
+				        { "R2", "Prueba", 0.606489 },
+				        { "MAE", "Prueba", 2201029.424855 },
+				        { "RMSE", "Prueba", 7009639.150361 },
+				        { "WAPE", "Prueba", 0.370777 },
+				        { "R2 (escala log)", "Prueba", 0.887343 },
+				        { "Filas", "Prueba", 727.0 }
+				    }
+				)

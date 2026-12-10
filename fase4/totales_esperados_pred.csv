@@ -1,0 +1,74 @@
+prueba,detalle,indicador,valor
+1,,Filas,4193
+1,,UE distintas,61
+1,,Meses distintos,69
+1,,Primer mes,2021-01-01
+1,,Último mes,2026-09-01
+1,,Suma Devengado,18584670608.92
+1,,Suma Recaudado,15161206065.27
+1,,Suma Recaudado_t1,14891632371.16
+1,,Suma PIM,277958028930.0
+1,,Suma PIA,178122239608.0
+1,,Suma RatioInversion,1955.2355
+1,,Distintos NivelGobierno,2
+1,,Vacíos NivelGobierno,0
+1,,Distintos FuncionPrincipal,9
+1,,Vacíos FuncionPrincipal,0
+1,,Distintos FuentePrincipal,4
+1,,Vacíos FuentePrincipal,0
+1,,Distintos Mes,12
+1,,Vacíos Mes,0
+2,NivelGobierno = M,Filas,3020
+2,NivelGobierno = R,Filas,1173
+2,FuncionPrincipal = AGROPECUARIA,Filas,215
+2,FuncionPrincipal = CULTURA Y DEPORTE,Filas,69
+2,FuncionPrincipal = EDUCACION,Filas,369
+2,FuncionPrincipal = ORDEN PUBLICO Y SEGURIDAD,Filas,57
+2,"FuncionPrincipal = PLANEAMIENTO, GESTION Y RESERVA DE CONTINGENCIA",Filas,1653
+2,FuncionPrincipal = SALUD,Filas,552
+2,FuncionPrincipal = SANEAMIENTO,Filas,200
+2,FuncionPrincipal = TRANSPORTE,Filas,997
+2,FuncionPrincipal = VIVIENDA Y DESARROLLO URBANO,Filas,81
+2,FuentePrincipal = DONACIONES Y TRANSFERENCIAS,Filas,60
+2,FuentePrincipal = RECURSOS DETERMINADOS,Filas,2957
+2,FuentePrincipal = RECURSOS ORDINARIOS,Filas,1089
+2,FuentePrincipal = RECURSOS POR OPERACIONES OFICIALES DE CREDITO,Filas,87
+3,2021,Suma Devengado,2102711582.91
+3,2021,Suma Recaudado,1629607828.5
+3,2021,Suma Recaudado_t1,1448502999.67
+3,2021,Suma PIM,32279479907.0
+3,2021,Suma RatioInversion,330.6505
+3,2021,Filas,731
+3,2022,Suma Devengado,2733494371.35
+3,2022,Suma Recaudado,2743117423.85
+3,2022,Suma Recaudado_t1,2751059899.51
+3,2022,Suma PIM,45350690746.0
+3,2022,Suma RatioInversion,383.5624
+3,2022,Filas,731
+3,2023,Suma Devengado,3315059402.83
+3,2023,Suma Recaudado,2777132221.67
+3,2023,Suma Recaudado_t1,2798787927.2
+3,2023,Suma PIM,51293313776.0
+3,2023,Suma RatioInversion,338.6869
+3,2023,Filas,726
+3,2024,Suma Devengado,3561678001.96
+3,2024,Suma Recaudado,2746670889.67
+3,2024,Suma Recaudado_t1,2743603870.99
+3,2024,Suma PIM,50958684246.0
+3,2024,Suma RatioInversion,344.6408
+3,2024,Filas,729
+3,2025,Suma Devengado,3644216186.94
+3,2025,Suma Recaudado,2582178265.89
+3,2025,Suma Recaudado_t1,2558424833.42
+3,2025,Suma PIM,51733145132.0
+3,2025,Suma RatioInversion,325.0761
+3,2025,Filas,731
+3,2026,Suma Devengado,3227511062.93
+3,2026,Suma Recaudado,2682499435.69
+3,2026,Suma Recaudado_t1,2591252840.37
+3,2026,Suma PIM,46342715123.0
+3,2026,Suma RatioInversion,232.6189
+3,2026,Filas,545
+4,2026-07-01,Real Backtest ETS,365117414.74
+4,2026-08-01,Real Backtest ETS,496004243.4
+4,2026-09-01,Real Backtest ETS,327830057.2

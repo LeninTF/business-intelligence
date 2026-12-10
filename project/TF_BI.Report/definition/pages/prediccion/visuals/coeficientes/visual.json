@@ -1,0 +1,211 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "coeficientes",
+  "position": {
+    "x": 16,
+    "y": 504,
+    "z": 15000,
+    "height": 256,
+    "width": 408,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tab_Coeficientes"
+                    }
+                  },
+                  "Property": "Variable"
+                }
+              },
+              "queryRef": "Tab_Coeficientes.Variable",
+              "nativeQueryRef": "Variable",
+              "displayName": "Variable"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tab_Coeficientes"
+                    }
+                  },
+                  "Property": "Efecto"
+                }
+              },
+              "queryRef": "Tab_Coeficientes.Efecto",
+              "nativeQueryRef": "Efecto",
+              "displayName": "Efecto"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Tab_Coeficientes"
+                        }
+                      },
+                      "Property": "Coeficiente"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Tab_Coeficientes.Coeficiente)",
+              "nativeQueryRef": "Suma de Coeficiente",
+              "displayName": "Coeficiente"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Tab_Coeficientes"
+                        }
+                      },
+                      "Property": "CambioPct"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Tab_Coeficientes.CambioPct)",
+              "nativeQueryRef": "Suma de CambioPct",
+              "displayName": "Cambio del devengado"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Tab_Coeficientes"
+                        }
+                      },
+                      "Property": "Magnitud"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Tab_Coeficientes.Magnitud)",
+              "nativeQueryRef": "Suma de Magnitud",
+              "displayName": "Peso (valor absoluto)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "Tab_Coeficientes"
+                      }
+                    },
+                    "Property": "Magnitud"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "objects": {
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Barras con los coeficientes de la regresión ordenados por peso; color según aumenten o reduzcan el devengado'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Coeficientes de la regresión (Y y montos en log; de mayor a menor peso)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

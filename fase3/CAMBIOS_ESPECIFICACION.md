@@ -90,6 +90,8 @@ El equipo revisó en Power BI las correcciones A1–A14: todo bien salvo A1 y A4
 
 ## 5. Pendientes para la Iteración 5 (predicción)
 
+> **Hecho en la Iteración 5:** ver `fase4/CAMBIOS_ESPECIFICACION.md` (página 7, `Reg_Entrenamiento`, regresión y ETS).
+
 - **Página nueva "Predicción":** se agrega en `informe/paginas.yaml` con el mismo tema, la misma cuadrícula y los mismos
   bloques comunes (`comunes: [cabecera, segmentadores]`). El generador no cambia.
 - **P2 · pronóstico:** serie mensual con ETS nativo, 15 meses de horizonte (oct-2026 → dic-2027) e IC 95 %.

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "nota_prediccion",
+  "position": {
+    "x": 16,
+    "y": 464,
+    "z": 14000,
+    "height": 36,
+    "width": 1248,
+    "tabOrder": 13000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Regresión: muestra asociaciones, no prueba causalidad. Usa todas las UE de Ica (2021-01 a 2026-09) y no responde a los segmentadores; sin Girado, Compromiso ni Certificado (fuga de información).",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Nota sobre el alcance de la regresión'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

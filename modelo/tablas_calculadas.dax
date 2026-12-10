@@ -300,6 +300,71 @@ RETURN
     )
 
 -- ============================================================================================
+/// Datos de entrenamiento de la regresión (§5.2.1, Iteración 5). Grano: unidad ejecutora × mes, solo hasta el corte; filas con devengado > 0 y PIM. Sin relaciones: los segmentadores no la filtran. La replica scripts/fase4/reg_entrenamiento.py. Sin Girado, Compromiso ni Certificado (fuga de información).
+-- @col SEC_EJEC          texto
+-- @col NivelGobierno     texto
+-- @col FechaMes          fecha
+-- @col Devengado         decimal  'formato=\S\/\ #,##0'
+-- @col Recaudado         decimal  'formato=\S\/\ #,##0'
+-- @col Recaudado_t1      decimal  'formato=\S\/\ #,##0'
+-- @col PIM               decimal  'formato=\S\/\ #,##0'
+-- @col PIA               decimal  'formato=\S\/\ #,##0'
+-- @col RatioInversion    decimal  'formato=0.0 %'
+-- @col FuncionPrincipal  texto
+-- @col FuentePrincipal   texto
+-- @col Mes               texto
+Reg_Entrenamiento =
+VAR FinCorte = EOMONTH ( [_Fecha Corte], 0 )
+VAR Base =
+    SUMMARIZECOLUMNS (
+        Dim_Entidad_UE[SEC_EJEC],
+        Dim_Entidad_UE[NivelGobierno],
+        Dim_Calendario[FechaMes],
+        FILTER ( ALL ( Dim_Calendario[FechaMes] ), Dim_Calendario[FechaMes] <= FinCorte ),
+        "Devengado", [Devengado Total]
+    )
+VAR ConX =
+    ADDCOLUMNS (
+        Base,
+        "Recaudado", COALESCE ( [Recaudación Total], 0 ),
+        -- La §5.2.1 usaba PREVIOUSMONTH dentro de CALCULATE: ese filtro se evalúa ANTES de la transición de contexto
+        -- (sin el mes de la fila) y daba vacío. Aquí el mes anterior se calcula con EDATE sobre el mes de la fila.
+        "Recaudado_t1",
+            VAR MesFila = Dim_Calendario[FechaMes]
+            RETURN COALESCE ( CALCULATE ( [Recaudación Total], Dim_Calendario[FechaMes] = EDATE ( MesFila, -1 ) ), 0 ),
+        "PIM", [PIM Vigente],
+        "PIA", [PIA Inicial],
+        -- Sin proyectos el numerador es vacío: 0, para no perder la fila en el script (descarta vacíos)
+        "RatioInversion", COALESCE ( DIVIDE ( CALCULATE ( [PIM Vigente], Dim_Proyecto[EsProyecto] = TRUE () ), [PIM Vigente] ), 0 ),
+        -- Función y fuente con mayor PIM de la UE en el año (PIM Vigente ya mira el año completo); empate: el mayor nombre
+        "FuncionPrincipal",
+            CALCULATE ( MAXX ( TOPN ( 1, VALUES ( Dim_ClasificadorFuncional[FUNCION_NOMBRE] ), [PIM Vigente] ),
+                               Dim_ClasificadorFuncional[FUNCION_NOMBRE] ) ),
+        "FuentePrincipal",
+            CALCULATE ( MAXX ( TOPN ( 1, VALUES ( Dim_FuenteRubro[FUENTE_NOMBRE] ), [PIM Vigente] ),
+                               Dim_FuenteRubro[FUENTE_NOMBRE] ) ),
+        -- Texto "01"…"12": es categórica (estacionalidad); como número, influenciadores clave la trataría como continua
+        "Mes", FORMAT ( MONTH ( Dim_Calendario[FechaMes] ), "00" )
+    )
+RETURN
+    SELECTCOLUMNS (
+        FILTER ( ConX, [Devengado] > 0 && NOT ISBLANK ( [PIM] ) ),
+        "SEC_EJEC",         Dim_Entidad_UE[SEC_EJEC],
+        "NivelGobierno",    Dim_Entidad_UE[NivelGobierno],
+        "FechaMes",         Dim_Calendario[FechaMes],
+        "Devengado",        [Devengado],
+        "Recaudado",        [Recaudado],
+        "Recaudado_t1",     [Recaudado_t1],
+        "PIM",              [PIM],
+        "PIA",              [PIA],
+        "RatioInversion",   [RatioInversion],
+        "FuncionPrincipal", [FuncionPrincipal],
+        "FuentePrincipal",  [FuentePrincipal],
+        "Mes",              [Mes]
+    )
+-- Tamaño esperado: 4,193 filas (fase4/totales_esperados_pred.csv)
+
+-- ============================================================================================
 /// Tabla vacía que solo guarda las medidas (§4).
 -- @col Medidas  entero oculta
 _Medidas =
