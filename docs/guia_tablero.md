@@ -417,7 +417,10 @@ Estos visuales se ven aunque la PC no tenga Python.
 
 ### Pasos manuales (una vez, en la PC del equipo)
 1. **Python:** *Archivo → Opciones y configuración → Opciones → Scripts de Python* → elegir la carpeta de Python.
-   - Antes, en una terminal: `pip install pandas numpy matplotlib scikit-learn`.
+   - Antes, en una terminal, con **el mismo Python que eligió Power BI** (la carpeta de Opciones):
+     `C:\Python314\python.exe -m pip install pandas numpy matplotlib scikit-learn`. Si a ese Python le falta un
+     paquete, el visual muestra "Can't display this visual" con `ServiceError_ExecuteSemanticQueryTransformErrorKey`,
+     sin decir qué paquete falta.
    - Al abrir el informe, si aparece "Habilitar objetos visuales de script", pulsar **Habilitar**.
 2. **Pronóstico de V1:**
    1. Seleccionar V1 → panel *Visualizaciones* → ícono **Análisis** (lupa) → **Previsión** → Activar → *Opciones*:

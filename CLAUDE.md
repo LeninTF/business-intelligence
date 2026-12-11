@@ -30,13 +30,13 @@ locales con unidades ejecutoras en el departamento de Ica), **2021–2026**, con
   siempre con Power BI Desktop **CERRADO**. Antes de escribir comprueba campos contra los `.tmdl` y la cuadrícula; al final
   ejecuta `powerbi-report-author validate`. Lo que se edite a mano en el informe desde Desktop se pierde al regenerar si
   no se copia al YAML.
-- **Predicción (fase 4):** `powershell -ExecutionPolicy Bypass -File scriptsase4un.ps1` (entorno propio en
+- **Predicción (fase 4):** `powershell -ExecutionPolicy Bypass -File scripts\fase4\run.ps1` (entorno propio en
   `scripts/fase4/.venv`). `reg_entrenamiento.py` replica `Reg_Entrenamiento` con DuckDB y `regresion_devengado.py`
   (también es el script del visual de Python) escribe en `fase4/` los coeficientes, las métricas, el PNG, la robustez
   con PIA, las correlaciones de fuga y el contraste ETS. `generar_tmdl.py` convierte esos CSV en `Tab_Coeficientes`,
   `Tab_Metricas` y `Tab_Backtest_ETS` (DATATABLE). El equipo solo edita a mano `fase4/backtest_ets.csv` (los 3
   pronósticos de V1).
-- Orden al regenerar todo: `scriptsase4un.ps1` (si cambiaron los datos), `generar_tmdl.py` (modelo) y
+- Orden al regenerar todo: `scripts\fase4\run.ps1` (si cambiaron los datos), `generar_tmdl.py` (modelo) y
   `generar_informe.py` (informe).
 - El pronóstico ETS (panel Análisis) se configura a mano en Desktop: PBIR no documenta `forecast.transform`. La clave
   `conservar: [forecast]` del YAML lo copia del `visual.json` guardado al regenerar.
