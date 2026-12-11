@@ -18,6 +18,15 @@ table qa_Calidad_Resumen
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Registros finales'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: dabd58c0-8ba6-5b27-ad15-a6f104d53c98
+		summarizeBy: sum
+		sourceColumn: Registros finales
+
+		annotation SummarizationSetBy = Automatic
+
 	column '(±) Ajustes: unpivot y agregación'
 		dataType: int64
 		formatString: #,##0
@@ -72,15 +81,6 @@ table qa_Calidad_Resumen
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Registros finales'
-		dataType: int64
-		formatString: #,##0
-		lineageTag: dabd58c0-8ba6-5b27-ad15-a6f104d53c98
-		summarizeBy: sum
-		sourceColumn: Registros finales
-
-		annotation SummarizationSetBy = Automatic
-
 	column 'Control (debe ser 0)'
 		dataType: int64
 		formatString: #,##0
@@ -92,7 +92,7 @@ table qa_Calidad_Resumen
 
 	partition qa_Calidad_Resumen = m
 		mode: import
-		queryGroup: '04_Calidad'
+		queryGroup: 04_Calidad
 		source =
 				// qa_Calidad_Resumen (CARGA: sí) — balance por fuente (A13): iniciales → ajustes estructurales → eliminados por motivo
 				// → finales, con control. Antes una sola columna "eliminados" sumaba filas del CSV (fuera de Ica, nivel, duplicados) con
@@ -128,3 +128,4 @@ table qa_Calidad_Resumen
 				    Tipado
 
 	annotation PBI_ResultType = Table
+

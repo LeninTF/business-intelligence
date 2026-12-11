@@ -127,3 +127,4 @@ table Fact_GastoDevengado
 				    "PIA_Anual",      brz_Gasto_Ica[PIA_Anual],
 				    "PIM_Anual",      brz_Gasto_Ica[PIM_Anual]
 				)
+

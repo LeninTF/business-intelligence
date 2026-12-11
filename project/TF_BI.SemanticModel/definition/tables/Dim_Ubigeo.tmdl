@@ -87,3 +87,4 @@ table Dim_Ubigeo
 				                "CodProvincia", LEFT ( k, 4 )
 				            )
 				    )
+

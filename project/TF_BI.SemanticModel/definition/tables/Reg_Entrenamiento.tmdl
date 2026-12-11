@@ -170,3 +170,4 @@ table Reg_Entrenamiento
 				        "FuentePrincipal",  [FuentePrincipal],
 				        "Mes",              [Mes]
 				    )
+

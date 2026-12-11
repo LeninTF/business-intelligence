@@ -77,7 +77,7 @@ table brz_Proyectos_PI
 
 	partition brz_Proyectos_PI = m
 		mode: import
-		queryGroup: '03_Bronce'
+		queryGroup: 03_Bronce
 		source =
 				// brz_Proyectos_PI (CARGA: sí · oculta) — F3 de las UE de Ica; el filtro fino por UE del gasto se aplica en DAX (Dim_Proyecto)
 				let
@@ -101,3 +101,4 @@ table brz_Proyectos_PI
 				    Tipado
 
 	annotation PBI_ResultType = Table
+

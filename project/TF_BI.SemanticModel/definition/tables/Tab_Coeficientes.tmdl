@@ -94,3 +94,4 @@ table Tab_Coeficientes
 				        { "Recaudado del mes anterior", "Numérica (log, estandarizada)", 0.013089, 0.013176, 0.013089, "Aumenta el devengado" }
 				    }
 				)
+

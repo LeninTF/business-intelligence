@@ -72,14 +72,14 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "TF_BI_Ica-113b5e17.json",
-          "path": "TF_BI_Ica-113b5e17.json",
-          "type": "CustomTheme"
-        },
-        {
           "name": "regresion_devengado-feacf4b8.png",
           "path": "regresion_devengado-feacf4b8.png",
           "type": "Image"
+        },
+        {
+          "name": "TF_BI_Ica-113b5e17.json",
+          "path": "TF_BI_Ica-113b5e17.json",
+          "type": "CustomTheme"
         }
       ]
     }
