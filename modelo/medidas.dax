@@ -847,12 +847,12 @@ VAR TopNum =
     )
 VAR Mape = [MAPE Backtest ETS]
 RETURN
-    "Regresión: explica el " & FORMAT ( [R² Prueba], "0.0 %", "en-US" )
-        & " de la variación del devengado por UE y mes en los 12 meses de prueba (WAPE "
-        & FORMAT ( [WAPE Prueba], "0.0 %", "en-US" ) & "); lo que más pesa es «" & TopVar & "» y, entre las numéricas, «"
-        & TopNum & "». "
+    -- corta para que quepa en un renglón de la tarjeta (1248 px)
+    "Regresión: R² " & FORMAT ( [R² Prueba], "0.0 %", "en-US" )
+        & " y WAPE " & FORMAT ( [WAPE Prueba], "0.0 %", "en-US" )
+        & " en los 12 meses de prueba; pesan más «" & TopVar & "» y «" & TopNum & "». "
         & IF (
             ISBLANK ( Mape ),
-            "Pronóstico ETS: falta copiar los 3 valores de la prueba (V1) en Tab_Backtest_ETS.",
-            "Pronóstico ETS: error de " & FORMAT ( Mape, "0.0 %", "en-US" ) & " en los 3 meses de prueba (jul–set 2026)."
+            "Pronóstico ETS: faltan los 3 valores de V1.",
+            "Pronóstico ETS: MAPE " & FORMAT ( Mape, "0.0 %", "en-US" ) & " en jul–set 2026."
         )

@@ -641,7 +641,7 @@ paginas:
         responde: [P3]
       - {id: r2_prueba, tipo: cardVisual, pos: [432, 504, 136, 124], campos: {Data: ["[R² Prueba]"]},        etiqueta: "R² · prueba (12 meses)",     tamano_valor: 20, responde: [P3], alt: "R cuadrado de la regresión en los 12 meses de prueba"}
       - {id: wape_prueba, tipo: cardVisual, pos: [576, 504, 136, 124], campos: {Data: ["[WAPE Prueba]"]},    etiqueta: "WAPE · prueba",              tamano_valor: 20, responde: [P3], alt: "Error absoluto ponderado de la regresión en la prueba"}
-      - {id: mae_prueba, tipo: cardVisual, pos: [432, 636, 136, 124], campos: {Data: ["[MAE Prueba]"]},      etiqueta: "MAE · prueba (por UE y mes)", tamano_valor: 20, responde: [P3], alt: "Error absoluto medio de la regresión en la prueba, en millones de soles por unidad ejecutora y mes"}
+      - {id: mae_prueba, tipo: cardVisual, pos: [432, 636, 136, 124], campos: {Data: ["[MAE Prueba]"]},      etiqueta: "MAE · prueba (por UE y mes)", tamano_valor: 16, responde: [P3], alt: "Error absoluto medio de la regresión en la prueba, en millones de soles por unidad ejecutora y mes"}
       - {id: r2_entrenamiento, tipo: cardVisual, pos: [576, 636, 136, 124], campos: {Data: ["[R² Entrenamiento]"]}, etiqueta: "R² · entrenamiento", tamano_valor: 20, responde: [P3], alt: "R cuadrado de la regresión en el entrenamiento, 2021-01 a 2025-09"}
       - id: influenciadores
         tipo: keyDriversVisual

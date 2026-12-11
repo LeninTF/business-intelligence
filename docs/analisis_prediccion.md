@@ -9,7 +9,7 @@ Criterio 6 de la rúbrica (análisis, 3 puntos). Página 7 del tablero, "Predicc
     `fase4/correlaciones_fuga.csv`, que escribe `scripts/fase4/regresion_devengado.py`;
   - serie histórica: `fase4/serie_mensual.csv`, igual a `[Devengado Total]` por mes;
   - pronóstico ETS: solo existe dentro de Power BI (visuales V1 y V2). Los 3 valores de V1 se copiaron el 11/12/2026 a
-    `fase4/backtest_ets.csv`; donde falta un valor de V2 dice **[completar desde el visual V2]**.
+    `fase4/backtest_ets.csv` y los 15 de V2 (con sus límites) a `fase4/ets_v2_powerbi.csv`.
 - **Cómo leer los valores del ETS en Power BI:**
   1. Abrir la página 7 sin filtros en Nivel, Provincia y Grupo.
   2. Pasar el mouse por cada mes pronosticado de V2 (oct-2026 a dic-2027). La descripción emergente muestra el valor
@@ -44,18 +44,22 @@ Criterio 6 de la rúbrica (análisis, 3 puntos). Página 7 del tablero, "Predicc
 
 | Periodo | Pronóstico | IC 95 % (conservador) |
 |---|---|---|
-| Oct–dic 2026 | [completar desde el visual V2] | [completar desde el visual V2] |
-| **Cierre 2026** (3,224.1 real + oct–dic) | [completar desde el visual V2] | [completar desde el visual V2] |
-| Diciembre 2026 | [completar desde el visual V2] | [completar desde el visual V2] |
-| **Total 2027** | [completar desde el visual V2] | [completar desde el visual V2] |
+| Oct–dic 2026 | S/ 1,460.1 M | S/ 1,198.1 M – S/ 1,722.1 M |
+| **Cierre 2026** (3,224.1 real + oct–dic) | **S/ 4,684.2 M** | S/ 4,422.2 M – S/ 4,946.2 M |
+| Diciembre 2026 | S/ 675.5 M | S/ 585.6 M – S/ 765.4 M |
+| **Total 2027** | **S/ 5,124.7 M** | S/ 3,867.1 M – S/ 6,382.3 M |
 | Diciembre 2027 (pico esperado) | S/ 711.9 M (711,851,342) | S/ 595.4 M – S/ 828.3 M |
 
 **Cómo leerlo:**
-- Lo esperable es que V2 repita el patrón de siempre: meses parejos y un salto en diciembre.
+- Cierre de 2026: S/ 4,684.2 M, **28.5 % más** que 2025 (S/ 3,644.2 M), en línea con K6 (+26.1 % ene–set).
+- 2027: S/ 5,124.7 M, 9.4 % más que el cierre pronosticado de 2026. Diciembre de 2027 pesa 13.9 % del año.
+- Los meses de 2027 van de S/ 296.6 M (enero, el más bajo) a S/ 711.9 M (diciembre).
+- Frente a `statsmodels`: cierre 2026 de 4,684.2 contra 4,536.9 M (+3 %) y 2027 de 5,124.7 contra 5,170.3 M (−1 %).
+- V2 repite el patrón de siempre: meses parejos y un salto en diciembre.
 - El intervalo se abre conforme se aleja del corte. Por eso un valor de fines de 2027 es mucho menos seguro que uno de
   octubre de 2026.
 - Para la sustentación sirve comparar el cierre de 2026 pronosticado con los cierres de 2024 y 2025 (S/ 3,561.7 M y
-  S/ 3,644.2 M). Si queda por encima, el pronóstico confirma lo que dice K6: 2026 va más rápido que los años anteriores.
+  S/ 3,644.2 M). Queda por encima, así que el pronóstico confirma lo que dice K6: 2026 va más rápido que los años anteriores.
 
 **Contraste fuera de Power BI (solo referencia; no está en el tablero).** Se corrió un ETS de `statsmodels` (error,
 tendencia y estacionalidad aditivos, estacionalidad 12) sobre la misma serie (`fase4/ets_statsmodels.csv`). Da:

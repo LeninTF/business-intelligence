@@ -93,7 +93,7 @@ El análisis completo está en `docs/analisis_prediccion.md`.
 ## 6. Pendientes
 
 - ~~Completar `fase4/backtest_ets.csv` con los 3 pronósticos de V1~~ (hecho el 11/12/2026: MAPE 13.6 %).
-- Completar los marcadores **[completar desde el visual V2]** de `docs/analisis_prediccion.md` (V1 ya está).
+- ~~Completar los valores de V2 en `docs/analisis_prediccion.md`~~ (hecho: `fase4/ets_v2_powerbi.csv`; cierre 2026 S/ 4,684.2 M, 2027 S/ 5,124.7 M).
 - ~~Fijar la previsión en el YAML~~ (hecho: clave `pronostico`). Verificar en Power BI que V2 dibuje los 15 meses.
 - Antes de la sustentación: volver a descargar F1 y F2 (D2), ejecutar `scripts\fase4\run.ps1`, regenerar y actualizar los
   números de este documento y del análisis.

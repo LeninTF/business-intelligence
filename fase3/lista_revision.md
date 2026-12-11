@@ -110,14 +110,14 @@ si no aparece, pasos manuales en `docs/guia_tablero.md`, página 7). Valores esp
 
 - [ ] **Página y cabecera:** la página se recorre hacia abajo (1280 × 1640, ajustada al ancho). Misma cabecera azul que las otras páginas (A1-bis).
 - [ ] **Segmentadores:** no hay segmentador de Año: en su lugar, el aviso "Sin filtro de Año". Nivel, Provincia y Grupo muestran lo mismo que en la página 1; al cambiar Nivel en la página 1, aquí también cambia.
-- [ ] **Frase (`hallazgo7`):** "Regresión: explica el 60.6 % de la variación … (WAPE 37.1 %); lo que más pesa es «Mes: 12» y, entre las numéricas, «PIM del año». Pronóstico ETS: falta copiar…". Termina con "error de 13.6 % en los 3 meses de prueba".
+- [ ] **Frase (`hallazgo7`), en un solo renglón:** "Regresión: R² 60.6 % y WAPE 37.1 % en los 12 meses de prueba; pesan más «Mes: 12» y «PIM del año». Pronóstico ETS: MAPE 13.6 % en jul–set 2026."
 - [ ] **V1:** línea del devengado mensual de 2021-01 a 2026-09 en millones, con eje de fechas continuo. La previsión (longitud 3, omitir 3, estacionalidad 12, IC 95 %) ya viene del generador: la línea de pronóstico empieza en jul-2026 con su banda sombreada.
 - [ ] **Tabla de la prueba:** 3 filas (2026-07, 2026-08, 2026-09). Real: **S/ 365,117,415 · S/ 496,004,243 · S/ 327,830,057**. Pronóstico: **S/ 341,201,629 · S/ 343,357,273 · S/ 339,434,262**.
 - [ ] **Tarjeta MAPE:** **13.6 %** (6.6 %, 30.8 % y 3.5 % en jul, ago y set). Como referencia, el ETS de statsmodels dio 20.1 %.
 - [ ] **V2:** pronóstico de oct-2026 a dic-2027 (15 meses) con banda del 95 %, pico en diciembre de 2026 y de 2027. Con Nivel = Gobiernos Regionales, el pronóstico cambia (solo GORE).
 - [ ] **Nota:** un renglón: "Regresión: muestra asociaciones, no prueba causalidad…".
 - [ ] **Coeficientes:** 27 barras, de mayor a menor peso. Arriba "Mes: 12" (1.810) y "PIM del año" (1.423). En rojo (reduce), entre otras, "Función: ORDEN PUBLICO Y SEGURIDAD" (−0.285) y "Ratio de inversión" (−0.168). Al pasar el mouse por "Mes: 12": cambio del devengado **511.0 %**.
-- [ ] **Tarjetas:** R² prueba **0.61** · WAPE prueba **37.1 %** · MAE prueba **S/ 2.20 M** · R² entrenamiento **0.67**.
+- [ ] **Tarjetas:** R² prueba **0.61** · WAPE prueba **37.1 %** · MAE prueba **S/ 2.20 M** (completo, sin "…") · R² entrenamiento **0.67**.
 - [ ] **Influenciadores clave:** muestra influenciadores del devengado (se espera PIM alto y Mes = 12 entre los primeros). Si dice que no hay suficientes datos o pide otro tipo de análisis, anotar el mensaje.
 - [ ] **Imagen:** la figura de 3 paneles (coeficientes, real vs. predicho, serie mensual) con el título "R² prueba = 0.61 · WAPE prueba = 37.1 %…".
 - [ ] **Visual de Python (PC con Python):** dibuja la misma figura que la imagen y con los mismos números. No cambia con los segmentadores.
