@@ -48,7 +48,7 @@ Criterio 6 de la rúbrica (análisis, 3 puntos). Página 7 del tablero, "Predicc
 | **Cierre 2026** (3,224.1 real + oct–dic) | [completar desde el visual V2] | [completar desde el visual V2] |
 | Diciembre 2026 | [completar desde el visual V2] | [completar desde el visual V2] |
 | **Total 2027** | [completar desde el visual V2] | [completar desde el visual V2] |
-| Diciembre 2027 (pico esperado) | [completar desde el visual V2] | [completar desde el visual V2] |
+| Diciembre 2027 (pico esperado) | S/ 711.9 M (711,851,342) | S/ 595.4 M – S/ 828.3 M |
 
 **Cómo leerlo:**
 - Lo esperable es que V2 repita el patrón de siempre: meses parejos y un salto en diciembre.
@@ -62,7 +62,8 @@ tendencia y estacionalidad aditivos, estacionalidad 12) sobre la misma serie (`f
 - cierre de 2026 ≈ S/ 4,536.9 M (3,224.1 real + 1,312.8 de oct–dic);
 - 2027 ≈ S/ 5,170.3 M, con un pico en diciembre de 2027 de S/ 647.1 M.
 
-El ETS de Power BI no es exactamente este modelo, así que sus cifras pueden diferir. El contraste solo sirve para
+El ETS de Power BI no es exactamente este modelo, así que sus cifras pueden diferir. En diciembre de 2027, V2 da S/ 711.9 M
+frente a S/ 647.1 M de `statsmodels` (+10 %), dentro de su IC 95 %: el mismo orden de magnitud. El contraste solo sirve para
 comprobar que el orden de magnitud de V2 es razonable.
 
 ## 2. Qué tan bueno fue en la prueba
