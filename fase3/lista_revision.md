@@ -104,16 +104,16 @@ abrir `project/TF_BI.pbip` → **Inicio → Actualizar** (por A13). Todo lo de e
 
 ## Página 7 · Predicción 2026–2027 (Iteración 5)
 
-Antes: Python configurado (*Archivo → Opciones → Scripts de Python*) y el pronóstico de V1 y V2 configurado según los
-pasos manuales de `docs/guia_tablero.md` (página 7). Valores esperados: `fase4/totales_esperados_pred.csv` y
+Antes: Python configurado (*Archivo → Opciones → Scripts de Python*) (la previsión de V1 y V2 ya la escribe el generador;
+si no aparece, pasos manuales en `docs/guia_tablero.md`, página 7). Valores esperados: `fase4/totales_esperados_pred.csv` y
 `fase4/metricas_regresion.csv`.
 
 - [ ] **Página y cabecera:** la página se recorre hacia abajo (1280 × 1640, ajustada al ancho). Misma cabecera azul que las otras páginas (A1-bis).
 - [ ] **Segmentadores:** no hay segmentador de Año: en su lugar, el aviso "Sin filtro de Año". Nivel, Provincia y Grupo muestran lo mismo que en la página 1; al cambiar Nivel en la página 1, aquí también cambia.
-- [ ] **Frase (`hallazgo7`):** "Regresión: explica el 60.6 % de la variación … (WAPE 37.1 %); lo que más pesa es «Mes: 12» y, entre las numéricas, «PIM del año». Pronóstico ETS: falta copiar…". Después de copiar los valores de V1 termina con "error de X % en los 3 meses de prueba".
-- [ ] **V1:** línea del devengado mensual de 2021-01 a 2026-09 en millones, con eje de fechas continuo. Con la previsión configurada (longitud 3, omitir 3, estacionalidad 12, IC 95 %), la línea de pronóstico empieza en jul-2026 con su banda sombreada.
-- [ ] **Tabla de la prueba:** 3 filas (2026-07, 2026-08, 2026-09). Real: **S/ 365,117,415 · S/ 496,004,243 · S/ 327,830,057**. Pronóstico vacío hasta completar `fase4/backtest_ets.csv`.
-- [ ] **Tarjeta MAPE:** "—" antes de copiar los valores; después, un porcentaje. Como referencia, el ETS de statsmodels dio 20.1 %.
+- [ ] **Frase (`hallazgo7`):** "Regresión: explica el 60.6 % de la variación … (WAPE 37.1 %); lo que más pesa es «Mes: 12» y, entre las numéricas, «PIM del año». Pronóstico ETS: falta copiar…". Termina con "error de 13.6 % en los 3 meses de prueba".
+- [ ] **V1:** línea del devengado mensual de 2021-01 a 2026-09 en millones, con eje de fechas continuo. La previsión (longitud 3, omitir 3, estacionalidad 12, IC 95 %) ya viene del generador: la línea de pronóstico empieza en jul-2026 con su banda sombreada.
+- [ ] **Tabla de la prueba:** 3 filas (2026-07, 2026-08, 2026-09). Real: **S/ 365,117,415 · S/ 496,004,243 · S/ 327,830,057**. Pronóstico: **S/ 341,201,629 · S/ 343,357,273 · S/ 339,434,262**.
+- [ ] **Tarjeta MAPE:** **13.6 %** (6.6 %, 30.8 % y 3.5 % en jul, ago y set). Como referencia, el ETS de statsmodels dio 20.1 %.
 - [ ] **V2:** pronóstico de oct-2026 a dic-2027 (15 meses) con banda del 95 %, pico en diciembre de 2026 y de 2027. Con Nivel = Gobiernos Regionales, el pronóstico cambia (solo GORE).
 - [ ] **Nota:** un renglón: "Regresión: muestra asociaciones, no prueba causalidad…".
 - [ ] **Coeficientes:** 27 barras, de mayor a menor peso. Arriba "Mes: 12" (1.810) y "PIM del año" (1.423). En rojo (reduce), entre otras, "Función: ORDEN PUBLICO Y SEGURIDAD" (−0.285) y "Ratio de inversión" (−0.168). Al pasar el mouse por "Mes: 12": cambio del devengado **511.0 %**.

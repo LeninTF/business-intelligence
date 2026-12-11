@@ -21,7 +21,8 @@
 #   filtros: igual / no_vacio / max (menor o igual)
 #   eje_continuo: true               gráfico de líneas con eje de fecha continuo (requisito del pronóstico, Iteración 5)
 #   tamano_valor: 20                 tamaño del valor de una tarjeta (cardVisual)
-#   conservar: [objeto]              copia ese objeto del visual.json guardado por Desktop (p. ej. forecast, que PBIR no documenta)
+#   conservar: [objeto]              copia ese objeto del visual.json guardado por Desktop (lo que PBIR no documenta)
+#   pronostico: {longitud, omitir}   previsión ETS del panel Análisis (estacionalidad 12, IC 95 %), forma copiada de Desktop
 #   tipo image (imagen: ruta), pythonVisual (script: ruta), keyDriversVisual (Target, ExplainBy, Details)
 # Claves de página: omitir: [id de un visual común] · alto: px (página más alta, se recorre hacia abajo)
 # Posición: [x, y, ancho, alto] en píxeles sobre el lienzo de 1280 × 720.
@@ -567,7 +568,7 @@ paginas:
         alt: "Frase con la calidad de la regresión en la prueba, las variables que más pesan y el error del pronóstico ETS"
         responde: [P2, P3]
 
-      # ---- Pronóstico ETS nativo (§5.1). Previsión: se configura en Desktop (panel Análisis); conservar la mantiene
+      # ---- Pronóstico ETS nativo (§5.1). Previsión: la escribe el generador (clave pronostico)
       - id: v1_prueba
         tipo: lineChart
         pos: [16, 200, 408, 256]
@@ -578,7 +579,7 @@ paginas:
         eje_continuo: true
         unidades: millones
         leyenda: false
-        conservar: [forecast]           # longitud 3, ignorar 3, estacionalidad 12, IC 95 %: ver docs/guia_tablero.md
+        pronostico: {longitud: 3, omitir: 3}     # estacionalidad 12, IC 95 % (fijos en el generador)
         alt: "Línea del devengado mensual de Ica 2021 a 2026 con el pronóstico de prueba de los últimos 3 meses"
         responde: [P2]
       - id: mape_ets
@@ -611,7 +612,7 @@ paginas:
         eje_continuo: true
         unidades: millones
         leyenda: false
-        conservar: [forecast]           # longitud 15, ignorar 0, estacionalidad 12, IC 95 %
+        pronostico: {longitud: 15, omitir: 0}    # 2026-10 a 2027-12
         alt: "Línea del devengado mensual de Ica con el pronóstico de 15 meses y su intervalo de confianza del 95 por ciento"
         responde: [P2, K5]
 

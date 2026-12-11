@@ -573,6 +573,27 @@ def conservar_de_desktop(ruta, v, cont):
             print(f"  conservado de Desktop: {v['id']}.{nombre}")
 
 
+def pronostico(v, cont):
+    """pronostico: {longitud, omitir} — previsión ETS del panel Análisis (estacionalidad 12, IC 95 %). El catálogo PBIR
+    marca forecast.transform como "unknown": esta forma es la que Desktop guardó en v1_prueba el 11/12/2026."""
+    p = v.get("pronostico")
+    if not p:
+        return
+    medida = cont["visual"]["query"]["queryState"]["Y"]["projections"][0]["queryRef"]
+    par = lambda nombre, valor: {"Literal": {"Value": valor}, "Name": nombre}
+    cont["visual"].setdefault("objects", {})["forecast"] = [{
+        "properties": {
+            "show": lit(True),
+            "displayName": lit("Forecast 1"),
+            "transform": {"algorithm": "Forecast", "parameters": [
+                par("Unit", "7D"),  # copiado tal cual de Desktop
+                par("ForecastLength", f"{p['longitud']}D"),
+                par("IgnoreLast", f"{p['omitir']}D"),
+                par("ConfidenceLevel", "0.95D"),
+                par("MaxSeasonality", "12D")]}},
+        "selector": {"metadata": medida, "id": "1"}}]
+
+
 def validar():
     cli = shutil.which("powerbi-report-author")
     assert cli, "no se encontró powerbi-report-author (npm install -g @microsoft/powerbi-report-authoring-cli)"
@@ -599,6 +620,7 @@ def main():
     for pag, _, visuales in paginas:
         for v, cont in visuales:
             conservar_de_desktop(carpeta / pag["id"] / "visuals" / v["id"] / "visual.json", v, cont)
+            pronostico(v, cont)
     if carpeta.exists():
         shutil.rmtree(carpeta)
     for pag, page, visuales in paginas:

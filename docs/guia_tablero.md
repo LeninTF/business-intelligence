@@ -370,10 +370,10 @@ Para el Gerente de Planeamiento: en 10 segundos, ¿vamos bien este año?
 ### V1 · Prueba del pronóstico (backtesting) · P2
 - **Campos:** eje `Dim_Calendario[FechaMes]` (campo, no jerarquía) con **eje continuo**; valor `[Devengado Total]`. Una
   sola medida, sin leyenda: si no, la opción Previsión no aparece.
-- **Pronóstico: se configura a mano** (ver "Pasos manuales" abajo). PBIR guarda esos parámetros en
-  `forecast.transform`, que el catálogo de `powerbi-report-author` no documenta (tipo "unknown"). Por eso el generador no
-  los escribe. Una vez configurados en Desktop y guardados, el generador los **conserva** al regenerar
-  (`conservar: [forecast]` en el YAML).
+- **Pronóstico: lo escribe el generador** (clave `pronostico: {longitud, omitir}` del YAML). PBIR guarda esos parámetros
+  en `forecast.transform`, que el catálogo de `powerbi-report-author` no documenta (tipo "unknown"). Por eso se configuró
+  primero a mano en V1 y el generador copia exactamente la forma que Desktop guardó (11/12/2026). V2 usa la misma forma
+  con 15 y 0.
 - **Cómo se lee:** la línea real llega hasta set-2026. El pronóstico "olvida" jul, ago y set y los vuelve a predecir;
   la distancia entre los dos es el error de la prueba.
 - **Tarjeta "Error del pronóstico en la prueba":** `[MAPE Backtest ETS]`. Muestra "—" hasta copiar los 3 valores.
@@ -422,7 +422,7 @@ Estos visuales se ven aunque la PC no tenga Python.
      paquete, el visual muestra "Can't display this visual" con `ServiceError_ExecuteSemanticQueryTransformErrorKey`,
      sin decir qué paquete falta.
    - Al abrir el informe, si aparece "Habilitar objetos visuales de script", pulsar **Habilitar**.
-2. **Pronóstico de V1:**
+2. **Pronóstico de V1** (solo si no aparece al abrir; normalmente ya viene del generador):
    1. Seleccionar V1 → panel *Visualizaciones* → ícono **Análisis** (lupa) → **Previsión** → Activar → *Opciones*:
       - Unidades = **Puntos**;
       - Longitud de la previsión = **3**;
@@ -434,12 +434,12 @@ Estos visuales se ven aunque la PC no tenga Python.
 4. Si *Previsión* no aparece en el panel:
    - revisar que el eje sea `FechaMes` (campo, no jerarquía) y que el tipo de eje sea **Continuo**;
    - revisar que haya una sola medida y ninguna leyenda.
-5. **Guardar** (Ctrl + S). El pronóstico queda en el `visual.json` de `prediccion/v1_prueba` y `prediccion/v2_pronostico`,
-   y el generador lo conserva al regenerar. Enviar esos dos archivos para fijarlos también en el YAML.
+5. **Guardar** (Ctrl + S). Si se cambió algún parámetro, copiarlo a la clave `pronostico` del YAML; si no, se pierde al
+   regenerar.
 6. **Prueba del ETS:**
    1. Quitar los filtros de Nivel, Provincia y Grupo.
    2. Pasar el mouse por jul, ago y set de 2026 en la línea de pronóstico de V1.
-   3. Copiar el valor pronosticado de cada mes, en soles y sin separadores, en `fase4/backtest_ets.csv` (columna
+   3. Copiar el valor **"Forecast 1"** de cada mes (no "Devengado"), en soles y sin separadores, en `fase4/backtest_ets.csv` (columna
       `Pronostico`).
    4. Cerrar Power BI y ejecutar `python scripts/fase1/generar_tmdl.py`.
    5. Abrir de nuevo: la tarjeta y la frase muestran el MAPE.

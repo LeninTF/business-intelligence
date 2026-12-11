@@ -38,8 +38,8 @@ locales con unidades ejecutoras en el departamento de Ica), **2021–2026**, con
   pronósticos de V1).
 - Orden al regenerar todo: `scripts\fase4\run.ps1` (si cambiaron los datos), `generar_tmdl.py` (modelo) y
   `generar_informe.py` (informe).
-- El pronóstico ETS (panel Análisis) se configura a mano en Desktop: PBIR no documenta `forecast.transform`. La clave
-  `conservar: [forecast]` del YAML lo copia del `visual.json` guardado al regenerar.
+- El pronóstico ETS (panel Análisis) lo escribe el generador con la clave `pronostico: {longitud, omitir}` del YAML, con
+  la forma de `forecast.transform` que Desktop guardó (PBIR no la documenta).
 - `fase3/` (tablero): `lista_revision.md` (valores esperados por visual) y `CAMBIOS_ESPECIFICACION.md`.
 - `docs/guia_tablero.md`: guía de sustentación (visual por visual, trazabilidad P/K, pasos manuales de la página 7 y
   guion de demo).

@@ -41,7 +41,7 @@ Power BI debe estar cerrado en los pasos 2 y 3.
 | 9 | §5.1 y §5.3: pronóstico, influenciadores y regresión en las páginas 3 y 4 | Todo en la **página 7**, de 1280 × 1640 (se recorre hacia abajo). Sin segmentador de Año (`omitir`); Nivel, Provincia y Grupo sincronizados | D9 dejó la predicción para una página propia. Una sola página alta evita repartir el respaldo nativo y el visual de Python. |
 | 10 | §5.3: árbol de descomposición de saldo en la página de causas | No se agregó | A4 lo reemplazó por la matriz de la página 2, que responde lo mismo (P1). |
 | 11 | §5.3: visual de Python en una página aparte | En la misma página 7, al final | El respaldo nativo (barras, tarjetas, imagen, influenciadores) está arriba y siempre se ve. Si falta Python, solo el último visual muestra un aviso. |
-| 12 | Configuración de la previsión en PBIR | **No la escribe el generador.** El catálogo de `powerbi-report-author` muestra `forecast.transform` con tipo "unknown", sin estructura documentada. | Regla: no adivinar propiedades PBIR. V1 y V2 quedan listos (FechaMes con eje continuo `categoryAxis.axisType = Scalar`, una medida, sin leyenda). Los pasos manuales están en `docs/guia_tablero.md`. La clave nueva `conservar: [forecast]` copia lo que Desktop guarde, así no se pierde al regenerar. |
+| 12 | Configuración de la previsión en PBIR | El catálogo de `powerbi-report-author` muestra `forecast.transform` con tipo "unknown". Por eso primero se configuró a mano en V1 (11/12/2026) y después el generador copia **la forma exacta que guardó Desktop** (clave `pronostico: {longitud, omitir}`; Unit 7, IC 0.95, estacionalidad 12). | Regla: no adivinar propiedades PBIR. V2 no llegó a guardarse desde Desktop: usa la misma forma con 15 y 0 (por verificar en Power BI que se dibuje). `conservar` sigue disponible para otros objetos. |
 
 ## 3. Generadores
 
@@ -50,7 +50,7 @@ Power BI debe estar cerrado en los pasos 2 y 3.
   - Revisa también las referencias de `fase4/consultas_validacion_pred.dax`.
 - **`generar_informe.py`:**
   - tipos nuevos: `card` (tarjeta clásica, A1-bis), `image`, `pythonVisual` y `keyDriversVisual`;
-  - claves de visual: `eje_continuo`, `tamano_valor` y `conservar`;
+  - claves de visual: `eje_continuo`, `tamano_valor`, `conservar` y `pronostico`;
   - claves de página: `alto` y `omitir`;
   - las imágenes se registran en `RegisteredResources` con un hash en el nombre, igual que el tema.
 - **`scripts/fase2/totales_esperados_modelo.py`:** la construcción de `bg`/`bi` pasó a la función `construir()`, que
@@ -92,8 +92,8 @@ El análisis completo está en `docs/analisis_prediccion.md`.
 
 ## 6. Pendientes
 
-- Completar `fase4/backtest_ets.csv` con los 3 pronósticos de V1 y regenerar.
-- Completar los marcadores **[completar desde el visual V1/V2]** de `docs/analisis_prediccion.md`.
-- Enviar los `visual.json` de V1 y V2 con la previsión configurada, para fijarla también en el YAML.
+- ~~Completar `fase4/backtest_ets.csv` con los 3 pronósticos de V1~~ (hecho el 11/12/2026: MAPE 13.6 %).
+- Completar los marcadores **[completar desde el visual V2]** de `docs/analisis_prediccion.md` (V1 ya está).
+- ~~Fijar la previsión en el YAML~~ (hecho: clave `pronostico`). Verificar en Power BI que V2 dibuje los 15 meses.
 - Antes de la sustentación: volver a descargar F1 y F2 (D2), ejecutar `scripts\fase4\run.ps1`, regenerar y actualizar los
   números de este documento y del análisis.

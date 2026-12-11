@@ -8,8 +8,8 @@ Criterio 6 de la rúbrica (análisis, 3 puntos). Página 7 del tablero, "Predicc
   - regresión: `fase4/coeficientes_regresion.csv`, `fase4/metricas_regresion.csv`, `fase4/robustez_pia.csv` y
     `fase4/correlaciones_fuga.csv`, que escribe `scripts/fase4/regresion_devengado.py`;
   - serie histórica: `fase4/serie_mensual.csv`, igual a `[Devengado Total]` por mes;
-  - pronóstico ETS: solo existe dentro de Power BI (visuales V1 y V2). Donde va un valor suyo dice
-    **[completar desde el visual V2]** o **[completar desde el visual V1]**.
+  - pronóstico ETS: solo existe dentro de Power BI (visuales V1 y V2). Los 3 valores de V1 se copiaron el 11/12/2026 a
+    `fase4/backtest_ets.csv`; donde falta un valor de V2 dice **[completar desde el visual V2]**.
 - **Cómo leer los valores del ETS en Power BI:**
   1. Abrir la página 7 sin filtros en Nivel, Provincia y Grupo.
   2. Pasar el mouse por cada mes pronosticado de V2 (oct-2026 a dic-2027). La descripción emergente muestra el valor
@@ -71,13 +71,16 @@ comprobar que el orden de magnitud de V2 es razonable.
 
 | Mes | Real (S/) | Pronóstico V1 (S/) | Error |
 |---|---|---|---|
-| 2026-07 | 365,117,414.74 | [completar desde el visual V1] | [completar] |
-| 2026-08 | 496,004,243.40 | [completar desde el visual V1] | [completar] |
-| 2026-09 | 327,830,057.20 | [completar desde el visual V1] | [completar] |
-| **MAPE** | | | **[completar: tarjeta "Error del pronóstico en la prueba"]** |
+| 2026-07 | 365,117,414.74 | 341,201,629 | −23,915,786 (6.6 %) |
+| 2026-08 | 496,004,243.40 | 343,357,273 | −152,646,970 (30.8 %) |
+| 2026-09 | 327,830,057.20 | 339,434,262 | +11,604,205 (3.5 %) |
+| **MAPE** | | | **13.6 %** |
 
 - Los valores reales salen de la medida `Real Backtest ETS` y de `fase4/totales_esperados_pred.csv` (prueba 4).
-- El MAPE aparece en la tarjeta en cuanto se copian los 3 pronósticos de V1 en `fase4/backtest_ets.csv` y se regenera.
+- Los pronósticos son la línea "Forecast 1" de V1 (descripción emergente, Ica sin filtros), copiados en
+  `fase4/backtest_ets.csv`. La tarjeta `MAPE Backtest ETS` debe mostrar 13.6 % (por verificar en Power BI).
+- El ETS de Power BI pronosticó casi plano (≈ S/ 340 M cada mes). Acertó julio y setiembre, pero no el salto de agosto,
+  que concentra casi todo el error.
 - Aquí sí se puede usar el MAPE, porque el devengado mensual de toda Ica nunca es 0.
 - Como referencia, el ETS de `statsmodels` tuvo un MAPE de **20.1 %** en esos mismos 3 meses:
   - pronosticó 445.0, 405.0 y 393.9 millones;
