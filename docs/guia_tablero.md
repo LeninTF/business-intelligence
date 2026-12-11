@@ -225,7 +225,7 @@ Para el Gerente de Planeamiento: en 10 segundos, ¿vamos bien este año?
 - **Cómo recrearlo:**
   1. Insertar un **Gráfico de columnas 100 % apiladas** con esos campos.
   2. Leyenda desactivada. La leyenda es un cuadro de texto que agrupa los colores en transferencias (azules),
-     recaudación propia (petróleo) y otros recursos (grises). Etiquetas solo en Canon y Recursos ordinarios.
+     recaudación propia (verdes) y otros recursos (gris y arena). Etiquetas solo en Canon y Recursos ordinarios.
   3. Editar interacciones: el segmentador de Año → "Ninguno".
 
 ### K8 · Cobertura de la recaudación propia por año · K8, P5
@@ -253,7 +253,7 @@ Para el Gerente de Planeamiento: en 10 segundos, ¿vamos bien este año?
 - **Campos:** eje X `Año Rótulo`; columnas `[% Devengado T4]`; línea `[Meta K5]`.
 - **Cómo se lee:** qué parte del gasto anual se concentra en octubre a diciembre. Si baja de un año a otro, el patrón
   de gastar a fin de año se está corrigiendo. 2026 sale vacío porque no ha cerrado.
-- **Cómo recrearlo:** como el gráfico de avance por año de la página 1 (eje de 0 a 100 %), con estas medidas.
+- **Cómo recrearlo:** como el gráfico de avance por año de la página 1 (eje desde 0, oculto), con estas medidas.
 
 ---
 

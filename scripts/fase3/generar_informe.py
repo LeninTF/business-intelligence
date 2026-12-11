@@ -241,7 +241,7 @@ def construir_visual(v, pagina_id, orden, modelo, errores):
     if tipo == "shape":
         obj["shape"] = [props(tileShape=lit("rectangle"))]
         obj["fill"] = [props("default", fillColor=color(v["color"]), transparency=num(0))]
-        obj["outline"] = [props("default", show=lit(False))]
+        obj["outline"] = [props(show=lit(False))]        # sin selector: con "default" Desktop sigue pintando el borde
         vco["background"] = [props(show=lit(False))]
         vco["padding"] = [props(top=num(0), bottom=num(0), left=num(0), right=num(0))]
     elif tipo == "textbox":
@@ -354,20 +354,22 @@ def tarjeta(v, obj, vco, modelo, errores):
         pad = num(0)
     elif estilo in ("valor", "insignia"):
         # piezas sobre un fondo propio (caja): sin marco ni etiqueta. La insignia toma el texto y el color de las
-        # medidas del semáforo; su relleno es el mismo color casi transparente, así cambia con los filtros.
+        # medidas del semáforo; su relleno es el mismo color casi transparente, así cambia con los filtros. El relleno
+        # es el del contenedor: el de la tarjeta (fillCustom) sale dos veces.
         p = {"valor": dict(fontSize=num(21), bold=lit(True), fontColor=color("#0F2942"), horizontalAlignment=lit("left")),
              "insignia": dict(fontSize=num(8), bold=lit(True), horizontalAlignment=lit("center"))}[estilo]
         obj["fillCustom"] = [props("default", show=lit(False))]
         if estilo == "insignia":
             tono = color_medida(Campo(v["color_estado"], modelo, errores))
             p["fontColor"] = tono
-            obj["fillCustom"] = [props("default", show=lit(True), fillColor=tono, transparency=num(92))]
-            obj["shapeCustomRectangle"] = [props("default", tileShape=lit("pill"))]
         obj["cardCalloutArea"] = [props(show=lit(False))]     # los otros dos fondos blancos de la tarjeta nueva (A1-bis)
         obj["value"] = [props("default", showBlankAs=lit("—"), **p)]
         obj["label"] = [props("default", show=lit(False))]
         vco["background"] = [props(show=lit(False))]
         vco["border"] = [props(show=lit(False))]
+        if estilo == "insignia":
+            vco["background"] = [props(show=lit(True), color=tono, transparency=num(92))]
+            vco["border"] = [props(show=lit(True), color=tono, radius=num(12), width=num(0))]
         pad = num(0)
     else:
         grande = v.get("tamano_valor") or (20 if v.get("kpi") else 28)
@@ -379,7 +381,9 @@ def tarjeta(v, obj, vco, modelo, errores):
     obj["padding"] = [props("default", paddingUniform=num({"cabecera": 2, "hallazgo": 4, None: 8}.get(estilo, 0)))]
     obj["layout"] = [props("default", paddingUniform=num(0))]
     if estilo in ("valor", "insignia"):
-        obj["layout"][0]["properties"]["backgroundShow"] = lit(False)
+        obj["layout"] = [props("default", paddingUniform=lit(0), backgroundShow=lit(False))]
+        obj["padding"] = [props("default", paddingSelection=lit("Custom"), topMargin=lit(0), bottomMargin=lit(0),
+                                leftMargin=lit(0), rightMargin=lit(0))]
     vco["padding"] = [props(top=pad, bottom=pad, left=pad, right=pad)]
 
 
@@ -414,6 +418,9 @@ def grafico(v, tipo, obj, vco, campos, todos, modelo, errores):
         ejes = {"secShow": lit(False), "start": num(ini), "secStart": num(ini)}
         if fin is not None:
             ejes.update(end=num(fin), secEnd=num(fin))
+        else:                                             # sin fin fijo, cada eje elegía su máximo y la meta salía desplazada
+            ejes = {"start": num(ini), "secShow": lit(False), "sharedAxis": lit(True)}
+        obj["categoryAxis"] = [props(innerPadding=lit(35))]   # columnas anchas: si la etiqueta no cabe dentro, Power BI la oculta
         obj["valueAxis"] = [props(**ejes)]
         # Etiquetas solo en las columnas (valor real), dentro de la columna para no chocar con la línea de meta (A5)
         obj["labels"] = [props(show=lit(True), labelPosition=lit("InsideEnd"), color=color("#FFFFFF"), fontSize=num(9))]
@@ -429,12 +436,23 @@ def grafico(v, tipo, obj, vco, campos, todos, modelo, errores):
     colores += v.get("colores") or []
     if colores:
         obj["dataPoint"] = [{"properties": {"fill": color(c["color"])}, "selector": selector(c, todos, v, errores)} for c in colores]
-    if v.get("etiquetas"):                             # etiquetas solo en las series nombradas
-        obj["labels"] = [props(show=lit(True), showSeries=lit(False), labelPosition=lit("InsideCenter"), fontSize=num(8))]
-        obj["labels"] += [{"properties": {"showSeries": lit(True), "color": color(e["color"])}, "selector": selector(e, todos, v, errores)}
+        if tipo == "lineClusteredColumnComboChart":    # con colores por categoría, la columna base toma el color de aquí
+            base = [c["color"] for c in v.get("colores") or [] if "igual" not in c]
+            obj["dataPoint"][:0] = [props(defaultColor=color(c)) for c in base[:1]]
+        if v.get("area"):
+            obj["dataPoint"].insert(0, props(transparency=num(88)))
+    if v.get("etiquetas"):                             # color de etiqueta por serie o categoría
+        con = [e["igual"] for e in v["etiquetas"]]
+        if tipo == "hundredPercentStackedColumnChart": # y las series que no se nombran quedan sin etiqueta
+            obj["categoryAxis"] = [props(innerPadding=lit(35))]
+            obj["labels"] = [props(show=lit(True), labelPosition=lit("InsideCenter"), fontSize=num(8), labelPrecision=lit(1))]
+            obj["labels"] += [{"properties": {"showSeries": lit(False)}, "selector": selector(c, todos, v, errores)}
+                              for c in v["colores"] if c["igual"] not in con]
+        obj["labels"] += [{"properties": {"color": color(e["color"])}, "selector": selector(e, todos, v, errores)}
                           for e in v["etiquetas"]]
     if v.get("rotulos_fin"):                           # nombre de la serie al final de la línea, en vez de leyenda
         obj["seriesLabels"] = [props(show=lit(True), seriesPosition=lit("Right"), textSize=num(8), bold=lit(True),
+                                     enableBackground=lit(False), leaderLines=lit(False),
                                      seriesMatchColor=lit(not metas), **({"seriesColor": color("#8A5A00")} if metas else {}))]
     if v.get("sin_marco"):                             # el gráfico va dentro de una caja que ya tiene título y borde
         for parte in ("background", "border", "title"):

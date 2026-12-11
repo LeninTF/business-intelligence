@@ -25,7 +25,7 @@
 #   pronostico: {longitud, omitir}   previsión ETS del panel Análisis (estacionalidad 12, IC 95 %), forma copiada de Desktop
 #   colores: [{campo, igual, color}] color de una medida o, con "igual", de un valor de la serie o categoría. Las medidas
 #                                    "[Meta K…]" de líneas y combinados ya salen en el acento (#D97706)
-#   etiquetas: [{campo, igual, color}]  etiquetas de datos solo en esas series
+#   etiquetas: [{campo, igual, color}]  color de la etiqueta; en columnas apiladas, solo esas series llevan etiqueta
 #   rotulos_fin: true                nombre de la serie al final de la línea (en vez de leyenda)
 #   area: true · eje_y_oculto: true · sin_marco: true (gráfico dentro de una caja con título propio)
 #   compacto: true                   segmentador sin encabezado (rótulo aparte, a la izquierda); lista de 32 px + relleno 8/8
@@ -116,12 +116,12 @@ comunes:
       fondo: true
       pos: [824, 10, 188, 24]
       caja: {color: "#31475C", radio: 12}
-      margen: [4, 14]
+      margen: [2, 14]
       texto: [{estilo: pildora, t: "Periodo:"}]
       alt: "Rótulo del periodo"
     - id: periodo
       tipo: card
-      pos: [880, 10, 124, 24]
+      pos: [880, 13, 124, 24]
       campos: {Values: [{campo: "[Título Periodo]", nombre: "Periodo filtrado"}]}
       estilo: pildora
       alt: "Periodo que muestran los visuales de la página según el filtro de Año"
@@ -130,12 +130,12 @@ comunes:
       fondo: true
       pos: [1020, 10, 244, 24]
       caja: {color: "#31475C", radio: 12}
-      margen: [4, 14]
+      margen: [2, 14]
       texto: [{estilo: pildora, t: "Corte (último mes cerrado):"}]
       alt: "Rótulo del corte de datos"
     - id: corte
       tipo: card
-      pos: [1180, 10, 76, 24]
+      pos: [1180, 13, 76, 24]
       campos: {Values: [{campo: "[Texto Corte]", nombre: "Corte de datos (último mes cerrado)"}]}
       estilo: pildora
       alt: "Fecha de corte de los datos: setiembre de 2026"
@@ -325,7 +325,7 @@ paginas:
         tipo: textbox
         pos: [244, 164, 168, 24]
         caja: {color: "#F3F4F6", radio: 12}
-        margen: [4, 8]
+        margen: [2, 8]
         texto: [{estilo: contexto, alinear: center, tramos: [{t: "Sin meta definida", color: "#5F6B7A", negrita: true}]}]
         alt: "El porcentaje de transferencias no tiene meta definida"
       - id: caja_k8
@@ -373,9 +373,9 @@ paginas:
         tipo: textbox
         pos: [148, 244, 478, 48]
         texto:
-          - {estilo: leyenda, tramos: [{t: "■ ", color: "#0F2942"}, {t: "Canon, sobrecanon, regalías y participaciones    "}, {t: "■ ", color: "#2F6DA8"}, {t: "FONCOMUN    "}, {t: "■ ", color: "#9CC3E6"}, {t: "FONCOR"}]}
-          - {estilo: leyenda, tramos: [{t: "■ ", color: "#0E7C86"}, {t: "Impuestos municipales    "}, {t: "■ ", color: "#5DB5B1"}, {t: "Recursos directamente recaudados"}]}
-          - {estilo: leyenda, tramos: [{t: "■ ", color: "#CBD5E1"}, {t: "Recursos ordinarios    "}, {t: "■ ", color: "#E2E8F0"}, {t: "Otros"}]}
+          - {estilo: leyenda, tramos: [{t: "■ ", color: "#0F2942"}, {t: "Canon, sobrecanon, regalías y participaciones    "}, {t: "■ ", color: "#2468B8"}, {t: "FONCOMUN    "}, {t: "■ ", color: "#6DB5F0"}, {t: "FONCOR"}]}
+          - {estilo: leyenda, tramos: [{t: "■ ", color: "#0B5F54"}, {t: "Impuestos municipales    "}, {t: "■ ", color: "#0F9482"}, {t: "Recursos directamente recaudados"}]}
+          - {estilo: leyenda, tramos: [{t: "■ ", color: "#D5DAE0"}, {t: "Recursos ordinarios    "}, {t: "■ ", color: "#CFA978"}, {t: "Otros"}]}
         alt: "Leyenda: color de cada grupo de recurso"
       - id: composicion
         tipo: hundredPercentStackedColumnChart
@@ -389,12 +389,12 @@ paginas:
         leyenda: false
         colores:
           - {campo: "Dim_FuenteRubro[GrupoRecurso]", igual: "Canon, sobrecanon, regalías y participaciones", color: "#0F2942"}
-          - {campo: "Dim_FuenteRubro[GrupoRecurso]", igual: "FONCOMUN", color: "#2F6DA8"}
-          - {campo: "Dim_FuenteRubro[GrupoRecurso]", igual: "FONCOR", color: "#9CC3E6"}
-          - {campo: "Dim_FuenteRubro[GrupoRecurso]", igual: "Impuestos municipales", color: "#0E7C86"}
-          - {campo: "Dim_FuenteRubro[GrupoRecurso]", igual: "Recursos directamente recaudados", color: "#5DB5B1"}
-          - {campo: "Dim_FuenteRubro[GrupoRecurso]", igual: "Recursos ordinarios", color: "#CBD5E1"}
-          - {campo: "Dim_FuenteRubro[GrupoRecurso]", igual: "Otros", color: "#E2E8F0"}
+          - {campo: "Dim_FuenteRubro[GrupoRecurso]", igual: "FONCOMUN", color: "#2468B8"}
+          - {campo: "Dim_FuenteRubro[GrupoRecurso]", igual: "FONCOR", color: "#6DB5F0"}
+          - {campo: "Dim_FuenteRubro[GrupoRecurso]", igual: "Impuestos municipales", color: "#0B5F54"}
+          - {campo: "Dim_FuenteRubro[GrupoRecurso]", igual: "Recursos directamente recaudados", color: "#0F9482"}
+          - {campo: "Dim_FuenteRubro[GrupoRecurso]", igual: "Recursos ordinarios", color: "#D5DAE0"}
+          - {campo: "Dim_FuenteRubro[GrupoRecurso]", igual: "Otros", color: "#CFA978"}
         etiquetas:                       # solo los dos grupos grandes: en los demás no cabe el número
           - {campo: "Dim_FuenteRubro[GrupoRecurso]", igual: "Canon, sobrecanon, regalías y participaciones", color: "#FFFFFF"}
           - {campo: "Dim_FuenteRubro[GrupoRecurso]", igual: "Recursos ordinarios", color: "#0F2942"}
@@ -417,6 +417,8 @@ paginas:
           - {campo: "[Cobertura Recaudación Propia]", color: "#0E7C86"}
           # rótulo del año en curso con el corte 2026-09 (D2): si cambia el corte, cambiar también este texto
           - {campo: "Dim_Calendario[Año Rótulo]", igual: "2026 (ene–set)", color: "#5DB5B1"}
+        etiquetas:
+          - {campo: "Dim_Calendario[Año Rótulo]", igual: "2026 (ene–set)", color: "#0F2942"}   # blanco no contrasta sobre el tono claro
         alt: "Columnas con la cobertura de la recaudación propia por año y línea con la meta: línea base 2021 a 2025 más 2 puntos"
         responde: [K8, P5]
       - id: recaudado_devengado
@@ -448,7 +450,7 @@ paginas:
           Category: ["Dim_Calendario[Año Rótulo]"]
           Y: [{campo: "[% Devengado T4]", nombre: "Gasto en T4"}]
           Y2: [{campo: "[Meta K5]", nombre: "Meta K5"}]
-        eje_y: [0, 1]                    # misma escala fija para columnas y meta (A5)
+        eje_y: [0]
         eje_y_oculto: true
         rotulos_fin: true
         leyenda: false

@@ -51,11 +51,11 @@ Valores recalculados con DuckDB desde `datos_ica/`, sin filtro de año. Referenc
 - [ ] `k8`: **124.0 %** · "Cumple · meta ≥ 123.2 %". Con Año = 2026: **139.7 %**.
 - [ ] `k5`: **32.9 %** · "Cumple · meta ≤ 35.0 %". Con Año = 2026: "—" y "No aplica (año en curso)".
 - [ ] Insignias `estado_k8` y `estado_k5`: píldora con fondo claro del mismo color que el texto.
-- [ ] `composicion`: muestra los 6 años; etiquetas solo en Canon (**18.6 · 39.4 · 35.8 · 32.6 · 32.4 · 31.4 %**) y Recursos ordinarios (**50.2 · 40.4 · 45.6 · 41.3 · 42.5 · 39.6 %**). Los colores coinciden con la leyenda escrita encima.
+- [ ] `composicion`: muestra los 6 años; tonos vecinos fáciles de distinguir; etiquetas solo en Canon (**18.6 · 39.4 · 35.8 · 32.6 · 32.4 · 31.4 %**) y Recursos ordinarios (**50.2 · 40.4 · 45.6 · 41.3 · 42.5 · 39.6 %**). Los colores coinciden con la leyenda escrita encima.
 - [ ] `k8_anual`: **121.4 · 120.8 · 119.7 · 123.4 · 120.6 · 139.7 %**; 2026 en tono claro. **Escala:** la línea de meta (123.2 %) debe pasar casi por el borde de la columna 2024 y por encima de 2021, 2022, 2023 y 2025; si no, las dos escalas no coinciden.
-- [ ] `k8_anual` y `k5_anual`: rótulo "Meta K8" / "Meta K5" al final de la línea (si Power BI no lo dibuja en combinados, usar leyenda).
+- [ ] `k8_anual` y `k5_anual`: rótulo "Meta K8" / "Meta K5" al final de la línea, sin fondo ni línea guía.
 - [ ] `recaudado_devengado`: líneas rectas con relleno tenue y los nombres al final. Picos: recaudado **S/ 5,261 M** (Ene) y **S/ 2,748 M** (Jul); devengado **S/ 2,534 M** (Dic). Con "Rastrear agrupando datos hacia arriba" pasa a trimestre y año.
-- [ ] `k5_anual`: **34.4 · 35.1 · 36.9 · 29.6 · 29.9 %** y 2026 vacía; meta 35 %; eje de 0 a 100 % (oculto).
+- [ ] `k5_anual`: **34.4 · 35.1 · 36.9 · 29.6 · 29.9 %** y 2026 vacía; la meta (35 %) pasa por debajo del borde de 2022 y 2023 y por encima de 2021, 2024 y 2025.
 - [ ] Al hacer clic en el fondo de una tarjeta, el valor no desaparece (orden de capas fijo).
 
 ## Página 4 · Gasto social e inversión
