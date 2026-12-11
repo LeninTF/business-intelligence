@@ -4,6 +4,7 @@
 # Datos del MEF (pesados; se descargan aparte) y su extracción de Ica (se regenera con scripts/fase1/run.ps1)
 datos/
 datos_ica/
+datos_ica.zip
 
 # Cachés y entornos de los scripts
 fase0/_cache/
