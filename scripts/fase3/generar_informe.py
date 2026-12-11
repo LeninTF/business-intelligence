@@ -355,21 +355,20 @@ def tarjeta(v, obj, vco, modelo, errores):
     elif estilo in ("valor", "insignia"):
         # piezas sobre un fondo propio (caja): sin marco ni etiqueta. La insignia toma el texto y el color de las
         # medidas del semáforo; su relleno es el mismo color casi transparente, así cambia con los filtros. El relleno
-        # es el del contenedor: el de la tarjeta (fillCustom) sale dos veces.
+        # es el de la tarjeta (fillCustom): el fondo del contenedor no se pinta con un color que viene de una medida.
         p = {"valor": dict(fontSize=num(21), bold=lit(True), fontColor=color("#0F2942"), horizontalAlignment=lit("left")),
              "insignia": dict(fontSize=num(8), bold=lit(True), horizontalAlignment=lit("center"))}[estilo]
         obj["fillCustom"] = [props("default", show=lit(False))]
         if estilo == "insignia":
             tono = color_medida(Campo(v["color_estado"], modelo, errores))
             p["fontColor"] = tono
+            obj["fillCustom"] = [props("default", show=lit(True), fillColor=tono, transparency=num(92))]
+            obj["shapeCustomRectangle"] = [props("default", tileShape=lit("pill"))]
         obj["cardCalloutArea"] = [props(show=lit(False))]     # los otros dos fondos blancos de la tarjeta nueva (A1-bis)
         obj["value"] = [props("default", showBlankAs=lit("—"), **p)]
         obj["label"] = [props("default", show=lit(False))]
         vco["background"] = [props(show=lit(False))]
         vco["border"] = [props(show=lit(False))]
-        if estilo == "insignia":
-            vco["background"] = [props(show=lit(True), color=tono, transparency=num(92))]
-            vco["border"] = [props(show=lit(True), color=tono, radius=num(12), width=num(0))]
         pad = num(0)
     else:
         grande = v.get("tamano_valor") or (20 if v.get("kpi") else 28)
@@ -420,10 +419,11 @@ def grafico(v, tipo, obj, vco, campos, todos, modelo, errores):
             ejes.update(end=num(fin), secEnd=num(fin))
         else:                                             # sin fin fijo, cada eje elegía su máximo y la meta salía desplazada
             ejes = {"start": num(ini), "secShow": lit(False), "sharedAxis": lit(True)}
-        obj["categoryAxis"] = [props(innerPadding=lit(35))]   # columnas anchas: si la etiqueta no cabe dentro, Power BI la oculta
+        obj["categoryAxis"] = [props(innerPadding=lit(20))]   # columnas anchas: si la etiqueta no cabe dentro, Power BI la oculta
         obj["valueAxis"] = [props(**ejes)]
         # Etiquetas solo en las columnas (valor real), dentro de la columna para no chocar con la línea de meta (A5)
-        obj["labels"] = [props(show=lit(True), labelPosition=lit("InsideEnd"), color=color("#FFFFFF"), fontSize=num(9))]
+        obj["labels"] = [props(show=lit(True), labelPosition=lit("InsideEnd"), color=color("#FFFFFF"), fontSize=num(8),
+                               enableBackground=lit(False))]     # el tema Fluent2 les pone un recuadro gris
         for c in campos.get("Y2", []):
             obj["labels"].append({"properties": {"showSeries": lit(False)}, "selector": {"metadata": c.query_ref}})
             obj["lineStyles"].append({"properties": {"lineStyle": lit("dashed"), "showMarker": lit(False)},
@@ -445,10 +445,11 @@ def grafico(v, tipo, obj, vco, campos, todos, modelo, errores):
         con = [e["igual"] for e in v["etiquetas"]]
         if tipo == "hundredPercentStackedColumnChart": # y las series que no se nombran quedan sin etiqueta
             obj["categoryAxis"] = [props(innerPadding=lit(35))]
-            obj["labels"] = [props(show=lit(True), labelPosition=lit("InsideCenter"), fontSize=num(8), labelPrecision=lit(1))]
+            obj["labels"] = [props(show=lit(True), labelPosition=lit("InsideCenter"), fontSize=num(8), labelPrecision=lit(1),
+                                   showAll=lit(True), enableBackground=lit(False))]
             obj["labels"] += [{"properties": {"showSeries": lit(False)}, "selector": selector(c, todos, v, errores)}
                               for c in v["colores"] if c["igual"] not in con]
-        obj["labels"] += [{"properties": {"color": color(e["color"])}, "selector": selector(e, todos, v, errores)}
+        obj["labels"] += [{"properties": {"showSeries": lit(True), "color": color(e["color"])}, "selector": selector(e, todos, v, errores)}
                           for e in v["etiquetas"]]
     if v.get("rotulos_fin"):                           # nombre de la serie al final de la línea, en vez de leyenda
         obj["seriesLabels"] = [props(show=lit(True), seriesPosition=lit("Right"), textSize=num(8), bold=lit(True),

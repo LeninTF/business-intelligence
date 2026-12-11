@@ -128,9 +128,10 @@ Correcciones tras la primera revisión en Power BI (por verificar con `fase3/lis
 | K8: la meta (123.2 %) salía a la altura de 139.7 % | Apagar el eje secundario no lo une al principal: sin fin fijo, cada eje elige su máximo | `valueAxis.sharedAxis` en los combinados sin fin fijo (K8 y K5). El eje de K5 ya no va de 0 a 100 % |
 | "Meta K8" y "Meta K5" con fondo oscuro | Fondo y línea guía por defecto de `seriesLabels` | `enableBackground` y `leaderLines` desactivados |
 | Colores parecidos en la composición | Tonos vecinos muy cercanos, sobre todo los dos grises | Paleta nueva: FONCOMUN `#2468B8`, FONCOR `#6DB5F0`, impuestos `#0B5F54`, directamente recaudados `#0F9482`, ordinarios `#D5DAE0`, otros `#CFA978`. El par vecino más parecido pasa de ΔE 17.0 a 21.8 |
-| Columnas sin porcentaje | La etiqueta no cabía dentro de la columna (combinados); en la composición, la base ocultaba todas | Columnas más anchas (`innerPadding` 35) y ocultar solo las series sin etiqueta |
+| Columnas sin porcentaje | La etiqueta no cabía dentro de la columna (combinados); en la composición, la base ocultaba todas | Columnas más anchas (`innerPadding` 20 en combinados, 35 en la composición), letra de 8 pt, sin recuadro de fondo (`enableBackground`) y ocultar solo las series sin etiqueta. Por verificar en Power BI |
 | Columnas de K8 en azul marino | Con un color por categoría, el color de la medida no se aplica | `dataPoint.defaultColor` |
-| Franja de filtros con borde azul; insignias con doble relleno | `shape.outline` con selector; `fillCustom` de la tarjeta nueva | Borde apagado sin selector; el relleno de la insignia es el del contenedor |
+| Franja de filtros con borde azul; insignias con doble relleno | `shape.outline` con selector; `fillCustom` de la tarjeta nueva más el relleno interno de la tarjeta | Borde apagado sin selector; insignia con `fillCustom` en forma de píldora y márgenes en 0 (el fondo del contenedor no se pinta con un color de medida). Por verificar en Power BI |
+| Barras sin esquinas redondeadas | Los gráficos de barras y columnas nativos no tienen esa propiedad (catálogo de `powerbi-report-author`); solo la tienen el contenedor, las tarjetas y los segmentadores | Se quedan rectas. Redondearlas exige un visual de terceros (AppSource, Deneb) |
 
 **Efecto conocido del Año sin selección en la página 1:** `Devengado YTD` toma el último año del contexto, que sin filtro
 es 2027 (el calendario llega ahí por el pronóstico). La línea "Año seleccionado" de `ytd_sply` sale vacía y "Año anterior"

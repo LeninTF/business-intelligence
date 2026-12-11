@@ -125,7 +125,7 @@
             "innerPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "35L"
+                  "Value": "20L"
                 }
               }
             }
@@ -204,7 +204,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8D"
+                }
+              }
+            },
+            "enableBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -226,6 +233,13 @@
         },
         {
           "properties": {
+            "showSeries": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
             "color": {
               "solid": {
                 "color": {
