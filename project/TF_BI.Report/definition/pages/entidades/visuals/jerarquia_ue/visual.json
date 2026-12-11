@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "jerarquia_ue",
   "position": {
     "x": 16,
@@ -28,8 +28,8 @@
               },
               "queryRef": "Dim_Entidad_UE.NivelGobierno_Nombre",
               "nativeQueryRef": "NivelGobierno_Nombre",
-              "active": true,
-              "displayName": "Nivel de gobierno"
+              "displayName": "Nivel de gobierno",
+              "active": true
             },
             {
               "field": {
@@ -44,8 +44,8 @@
               },
               "queryRef": "Dim_Ubigeo.Provincia",
               "nativeQueryRef": "Provincia",
-              "active": true,
-              "displayName": "Provincia"
+              "displayName": "Provincia",
+              "active": true
             },
             {
               "field": {
@@ -60,8 +60,8 @@
               },
               "queryRef": "Dim_Entidad_UE.UE_Nombre",
               "nativeQueryRef": "UE_Nombre",
-              "active": false,
-              "displayName": "Unidad ejecutora"
+              "displayName": "Unidad ejecutora",
+              "active": false
             }
           ]
         },
@@ -130,7 +130,8 @@
             },
             "direction": "Descending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
     "expansionStates": [
@@ -321,7 +322,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F2937'"
+                      "Value": "'#0F2942'"
                     }
                   }
                 }
@@ -332,7 +333,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F2937'"
+                      "Value": "'#0F2942'"
                     }
                   }
                 }

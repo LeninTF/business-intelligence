@@ -1,50 +1,47 @@
 {
   "$schema": "https://raw.githubusercontent.com/microsoft/powerbi-desktop-samples/main/Report%20Theme%20JSON%20Schema/reportThemeSchema-2.153.json",
-  "name": "TF_BI_Ica-113b5e17.json",
+  "name": "IcaExecutiveTheme-01330edf.json",
   "dataColors": [
-    "#1F3A5F",
-    "#C27C0E",
-    "#2F6690",
-    "#5B8E7D",
-    "#8C5E99",
-    "#7A8B99",
-    "#B5651D",
-    "#4F6D7A",
-    "#A23B72",
-    "#3E7CB1"
+    "#0F2942",
+    "#0E7C86",
+    "#2F6DA8",
+    "#5DB5B1",
+    "#9CC3E6",
+    "#64748B",
+    "#CBD5E1"
   ],
-  "foreground": "#1F2937",
-  "foregroundNeutralSecondary": "#5F6B7A",
+  "foreground": "#0F2942",
+  "foregroundNeutralSecondary": "#64748B",
   "background": "#FFFFFF",
-  "backgroundLight": "#F3F5F8",
-  "tableAccent": "#1F3A5F",
-  "good": "#1B7F3B",
-  "neutral": "#8A5A00",
-  "bad": "#B42318",
-  "maximum": "#1F3A5F",
-  "center": "#8A5A00",
+  "backgroundLight": "#F8FAFC",
+  "tableAccent": "#0F2942",
+  "good": "#059669",
+  "neutral": "#64748B",
+  "bad": "#DC2626",
+  "maximum": "#0F2942",
+  "center": "#9CC3E6",
   "minimum": "#E3EAF2",
-  "null": "#5F6B7A",
+  "null": "#64748B",
   "textClasses": {
     "callout": {
       "fontSize": 20,
       "fontFace": "Segoe UI Semibold",
-      "color": "#1F2937"
+      "color": "#0F2942"
     },
     "title": {
-      "fontSize": 11,
+      "fontSize": 10,
       "fontFace": "Segoe UI Semibold",
-      "color": "#1F2937"
+      "color": "#0F2942"
     },
     "header": {
       "fontSize": 11,
       "fontFace": "Segoe UI Semibold",
-      "color": "#1F2937"
+      "color": "#0F2942"
     },
     "label": {
       "fontSize": 9,
       "fontFace": "Segoe UI",
-      "color": "#1F2937"
+      "color": "#0F2942"
     }
   },
   "visualStyles": {
@@ -54,7 +51,7 @@
           {
             "color": {
               "solid": {
-                "color": "#F3F5F8"
+                "color": "#F8FAFC"
               }
             },
             "transparency": 0
@@ -77,7 +74,13 @@
         ],
         "border": [
           {
-            "show": false
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E2E8F0"
+              }
+            },
+            "radius": 8
           }
         ],
         "dropShadow": [
@@ -96,10 +99,10 @@
         "title": [
           {
             "show": true,
-            "fontSize": 11,
+            "fontSize": 10,
             "fontColor": {
               "solid": {
-                "color": "#1F2937"
+                "color": "#0F2942"
               }
             },
             "titleWrap": true
@@ -107,27 +110,29 @@
         ],
         "categoryAxis": [
           {
+            "fontSize": 8,
             "gridlineShow": false,
             "showAxisTitle": false,
             "labelColor": {
               "solid": {
-                "color": "#5F6B7A"
+                "color": "#64748B"
               }
             }
           }
         ],
         "valueAxis": [
           {
-            "gridlineStyle": "dotted",
+            "fontSize": 8,
+            "gridlineStyle": "solid",
             "gridlineColor": {
               "solid": {
-                "color": "#E3E7ED"
+                "color": "#E2E8F0"
               }
             },
             "showAxisTitle": false,
             "labelColor": {
               "solid": {
-                "color": "#5F6B7A"
+                "color": "#64748B"
               }
             }
           }
@@ -135,10 +140,10 @@
         "legend": [
           {
             "position": "Top",
-            "fontSize": 9,
+            "fontSize": 8,
             "labelColor": {
               "solid": {
-                "color": "#5F6B7A"
+                "color": "#64748B"
               }
             }
           }
@@ -172,7 +177,7 @@
             },
             "fontColor": {
               "solid": {
-                "color": "#1F2937"
+                "color": "#0F2942"
               }
             },
             "bold": true
@@ -192,12 +197,12 @@
             },
             "fontColorPrimary": {
               "solid": {
-                "color": "#1F2937"
+                "color": "#0F2942"
               }
             },
             "fontColorSecondary": {
               "solid": {
-                "color": "#1F2937"
+                "color": "#0F2942"
               }
             }
           }
@@ -217,7 +222,7 @@
             },
             "fontColor": {
               "solid": {
-                "color": "#1F2937"
+                "color": "#0F2942"
               }
             },
             "bold": true
@@ -237,12 +242,12 @@
             },
             "fontColorPrimary": {
               "solid": {
-                "color": "#1F2937"
+                "color": "#0F2942"
               }
             },
             "fontColorSecondary": {
               "solid": {
-                "color": "#1F2937"
+                "color": "#0F2942"
               }
             }
           }
@@ -286,6 +291,20 @@
             "right": 0
           }
         ],
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "shape": {
+      "*": {
         "background": [
           {
             "show": false

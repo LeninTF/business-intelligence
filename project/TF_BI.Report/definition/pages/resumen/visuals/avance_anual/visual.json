@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "avance_anual",
   "position": {
     "x": 640,
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "Dim_Calendario.Año Rótulo",
-              "nativeQueryRef": "Año Rótulo",
-              "active": true
+              "nativeQueryRef": "Año Rótulo"
             }
           ]
         },
@@ -204,6 +203,26 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Meta K1"
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D97706'"
+                    }
+                  }
                 }
               }
             }

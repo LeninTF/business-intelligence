@@ -3,7 +3,8 @@
 Cómo usarla: abre `project/TF_BI.pbip` en Power BI Desktop (después de regenerar el modelo y el informe), recorre las
 páginas en orden y marca cada casilla cuando el visual muestre lo esperado.
 
-- **Estado inicial:** Año = 2026; Nivel de gobierno, Provincia y Grupo de recurso sin selección.
+- **Estado inicial:** los cuatro segmentadores sin selección (2021–2026, rediseño). Los valores de las páginas 1, 2, 4 y 5 son
+  con **Año = 2026**: elegir 2026 antes de compararlos. Los de la página 3 son sin filtro de año.
 - **Origen de los valores:** `fase2/totales_esperados_modelo.csv`, validado en Power BI en la Iteración 3. Lo que no
   está en el CSV dice "por verificar en Power BI". "Derivado" indica que el valor se calculó a partir del CSV.
 - **Formato (A10):** punto decimal y coma de miles en todo el tablero, en las frases y en los visuales ("62.4 %",
@@ -16,8 +17,8 @@ páginas en orden y marca cada casilla cuando el visual muestre lo esperado.
 - [x] Ningún visual se sale del lienzo de 1280 × 720 y ninguno se superpone con otro; solo la franja de fondo de la cabecera queda debajo de otros visuales.
 
 ## Común a las páginas 1 a 5
-- [ ] **Cabecera:** fondo azul, título en blanco, "Año 2026 (ene–set)" (`Título Periodo`) y corte "2026-09" (`_Fecha Corte`). Por verificar en Power BI.
-- [ ] **Segmentador Año:** muestra 2026 seleccionado y solo ofrece 2021–2026; los otros tres segmentadores dicen "Todos" (o "All" si Power BI está en inglés, ver A14).
+- [ ] **Cabecera:** fondo azul, título en blanco, el periodo (`Título Periodo`: "2021–2026" sin selección, "Año 2026 (ene–set)" con 2026) y corte "2026-09" (`_Fecha Corte`). Por verificar en Power BI.
+- [ ] **Segmentador Año:** sin selección al abrir y solo ofrece 2021–2026; los cuatro segmentadores dicen "Todos" (o "All" si Power BI está en inglés, ver A14).
 - [ ] **Sincronización:** al cambiar el Año a 2025 en la página 1, las páginas 2 a 5 también muestran 2025 (Ver → Sincronizar segmentaciones).
 
 ## Página 1 · Resumen ejecutivo
@@ -43,12 +44,19 @@ páginas en orden y marca cada casilla cuando el visual muestre lo esperado.
 - [ ] `jerarquia_ue` (antes `arbol`): total de devengado **S/ 3,224 M**; abre desplegada en Nivel de gobierno → Provincia → Unidad ejecutora.
 
 ## Página 3 · Fuentes y transferencias
-- [ ] `hallazgo3`: "Transferencias (FONCOMUN, FONCOR y canon): 39.8 % del devengado." (derivado: 4.75 % + 3.68 % + 31.4 %). La parte de K8, por verificar; la frase de K5 no aparece con 2026.
-- [ ] `composicion`: muestra los 6 años. En 2026: Canon **31.4 %**, FONCOMUN **4.8 %**, FONCOR **3.7 %**. En 2021 y 2022 FONCOR es **0 %**; su pico es 2024, con **8.9 %**.
-- [ ] `k8_anual`: columnas 2021–2026 (sin 2027) y una línea plana discontinua con la meta (línea base 2021–2025 + 2 pp). Valores por verificar en Power BI.
-- [ ] `transferencias`: **39.8 %** (derivado).
-- [ ] `recaudado_devengado`: totales de 2026: recaudado **S/ 2,691 M**, devengado **S/ 3,224 M** (cobertura 83.5 %). El eje está en meses; con "Rastrear agrupando datos hacia arriba" pasa a trimestre y año.
-- [ ] `k5_anual`: columnas 2021–2025 y 2026 vacía; meta 35 % (en 2026 la línea sigue, porque hay devengado); eje de 0 a 100 %. Valores por verificar en Power BI.
+Valores recalculados con DuckDB desde `datos_ica/`, sin filtro de año. Referencia visual: Frame 01 del prototipo de Figma.
+- [ ] Barra de 44 px: título en blanco y dos píldoras ("Periodo: 2021–2026", "Corte (último mes cerrado): 2026-09") con el valor legible.
+- [ ] Filtros en una línea, rótulo a la izquierda y lista completa (sin recorte).
+- [ ] `transferencias`: **41.9 %** · "Sin meta definida". Con Año = 2026: **39.8 %**.
+- [ ] `k8`: **124.0 %** · "Cumple · meta ≥ 123.2 %". Con Año = 2026: **139.7 %**.
+- [ ] `k5`: **32.9 %** · "Cumple · meta ≤ 35.0 %". Con Año = 2026: "—" y "No aplica (año en curso)".
+- [ ] Insignias `estado_k8` y `estado_k5`: píldora con fondo claro del mismo color que el texto.
+- [ ] `composicion`: muestra los 6 años; etiquetas solo en Canon (**18.6 · 39.4 · 35.8 · 32.6 · 32.4 · 31.4 %**) y Recursos ordinarios (**50.2 · 40.4 · 45.6 · 41.3 · 42.5 · 39.6 %**). Los colores coinciden con la leyenda escrita encima.
+- [ ] `k8_anual`: **121.4 · 120.8 · 119.7 · 123.4 · 120.6 · 139.7 %**; 2026 en tono claro. **Escala:** la línea de meta (123.2 %) debe pasar casi por el borde de la columna 2024 y por encima de 2021, 2022, 2023 y 2025; si no, las dos escalas no coinciden.
+- [ ] `k8_anual` y `k5_anual`: rótulo "Meta K8" / "Meta K5" al final de la línea (si Power BI no lo dibuja en combinados, usar leyenda).
+- [ ] `recaudado_devengado`: líneas rectas con relleno tenue y los nombres al final. Picos: recaudado **S/ 5,261 M** (Ene) y **S/ 2,748 M** (Jul); devengado **S/ 2,534 M** (Dic). Con "Rastrear agrupando datos hacia arriba" pasa a trimestre y año.
+- [ ] `k5_anual`: **34.4 · 35.1 · 36.9 · 29.6 · 29.9 %** y 2026 vacía; meta 35 %; eje de 0 a 100 % (oculto).
+- [ ] Al hacer clic en el fondo de una tarjeta, el valor no desaparece (orden de capas fijo).
 
 ## Página 4 · Gasto social e inversión
 - [ ] `hallazgo4`: "El gasto social es el 43.4 % del devengado (meta 45.0 %: Alerta). Los proyectos de inversión ejecutan el 52.4 % de su PIM (meta 80.0 %: No cumple)."

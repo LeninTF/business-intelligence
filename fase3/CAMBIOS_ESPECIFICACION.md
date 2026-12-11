@@ -102,3 +102,29 @@ El equipo revisó en Power BI las correcciones A1–A14: todo bien salvo A1 y A4
 - **Visual de Python:** solo con respaldo nativo (§5.3).
 - Revisar las metas con la línea base 2021–2025 (sigue pendiente desde la Iteración 3). K4 está en alerta desde 2023.
 - Antes de la sustentación, volver a descargar F2 por si hay un mes más de corte (D2) y regenerar todo.
+
+## 6. Rediseño visual, etapa 1: tema y página 3 (11/12/2026)
+
+Prototipo aprobado por el equipo en Figma. Solo cambian `informe/` y `scripts/fase3/generar_informe.py`; el modelo y las
+medidas no se tocan. `validate`: 0 errores, 1 aviso (el de §1).
+
+| Cambio | Detalle |
+|---|---|
+| Tema | `IcaExecutiveTheme` reemplaza a `TF_BI_Ica`: lienzo `#F8FAFC`, tarjetas blancas con borde `#E2E8F0` de 1 px y radio 8, primario `#0F2942`, sin sombras. Afecta a las 7 páginas. |
+| Metas | Toda medida `Meta K…` de un gráfico de líneas o combinado sale en `#D97706`, color que no usa ninguna otra serie. |
+| Año al abrir | Sin selección (antes 2026). |
+| Página 3 | Barra, filtros en una línea, 3 tarjetas KPI y 4 gráficos. Se quitó la franja `hallazgo3`: sus tres datos están ahora en las tarjetas. La medida `Hallazgo Pág 3` sigue en el modelo. |
+| Líneas | Se mantienen rectas (A7). |
+
+Diferencias con el prototipo:
+- Filtros: cada segmentador mide 48 px (el mínimo del validador); la lista visible queda en el mismo sitio, de 32 px.
+- Píldora del corte: dice "Corte (último mes cerrado): 2026-09", con el valor al final.
+- K5 conserva el eje de 0 a 100 % (A5) y sus columnas salen más bajas que en Figma: así la meta y las columnas usan con
+  seguridad la misma escala.
+- `recaudado_devengado` no lleva etiquetas en Ene, Jul y Dic; el valor está en el eje y en la descripción emergente.
+
+Por verificar en Power BI (no se pudieron tomar capturas): todo lo de la página 3 en `fase3/lista_revision.md`.
+
+**Efecto conocido del Año sin selección en la página 1:** `Devengado YTD` toma el último año del contexto, que sin filtro
+es 2027 (el calendario llega ahí por el pronóstico). La línea "Año seleccionado" de `ytd_sply` sale vacía y "Año anterior"
+sale plana; K6 no tiene dato. Se ven bien al elegir un año. Pendiente de decidir en la etapa 2.

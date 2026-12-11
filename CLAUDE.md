@@ -63,6 +63,9 @@ locales con unidades ejecutoras en el departamento de Ica), **2021–2026**, con
 - **D8** Fecha de descarga de los datos del MEF: 07/12/2026.
 - **D9** Informe de 7 páginas: 1 Resumen, 2 Entidades, 3 Fuentes, 4 Social e inversión, 5 Detalle de UE
   (drill-through, oculta), 6 Calidad y notas, 7 Predicción 2026–2027 (Iteración 5: 1280 × 1640, sin segmentador de Año).
+- **D11** Rediseño (rama `ui-improvement`): tema `IcaExecutiveTheme`; el acento `#D97706` es solo para las metas; líneas
+  rectas; el segmentador de Año abre **sin selección** (2021–2026). La página 3 ya usa la distribución nueva (bloques
+  `barra` y `filtros` del YAML); las demás páginas conservan la anterior hasta que el equipo apruebe la 3.
 - **D10** Predicción:
   - ETS nativo: V1 (prueba) con longitud 3, omitir 3, estacionalidad 12 e IC 95 %; V2 con 15 meses (2026-10 a
     2027-12), omitir 0, estacionalidad 12 e IC 95 %.

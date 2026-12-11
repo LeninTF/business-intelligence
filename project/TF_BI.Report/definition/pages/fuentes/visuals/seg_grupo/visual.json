@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "seg_grupo",
   "position": {
-    "x": 958,
-    "y": 64,
-    "z": 8000,
-    "height": 80,
-    "width": 306,
-    "tabOrder": 7000
+    "x": 1065,
+    "y": 46,
+    "z": 16000,
+    "height": 48,
+    "width": 199,
+    "tabOrder": 15000
   },
   "visual": {
     "visualType": "slicer",
@@ -27,12 +27,16 @@
                 }
               },
               "queryRef": "Dim_FuenteRubro.GrupoRecurso",
-              "nativeQueryRef": "GrupoRecurso",
-              "active": true
+              "nativeQueryRef": "GrupoRecurso"
             }
           ]
         }
       }
+    },
+    "syncGroup": {
+      "groupName": "sync_grupo",
+      "fieldChanges": true,
+      "filterChanges": true
     },
     "objects": {
       "data": [
@@ -54,7 +58,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -62,6 +66,65 @@
               "expr": {
                 "Literal": {
                   "Value": "'Grupo de recurso'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "items": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F2942'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropdown": [
+        {
+          "properties": {
+            "borderColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2E8F0'"
+                    }
+                  }
+                }
+              }
+            },
+            "borderRadius": {
+              "expr": {
+                "Literal": {
+                  "Value": "4L"
+                }
+              }
+            },
+            "iconColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#64748B'"
+                    }
+                  }
                 }
               }
             }
@@ -103,25 +166,46 @@
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "0D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
           }
         }
       ]
-    },
-    "syncGroup": {
-      "groupName": "sync_grupo",
-      "fieldChanges": true,
-      "filterChanges": true
     }
   }
 }

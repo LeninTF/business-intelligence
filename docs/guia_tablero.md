@@ -21,10 +21,14 @@ usa, cómo se lee y cómo recrearlo a mano en Power BI Desktop.
   - franja de segmentadores (páginas 1 a 5);
   - frase de hallazgo;
   - cuerpo.
-- **Segmentadores sincronizados:** Año, Nivel de gobierno, Provincia y Grupo de recurso. Al abrir, Año = 2026.
+- **Segmentadores sincronizados:** Año, Nivel de gobierno, Provincia y Grupo de recurso. Al abrir no hay selección
+  (2021–2026). Los gráficos mensuales de la página 1 se leen con un solo año: elegir 2026 antes de explicarlos.
   - El segmentador de Año tiene un filtro de visual `Año` ≤ 2026: `Dim_Calendario` llega a 2027 para el pronóstico de
     la Iteración 5, pero ese año no se ofrece.
   - La página 6 no los lleva: las tablas de calidad no tienen relaciones.
+- **Página 3 rediseñada:** ya usa la distribución nueva (barra de 44 px, filtros en una línea, tarjetas y gráficos con
+  12 px de separación). Las demás páginas tienen los colores nuevos y la distribución anterior.
+- **Color:** azul marino `#0F2942` = devengado, petróleo `#0E7C86` = recaudado, ámbar `#D97706` = solo metas.
 - **Formato de números:** punto decimal y coma de miles en todo el tablero ("62.4 %", "S/ 1,647.0 millones"). Los
   visuales siguen la cultura en-US del modelo y las frases usan `FORMAT(…, "en-US")`, así coinciden.
 - **Subtítulos:** el subtítulo automático en inglés ("X and Y by Z") está apagado en todos los visuales. Las tablas que
@@ -67,7 +71,7 @@ Para el Gerente de Planeamiento: en 10 segundos, ¿vamos bien este año?
   1. Insertar una **Tarjeta** (la nueva, "Card").
   2. Arrastrar `_Medidas[Hallazgo Pág 1]` a *Valor*.
   3. Formato → Valor: tamaño 10, ajuste de texto activado; Etiqueta: desactivada. Alto del visual: 44 px (dos renglones).
-  4. Barra de acento a la izquierda, azul `#1F3A5F`.
+  4. Barra de acento a la izquierda, azul `#0F2942`.
 
 ### Tarjetas K1 a K8 · K1–K8 (P6 en K1 y K6)
 - **Campos:** valor = medida del KPI, por ejemplo `[% Avance Ejecución]`. Título = `[Rótulo Estado Kx]`, coloreado con
@@ -201,11 +205,18 @@ Para el Gerente de Planeamiento: en 10 segundos, ¿vamos bien este año?
 
 ¿Qué tan dependiente es el gasto de las transferencias frente a la recaudación propia?
 
-### Frase de hallazgo (`Hallazgo Pág 3`) · P5, K8, K5
-- **Campos:** `[Hallazgo Pág 3]`.
-- **Cómo se lee:** qué parte del gasto se paga con transferencias, cuánto cubre la recaudación propia y, si hay años
-  cerrados en el filtro, la concentración en el cuarto trimestre.
-- **Cómo recrearlo:** igual que la frase de la página 1.
+### Tarjetas: transferencias, K8 y K5 · P5, K8, K5
+- **Campos:** valor `[% Transferencias]`, `[Cobertura Recaudación Propia]` y `[% Devengado T4]`; insignia
+  `[Rótulo Estado K8]` y `[Rótulo Estado K5]` con `[Color Estado K8]` y `[Color Estado K5]`.
+- **Cómo se lee:** sin filtro de año, el 41.9 % del gasto se paga con FONCOMUN, FONCOR y canon (39.8 % en 2026); la
+  recaudación propia cubre el 124.0 % de lo gastado con esos rubros (meta ≥ 123.2 %); y el 32.9 % del gasto de los años
+  cerrados se hizo de octubre a diciembre (meta ≤ 35 %). Con 2026, K5 dice "No aplica (año en curso)". Transferencias no
+  tiene meta.
+- **Cómo recrearlo:**
+  1. Insertar un **Cuadro de texto** de 408 × 96 con el título y el contexto: fondo blanco, borde `#E2E8F0`, radio 8.
+  2. Encima, una **Tarjeta (nueva)** con la medida: 21 pt, negrita, sin etiqueta, sin fondo ni borde.
+  3. A la derecha, otra **Tarjeta (nueva)** con `Rótulo Estado K8`: 8 pt, color de fuente → **fx** → `Color Estado K8`,
+     forma de píldora y relleno con la misma medida al 92 % de transparencia.
 
 ### Composición del devengado por grupo de recurso y año · P5
 - **Campos:** eje X `Año Rótulo`; leyenda `Dim_FuenteRubro[GrupoRecurso]`; Y `[Devengado Total]`.
@@ -213,7 +224,8 @@ Para el Gerente de Planeamiento: en 10 segundos, ¿vamos bien este año?
   pasó de 18.6 % (2021) a 31.4 % (2026).
 - **Cómo recrearlo:**
   1. Insertar un **Gráfico de columnas 100 % apiladas** con esos campos.
-  2. Leyenda arriba.
+  2. Leyenda desactivada. La leyenda es un cuadro de texto que agrupa los colores en transferencias (azules),
+     recaudación propia (petróleo) y otros recursos (grises). Etiquetas solo en Canon y Recursos ordinarios.
   3. Editar interacciones: el segmentador de Año → "Ninguno".
 
 ### K8 · Cobertura de la recaudación propia por año · K8, P5
@@ -221,17 +233,14 @@ Para el Gerente de Planeamiento: en 10 segundos, ¿vamos bien este año?
 - **Cómo se lee:** la cobertura es lo recaudado en impuestos municipales y recursos directamente recaudados, dividido
   entre lo gastado con esos mismos rubros. La meta es la línea base 2021–2025 más 2 puntos.
 - **Cómo recrearlo:** como el gráfico de avance por año de la página 1, con estas medidas (eje desde 0 sin fin fijo,
-  eje secundario desactivado, etiquetas solo en las columnas y sin interacción con el segmentador de Año).
-
-### Tarjeta de % de transferencias · P5
-- **Campos:** `[% Transferencias]`.
-- **Cómo se lee:** parte del devengado financiada con FONCOMUN, FONCOR y canon: 39.8 % en 2026.
-- **Cómo recrearlo:** Tarjeta con `% Transferencias` y la etiqueta "Devengado financiado con transferencias".
+  eje secundario desactivado, etiquetas solo en las columnas y sin interacción con el segmentador de Año). El eje Y está
+  oculto y 2026 va en tono claro porque es el año en curso.
 
 ### Recaudado frente a devengado por mes · P5, P2
 - **Campos:** eje = jerarquía `Dim_Calendario[Jerarquía Calendario]` (Año → Trimestre → Mes), abierta en Mes;
   Y `[Recaudación Total]` y `[Devengado Total]`.
-- **Cómo se lee:** cuando la línea del devengado está sobre la del recaudado, el gasto depende de otras fuentes
+- **Cómo se lee:** sin filtro de año, cada mes suma los años 2021–2026 (octubre a diciembre no incluyen 2026). Cuando la
+  línea del devengado está sobre la del recaudado, el gasto depende de otras fuentes
   (transferencias y saldos). Muestra también la estacionalidad del gasto (P2 descriptiva).
 - **Cómo recrearlo:**
   1. Insertar un **Gráfico de líneas** con la jerarquía `Jerarquía Calendario` en el eje X.
@@ -469,7 +478,7 @@ Estos visuales se ven aunque la PC no tenga Python.
 | P2 | Pronóstico mensual 2027 con IC 95 % | 7 · V1 (prueba) + MAPE, V2 (pronóstico 15 meses), frase |
 | P3 | Regresión: recaudación del mes y del mes anterior → devengado | 7 · coeficientes, tarjetas R²/WAPE/MAE, influenciadores clave, imagen, visual de Python, frase |
 | P4 | Proyectos (CUI) con saldo y brecha costo–devengado | 4 · dispersión, tabla de brecha · 5 · proyectos de la UE |
-| P5 | Dependencia de transferencias frente a recaudación propia | 3 · composición, % transferencias, K8 por año, recaudado vs devengado, frase · 5 · devengado por grupo |
+| P5 | Dependencia de transferencias frente a recaudación propia | 3 · composición, tarjeta de transferencias, K8 (tarjeta y por año), recaudado vs devengado · 5 · devengado por grupo |
 | P6 | Avance YTD frente a años anteriores y UE en riesgo | 1 · tarjetas K1 y K6, avance por mes, YTD vs SPLY, tabla de UE en riesgo, frase |
 | K1 | % de avance de ejecución | 1 · tarjeta, avance por mes, avance por año · 2 · tabla de UE |
 | K2 | Saldo no ejecutado / PIM | 1 · tarjeta · 2 · tabla de UE (saldo) |
@@ -478,13 +487,13 @@ Estos visuales se ven aunque la PC no tenga Python.
 | K5 | Concentración en el 4.º trimestre | 1 · tarjeta · 3 · K5 por año |
 | K6 | Variación interanual | 1 · tarjeta, YTD vs SPLY, frase |
 | K7 | % de ejecución de proyectos | 1 · tarjeta · 4 · tarjeta, dispersión, frase |
-| K8 | Cobertura de la recaudación propia | 1 · tarjeta · 3 · K8 por año, frase |
+| K8 | Cobertura de la recaudación propia | 1 · tarjeta · 3 · tarjeta, K8 por año |
 
 ---
 
 ## Guion de demo (6 minutos)
 
-1. **(0:00–0:40) Contexto.** Página 1 con Año = 2026: "Ejecución presupuestal del GORE Ica y las municipalidades,
+1. **(0:00–0:40) Contexto.** Página 1; elegir Año = 2026 (el tablero abre sin selección): "Ejecución presupuestal del GORE Ica y las municipalidades,
    datos del MEF al corte de setiembre de 2026". Señalar la cabecera: periodo y corte.
 2. **(0:40–1:40) Scorecard.**
    - Leer la frase de hallazgo y recorrer las tarjetas: K1 62.4 % en alerta frente a 65 %, K6 +26.1 % cumple, K7
@@ -498,7 +507,7 @@ Estos visuales se ven aunque la PC no tenga Python.
      y proyectos de esa UE. Volver con **Atrás**.
 4. **(2:40–3:30) Página 3 · ¿de qué depende el gasto? (P5, K8)**
    - Composición por año: el canon sube a cerca de un tercio del gasto.
-   - Las transferencias suman casi 40 %.
+   - Las transferencias: 39.8 % en 2026 (41.9 % si se quita el filtro de año).
    - K8 frente a su meta.
    - K5 por año: concentración en el cuarto trimestre (parte descriptiva de P2).
 5. **(3:30–4:20) Página 4 · gasto social e inversión (K4, K7, P4)**

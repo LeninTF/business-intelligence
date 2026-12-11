@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "corte",
   "position": {
-    "x": 912,
-    "y": 4,
-    "z": 4000,
-    "height": 48,
-    "width": 352,
-    "tabOrder": 3000
+    "x": 1180,
+    "y": 10,
+    "z": 6000,
+    "height": 24,
+    "width": 76,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "card",
@@ -52,7 +52,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "8D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -65,7 +72,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },

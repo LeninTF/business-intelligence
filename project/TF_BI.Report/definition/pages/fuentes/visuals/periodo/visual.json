@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "periodo",
   "position": {
-    "x": 552,
-    "y": 4,
-    "z": 3000,
-    "height": 48,
-    "width": 352,
-    "tabOrder": 2000
+    "x": 880,
+    "y": 10,
+    "z": 4000,
+    "height": 24,
+    "width": 124,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "card",
@@ -52,7 +52,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "8D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -65,7 +72,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },

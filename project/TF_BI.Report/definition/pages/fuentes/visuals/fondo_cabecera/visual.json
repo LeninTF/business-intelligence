@@ -5,7 +5,7 @@
     "x": 0,
     "y": 0,
     "z": 0,
-    "height": 56,
+    "height": 44,
     "width": 1280,
     "tabOrder": 0
   },
@@ -33,7 +33,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F3A5F'"
+                      "Value": "'#0F2942'"
                     }
                   }
                 }
@@ -77,6 +77,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'Franja de encabezado'"
+                }
+              }
+            },
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

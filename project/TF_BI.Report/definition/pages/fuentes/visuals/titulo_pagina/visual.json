@@ -3,10 +3,10 @@
   "name": "titulo_pagina",
   "position": {
     "x": 16,
-    "y": 4,
+    "y": 6,
     "z": 2000,
-    "height": 48,
-    "width": 528,
+    "height": 32,
+    "width": 640,
     "tabOrder": 1000
   },
   "visual": {
@@ -21,9 +21,10 @@
                   {
                     "value": "Fuentes de financiamiento y transferencias",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "18pt",
-                      "color": "#FFFFFF"
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "13.5pt",
+                      "color": "#FFFFFF",
+                      "fontWeight": "bold"
                     }
                   }
                 ],
@@ -42,6 +43,40 @@
               "expr": {
                 "Literal": {
                   "Value": "'Título de la página: Fuentes de financiamiento y transferencias'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

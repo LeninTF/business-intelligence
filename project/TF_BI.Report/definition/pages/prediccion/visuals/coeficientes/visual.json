@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "coeficientes",
   "position": {
     "x": 16,
@@ -28,7 +28,6 @@
               },
               "queryRef": "Tab_Coeficientes.Variable",
               "nativeQueryRef": "Variable",
-              "active": true,
               "displayName": "Variable"
             }
           ]
@@ -49,6 +48,30 @@
               "queryRef": "Tab_Coeficientes.Efecto",
               "nativeQueryRef": "Efecto",
               "displayName": "Efecto"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Tab_Coeficientes"
+                        }
+                      },
+                      "Property": "Coeficiente"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Tab_Coeficientes.Coeficiente)",
+              "nativeQueryRef": "Suma de Coeficiente",
+              "displayName": "Coeficiente"
             }
           ]
         },
@@ -95,30 +118,6 @@
               "displayName": "Peso (valor absoluto)"
             }
           ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Tab_Coeficientes"
-                        }
-                      },
-                      "Property": "Coeficiente"
-                    }
-                  },
-                  "Function": 0
-                }
-              },
-              "queryRef": "Sum(Tab_Coeficientes.Coeficiente)",
-              "nativeQueryRef": "Suma de Coeficiente",
-              "displayName": "Coeficiente"
-            }
-          ]
         }
       },
       "sortDefinition": {
@@ -141,7 +140,8 @@
             },
             "direction": "Descending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {

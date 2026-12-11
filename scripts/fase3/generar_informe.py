@@ -36,6 +36,7 @@ ESQ_PAGINA = f"{ESQ}/page/2.1.0/schema.json"
 ESQ_PAGINAS = f"{ESQ}/pagesMetadata/1.1.0/schema.json"
 ESQ_VISUAL = f"{ESQ}/visualContainer/2.13.0/schema.json"
 MEDIDAS = "_Medidas"
+ACENTO = "#D97706"          # solo para las metas (línea); su rótulo va en #8A5A00, que sí contrasta sobre blanco
 AGREGACION = {"suma": (0, "Sum", "Suma de"), "min": (3, "Min", "Primer"), "max": (4, "Max", "Último")}
 
 
@@ -203,7 +204,7 @@ def construir_visual(v, pagina_id, orden, modelo, errores):
     tipo = v["tipo"]
     x, y, w, h = v["pos"]
     cont = {"$schema": ESQ_VISUAL, "name": v["id"],
-            "position": {"x": x, "y": y, "z": 0 if v.get("fondo") else (orden + 1) * 1000,
+            "position": {"x": x, "y": y, "z": orden if v.get("fondo") else (orden + 1) * 1000,
                          "height": h, "width": w, "tabOrder": orden * 1000}}
     vis = {"visualType": tipo}
     obj, vco = {}, {}
@@ -219,13 +220,15 @@ def construir_visual(v, pagina_id, orden, modelo, errores):
 
     # ---- título, texto alternativo y fondo
     vco["general"] = [props(altText=lit(v["alt"]))]
+    if v.get("fondo"):                                 # que un clic en el fondo no lo suba encima de lo que contiene
+        vco["general"][0]["properties"]["keepLayerOrder"] = lit(True)
     if v.get("titulo"):
         vco["title"] = [props(show=lit(True), text=lit(v["titulo"]))]
     # Sin el subtítulo automático en inglés ("X and Y by Z", A6); "subtitulo" lo reemplaza por un texto o una medida
     if v.get("subtitulo"):
         s = v["subtitulo"]
         texto = {"expr": Campo(s, modelo, errores).expr()} if s.startswith("[") else lit(s)
-        vco["subTitle"] = [props(show=lit(True), text=texto, fontSize=num(9), fontColor=color("#5F6B7A"))]
+        vco["subTitle"] = [props(show=lit(True), text=texto, fontSize=num(8), fontColor=color("#64748B"))]
     elif tipo not in ("shape", "textbox", "actionButton", "slicer"):
         vco["subTitle"] = [props(show=lit(False))]
     if v.get("kpi"):
@@ -243,18 +246,26 @@ def construir_visual(v, pagina_id, orden, modelo, errores):
         vco["padding"] = [props(top=num(0), bottom=num(0), left=num(0), right=num(0))]
     elif tipo == "textbox":
         obj["general"] = [props(paragraphs=parrafos(v))]
+        if v.get("caja"):
+            vco["background"] = [props(show=lit(True), color=color(v["caja"]["color"]), transparency=num(0))]
+            # el radio solo se aplica si hay borde: sin color de borde propio, usa el del relleno
+            vco["border"] = [props(show=lit(True), color=color(v["caja"].get("borde", v["caja"]["color"])),
+                                   radius=num(v["caja"]["radio"]))]
+        if v.get("margen"):
+            arriba, lados = v["margen"]
+            vco["padding"] = [props(top=num(arriba), bottom=num(0), left=num(lados), right=num(lados))]
     elif tipo == "actionButton":
         obj["text"] = [props(show=lit(True)),
-                       props("default", text=lit(v["texto"]), fontSize=num(11), fontColor=color("#1F3A5F"),
+                       props("default", text=lit(v["texto"]), fontSize=num(11), fontColor=color("#0F2942"),
                              horizontalAlignment=lit("center"))]
         obj["icon"] = [props(show=lit(False))]
         obj["fill"] = [props(show=lit(True)), props("default", fillColor=color("#FFFFFF"))]
         obj["outline"] = [props(show=lit(False))]
         vco["visualLink"] = [props(show=lit(True), type=lit(v["accion"]))]
     elif tipo == "cardVisual":
-        tarjeta(v, obj, vco)
+        tarjeta(v, obj, vco, modelo, errores)
     elif tipo == "card":
-        tarjeta_clasica(obj, vco)
+        tarjeta_clasica(v, obj, vco)
     elif tipo == "image":
         # Iteración 5: imagen registrada en RegisteredResources (respaldo nativo §5.3); el archivo lo copia main()
         archivo = recurso_imagen(v["imagen"])
@@ -268,8 +279,14 @@ def construir_visual(v, pagina_id, orden, modelo, errores):
         obj["script"] = [props(source=lit((RAIZ / v["script"]).read_text(encoding="utf-8")), provider=lit("Python"))]
     elif tipo == "slicer":
         obj["data"] = [props(mode=lit("Dropdown"))]
-        obj["header"] = [props(show=lit(True), text=lit(v["encabezado"]))]
-        vco["padding"] = [props(top=num(8), bottom=num(8), left=num(8), right=num(8))]
+        obj["header"] = [props(show=lit(not v.get("compacto")), text=lit(v["encabezado"]))]
+        lados = num(0 if v.get("compacto") else 8)
+        vco["padding"] = [props(top=num(8), bottom=num(8), left=lados, right=lados)]
+        if v.get("compacto"):                          # solo la lista: el rótulo es un cuadro de texto a la izquierda
+            obj["items"] = [props(textSize=num(8), fontColor=color("#0F2942"))]
+            obj["dropdown"] = [props(borderColor=color("#E2E8F0"), borderRadius=lit(4), iconColor=color("#64748B"))]
+            vco["background"] = [props(show=lit(False))]
+            vco["border"] = [props(show=lit(False))]
         vis["syncGroup"] = {"groupName": v["sincronizar"], "fieldChanges": True, "filterChanges": True}
         if v.get("seleccion"):
             c = campos["Values"][0]
@@ -300,12 +317,13 @@ def construir_visual(v, pagina_id, orden, modelo, errores):
     return cont
 
 
-def tarjeta_clasica(obj, vco):
+def tarjeta_clasica(v, obj, vco):
     """A1-bis: tarjeta clásica de la cabecera. La tarjeta nueva (cardVisual) tiene tres fondos propios (layout,
     cardCalloutArea y fillCustom) y seguía pintando un recuadro blanco; la clásica solo tiene el fondo del contenedor.
     Valor en blanco y etiqueta (displayName del campo) en gris claro, sobre la franja azul."""
-    obj["labels"] = [props(color=color("#FFFFFF"), fontSize=num(12))]
-    obj["categoryLabels"] = [props(show=lit(True), color=color("#D6E0EB"), fontSize=num(9))]
+    pildora = v.get("estilo") == "pildora"             # barra del rediseño: solo el valor; el rótulo está en la píldora
+    obj["labels"] = [props(color=color("#FFFFFF"), fontSize=num(8 if pildora else 12), bold=lit(pildora))]
+    obj["categoryLabels"] = [props(show=lit(not pildora), color=color("#D6E0EB"), fontSize=num(9))]
     obj["wordWrap"] = [props(show=lit(False))]
     vco["background"] = [props(show=lit(False))]
     vco["border"] = [props(show=lit(False))]
@@ -313,7 +331,7 @@ def tarjeta_clasica(obj, vco):
     vco["padding"] = [props(top=num(0), bottom=num(0), left=num(0), right=num(0))]
 
 
-def tarjeta(v, obj, vco):
+def tarjeta(v, obj, vco, modelo, errores):
     estilo = v.get("estilo")
     pad = num(8)
     if estilo == "cabecera":
@@ -329,10 +347,27 @@ def tarjeta(v, obj, vco):
         pad = num(0)
     elif estilo == "hallazgo":
         # 10 pt y ajuste de línea: dos renglones caben en la franja de 44 px (A9)
-        obj["value"] = [props("default", fontSize=num(10), bold=lit(False), textWrap=lit(True), fontColor=color("#1F2937"),
+        obj["value"] = [props("default", fontSize=num(10), bold=lit(False), textWrap=lit(True), fontColor=color("#0F2942"),
                               horizontalAlignment=lit("left"))]
         obj["label"] = [props("default", show=lit(False))]
-        obj["accentBar"] = [props("default", show=lit(True), position=lit("Left"), width=num(4), color=color("#1F3A5F"))]
+        obj["accentBar"] = [props("default", show=lit(True), position=lit("Left"), width=num(4), color=color("#0F2942"))]
+        pad = num(0)
+    elif estilo in ("valor", "insignia"):
+        # piezas sobre un fondo propio (caja): sin marco ni etiqueta. La insignia toma el texto y el color de las
+        # medidas del semáforo; su relleno es el mismo color casi transparente, así cambia con los filtros.
+        p = {"valor": dict(fontSize=num(21), bold=lit(True), fontColor=color("#0F2942"), horizontalAlignment=lit("left")),
+             "insignia": dict(fontSize=num(8), bold=lit(True), horizontalAlignment=lit("center"))}[estilo]
+        obj["fillCustom"] = [props("default", show=lit(False))]
+        if estilo == "insignia":
+            tono = color_medida(Campo(v["color_estado"], modelo, errores))
+            p["fontColor"] = tono
+            obj["fillCustom"] = [props("default", show=lit(True), fillColor=tono, transparency=num(92))]
+            obj["shapeCustomRectangle"] = [props("default", tileShape=lit("pill"))]
+        obj["cardCalloutArea"] = [props(show=lit(False))]     # los otros dos fondos blancos de la tarjeta nueva (A1-bis)
+        obj["value"] = [props("default", showBlankAs=lit("—"), **p)]
+        obj["label"] = [props("default", show=lit(False))]
+        vco["background"] = [props(show=lit(False))]
+        vco["border"] = [props(show=lit(False))]
         pad = num(0)
     else:
         grande = v.get("tamano_valor") or (20 if v.get("kpi") else 28)
@@ -341,9 +376,22 @@ def tarjeta(v, obj, vco):
     if v.get("formato_valor"):
         obj["value"][0]["properties"]["customFormatString"] = lit(v["formato_valor"])
     obj["outline"] = [props("default", show=lit(False))]
-    obj["padding"] = [props("default", paddingUniform=num(2 if estilo == "cabecera" else 4 if estilo else 8))]
+    obj["padding"] = [props("default", paddingUniform=num({"cabecera": 2, "hallazgo": 4, None: 8}.get(estilo, 0)))]
     obj["layout"] = [props("default", paddingUniform=num(0))]
+    if estilo in ("valor", "insignia"):
+        obj["layout"][0]["properties"]["backgroundShow"] = lit(False)
     vco["padding"] = [props(top=pad, bottom=pad, left=pad, right=pad)]
+
+
+def selector(d, todos, v, errores):
+    """{campo, igual}: un valor de la columna (serie o categoría). {campo}: la medida completa."""
+    c = todos.get(d["campo"])
+    if c is None:
+        errores.append(f"{v['id']}: colores o etiquetas nombra {d['campo']}, que no está en el visual")
+        return None
+    if "igual" not in d:
+        return {"metadata": c.query_ref}
+    return {"data": [{"scopeId": {"Comparison": {"ComparisonKind": 0, "Left": c.expr(), "Right": lit(d["igual"])["expr"]}}}]}
 
 
 def grafico(v, tipo, obj, vco, campos, todos, modelo, errores):
@@ -354,6 +402,8 @@ def grafico(v, tipo, obj, vco, campos, todos, modelo, errores):
         obj["lineStyles"] = [props(lineChartType=lit("linear"))]
     if tipo == "lineChart":
         obj["labels"] = [props(show=lit(False))]
+        if v.get("area"):
+            obj["lineStyles"][0]["properties"].update(areaShow=lit(True), areaMatchStrokeColor=lit(True), strokeWidth=num(2))
     if v.get("eje_continuo"):
         # eje de fecha continuo: requisito del pronóstico (panel Análisis → Previsión, §5.1)
         obj["categoryAxis"] = [props(axisType=lit("Scalar"))]
@@ -371,6 +421,25 @@ def grafico(v, tipo, obj, vco, campos, todos, modelo, errores):
             obj["labels"].append({"properties": {"showSeries": lit(False)}, "selector": {"metadata": c.query_ref}})
             obj["lineStyles"].append({"properties": {"lineStyle": lit("dashed"), "showMarker": lit(False)},
                                       "selector": {"metadata": c.query_ref}})
+        if v.get("eje_y_oculto"):                     # el valor está escrito en cada columna
+            obj["valueAxis"][0]["properties"].update(show=lit(False), gridlineShow=lit(False))
+            obj["labels"][0]["properties"]["labelPosition"] = lit("InsideCenter")
+    metas = [c for rol in ("Y", "Y2") for c in campos.get(rol, []) if c.prop.startswith("Meta K")]
+    colores = [{"campo": c.texto, "color": ACENTO} for c in metas if tipo in ("lineChart", "lineClusteredColumnComboChart")]
+    colores += v.get("colores") or []
+    if colores:
+        obj["dataPoint"] = [{"properties": {"fill": color(c["color"])}, "selector": selector(c, todos, v, errores)} for c in colores]
+    if v.get("etiquetas"):                             # etiquetas solo en las series nombradas
+        obj["labels"] = [props(show=lit(True), showSeries=lit(False), labelPosition=lit("InsideCenter"), fontSize=num(8))]
+        obj["labels"] += [{"properties": {"showSeries": lit(True), "color": color(e["color"])}, "selector": selector(e, todos, v, errores)}
+                          for e in v["etiquetas"]]
+    if v.get("rotulos_fin"):                           # nombre de la serie al final de la línea, en vez de leyenda
+        obj["seriesLabels"] = [props(show=lit(True), seriesPosition=lit("Right"), textSize=num(8), bold=lit(True),
+                                     seriesMatchColor=lit(not metas), **({"seriesColor": color("#8A5A00")} if metas else {}))]
+    if v.get("sin_marco"):                             # el gráfico va dentro de una caja que ya tiene título y borde
+        for parte in ("background", "border", "title"):
+            vco[parte] = [props(show=lit(False))]
+        vco["padding"] = [props(top=num(0), bottom=num(0), left=num(0), right=num(0))]
     if v.get("unidades") == "millones":
         obj.setdefault("valueAxis", [props()])[0]["properties"]["labelDisplayUnits"] = num(1000000)
         obj["labels"] = obj.get("labels") or [props()]
@@ -399,7 +468,7 @@ def grafico(v, tipo, obj, vco, campos, todos, modelo, errores):
                           "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}], "metadata": c_obj.query_ref}})
         # Entrada base sin selector: color de letra explícito para TODAS las celdas (A3) y ajuste de línea;
         # las entradas con selector solo cambian el color de las columnas de estado
-        obj["values"] = [props(fontColorPrimary=color("#1F2937"), fontColorSecondary=color("#1F2937"),
+        obj["values"] = [props(fontColorPrimary=color("#0F2942"), fontColorSecondary=color("#0F2942"),
                                wordWrap=lit(True))] + filas
         return expansion
 
@@ -439,25 +508,39 @@ def tabla_formato(v, tipo, obj, campos, todos, errores):
     return None
 
 
+ESTILOS = {                                            # (fuente, tamaño, color, negrita) de los cuadros de texto
+    "titulo":    ("Segoe UI Semibold", "18pt", "#FFFFFF", False),     # título de la página, sobre la franja oscura
+    "barra":     ("Segoe UI", "13.5pt", "#FFFFFF", True),             # título de la página en la barra de 44 px
+    "subtitulo": ("Segoe UI Semibold", "11pt", "#0F2942", False),     # subtítulo de las notas
+    "normal":    ("Segoe UI", "10pt", "#0F2942", False),
+    "tarjeta":   ("Segoe UI Semibold", "10pt", "#0F2942", False),     # título de una caja
+    "contexto":  ("Segoe UI", "8pt", "#64748B", False),
+    "leyenda":   ("Segoe UI", "8pt", "#0F2942", False),
+    "pildora":   ("Segoe UI", "8pt", "#E2E8F0", False),
+}
+
+
 def parrafos(v):
+    """Cada párrafo es un texto, {estilo, t} o {estilo, tramos: [{t, color, negrita}]}; alinear: left/center/right."""
     out = []
     for p in v["texto"]:
-        if isinstance(p, dict) and p["estilo"] == "titulo":       # título de la página, sobre la franja oscura
-            estilo = {"fontFamily": "Segoe UI Semibold", "fontSize": "18pt", "color": "#FFFFFF"}
-            texto = p["t"]
-        elif isinstance(p, dict):                                   # subtítulo de las notas
-            estilo = {"fontFamily": "Segoe UI Semibold", "fontSize": "11pt", "color": "#1F3A5F"}
-            texto = p["t"]
-        else:
-            estilo = {"fontFamily": "Segoe UI", "fontSize": "10pt", "color": "#1F2937"}
-            texto = p
-        out.append({"textRuns": [{"value": texto, "textStyle": estilo}], "horizontalTextAlignment": "left"})
+        p = p if isinstance(p, dict) else {"estilo": "normal", "t": p}
+        fuente, tam, tono, negrita = ESTILOS[p["estilo"]]
+        tramos = []
+        for r in p.get("tramos") or [p]:
+            estilo = {"fontFamily": fuente, "fontSize": tam, "color": r.get("color", tono)}
+            if r.get("negrita", negrita):
+                estilo["fontWeight"] = "bold"
+            tramos.append({"value": r["t"], "textStyle": estilo})
+        out.append({"textRuns": tramos, "horizontalTextAlignment": p.get("alinear", "left")})
     return out
 
 
 def titulo_pagina(pag):
-    return {"id": "titulo_pagina", "tipo": "textbox", "pos": pag.get("titulo_pos") or [16, 4, 528, 48],
-            "alt": f"Título de la página: {pag['titulo']}", "texto": [{"estilo": "titulo", "t": pag["titulo"]}]}
+    barra = "barra" in pag["comunes"]                     # rediseño: barra de 44 px
+    return {"id": "titulo_pagina", "tipo": "textbox", "pos": pag.get("titulo_pos") or ([16, 6, 640, 32] if barra else [16, 4, 528, 48]),
+            "margen": [4, 0] if barra else None, "alt": f"Título de la página: {pag['titulo']}",
+            "texto": [{"estilo": "barra" if barra else "titulo", "t": pag["titulo"]}]}
 
 
 # ------------------------------------------------------------------ páginas
@@ -535,7 +618,7 @@ def registrar_tema():
     archivo = f"{nombre}-{hashlib.sha1(contenido).hexdigest()[:8]}.json"
     tema["name"] = archivo                       # dentro del tema el nombre lleva .json, igual que en report.json
     carpeta = INFORME / "StaticResources" / "RegisteredResources"
-    for viejo in carpeta.glob(f"{nombre}-*.json"):
+    for viejo in carpeta.glob("*.json"):               # el único .json de la carpeta es el tema (también si cambió de nombre)
         viejo.unlink()
     escribir_json(carpeta / archivo, tema)
     for ruta, img in IMAGENES.items():

@@ -23,6 +23,14 @@
 #   tamano_valor: 20                 tamaño del valor de una tarjeta (cardVisual)
 #   conservar: [objeto]              copia ese objeto del visual.json guardado por Desktop (lo que PBIR no documenta)
 #   pronostico: {longitud, omitir}   previsión ETS del panel Análisis (estacionalidad 12, IC 95 %), forma copiada de Desktop
+#   colores: [{campo, igual, color}] color de una medida o, con "igual", de un valor de la serie o categoría. Las medidas
+#                                    "[Meta K…]" de líneas y combinados ya salen en el acento (#D97706)
+#   etiquetas: [{campo, igual, color}]  etiquetas de datos solo en esas series
+#   rotulos_fin: true                nombre de la serie al final de la línea (en vez de leyenda)
+#   area: true · eje_y_oculto: true · sin_marco: true (gráfico dentro de una caja con título propio)
+#   compacto: true                   segmentador sin encabezado (rótulo aparte, a la izquierda); lista de 32 px + relleno 8/8
+#   caja: {color, borde, radio} y margen: [arriba, lados]   cuadro de texto que sirve de tarjeta o píldora de fondo
+#   estilo: valor / insignia (color_estado: "[Medida de color]") en cardVisual; estilo: pildora en card   sin marco, sobre una caja
 #   tipo image (imagen: ruta), pythonVisual (script: ruta), keyDriversVisual (Target, ExplainBy, Details)
 # Claves de página: omitir: [id de un visual común] · alto: px (página más alta, se recorre hacia abajo)
 # Posición: [x, y, ancho, alto] en píxeles sobre el lienzo de 1280 × 720.
@@ -36,6 +44,8 @@ lienzo: {ancho: 1280, alto: 720, margen: 16, espacio: 8}
 franjas:
   cabecera:      {y: 0,   alto: 56}    # fondo, título, periodo y corte
   segmentadores: {y: 64,  alto: 80}    # páginas 1 a 5 (80 = encabezado 28 + selector 32 + relleno 8/8)
+  # La página 3 ya usa la retícula del rediseño (bloques barra y filtros, espacio de 12): barra 0–44, filtros 44–96,
+  # tarjetas 108–204, gráficos 216–454 y 466–704. Las demás páginas pasan a ella en la siguiente etapa.
   hallazgo:      {y: 152, alto: 44}    # frase dinámica de la página (44 = dos renglones de 10 pt, A9)
   cuerpo:        {y: 200, alto: 504}   # hasta y = 704 (margen inferior de 16)
 
@@ -48,7 +58,7 @@ comunes:
       tipo: shape
       fondo: true                       # forma de fondo: puede quedar debajo de otros visuales
       pos: [0, 0, 1280, 56]
-      color: "#1F3A5F"
+      color: "#0F2942"
       alt: "Franja de encabezado"
     # A1-bis: tarjeta clásica (card); la etiqueta es el nombre visible del campo
     - id: periodo
@@ -63,37 +73,84 @@ comunes:
       alt: "Fecha de corte de los datos: setiembre de 2026"
 
   segmentadores:                         # misma posición y grupo de sincronización en las páginas 1 a 5
-    - id: seg_anio
+    - &seg_anio
+      id: seg_anio
       tipo: slicer
       pos: [16, 64, 306, 80]
       campos: {Values: ["Dim_Calendario[Año]"]}
       encabezado: "Año"
       sincronizar: sync_anio
-      seleccion: [2026]                 # estado inicial
       filtros:                          # Dim_Calendario llega a 2027 (pronóstico, Iteración 5): el segmentador solo ofrece ≤ 2026 (A5)
         - {campo: "Dim_Calendario[Año]", max: 2026}
-      alt: "Segmentador de año; al abrir está seleccionado 2026 (enero a setiembre)"
-    - id: seg_nivel
+      alt: "Segmentador de año; al abrir no hay selección: se ven los años 2021 a 2026"
+    - &seg_nivel
+      id: seg_nivel
       tipo: slicer
       pos: [330, 64, 306, 80]
       campos: {Values: ["Dim_Entidad_UE[NivelGobierno_Nombre]"]}
       encabezado: "Nivel de gobierno"
       sincronizar: sync_nivel
       alt: "Segmentador de nivel de gobierno: regional o local"
-    - id: seg_provincia
+    - &seg_provincia
+      id: seg_provincia
       tipo: slicer
       pos: [644, 64, 306, 80]
       campos: {Values: ["Dim_Ubigeo[Provincia]"]}
       encabezado: "Provincia"
       sincronizar: sync_provincia
       alt: "Segmentador de provincia de la sede de la unidad ejecutora"
-    - id: seg_grupo
+    - &seg_grupo
+      id: seg_grupo
       tipo: slicer
       pos: [958, 64, 306, 80]
       campos: {Values: ["Dim_FuenteRubro[GrupoRecurso]"]}
       encabezado: "Grupo de recurso"
       sincronizar: sync_grupo
       alt: "Segmentador de grupo de recurso (fuente y rubro)"
+
+  # ---- rediseño (por ahora solo la página 3): barra de 44 px con píldoras y filtros en una línea
+  barra:
+    - {id: fondo_cabecera, tipo: shape, fondo: true, pos: [0, 0, 1280, 44], color: "#0F2942", alt: "Franja de encabezado"}
+    - id: pildora_periodo
+      tipo: textbox
+      fondo: true
+      pos: [824, 10, 188, 24]
+      caja: {color: "#31475C", radio: 12}
+      margen: [4, 14]
+      texto: [{estilo: pildora, t: "Periodo:"}]
+      alt: "Rótulo del periodo"
+    - id: periodo
+      tipo: card
+      pos: [880, 10, 124, 24]
+      campos: {Values: [{campo: "[Título Periodo]", nombre: "Periodo filtrado"}]}
+      estilo: pildora
+      alt: "Periodo que muestran los visuales de la página según el filtro de Año"
+    - id: pildora_corte
+      tipo: textbox
+      fondo: true
+      pos: [1020, 10, 244, 24]
+      caja: {color: "#31475C", radio: 12}
+      margen: [4, 14]
+      texto: [{estilo: pildora, t: "Corte (último mes cerrado):"}]
+      alt: "Rótulo del corte de datos"
+    - id: corte
+      tipo: card
+      pos: [1180, 10, 76, 24]
+      campos: {Values: [{campo: "[Texto Corte]", nombre: "Corte de datos (último mes cerrado)"}]}
+      estilo: pildora
+      alt: "Fecha de corte de los datos: setiembre de 2026"
+
+  filtros:                               # los mismos segmentadores sincronizados, sin encabezado
+    - {id: fondo_filtros, tipo: shape, fondo: true, pos: [0, 44, 1280, 51], color: "#FFFFFF", alt: "Franja de filtros"}
+    - {id: borde_filtros, tipo: shape, fondo: true, pos: [0, 95, 1280, 1], color: "#E2E8F0", alt: "Borde de la franja de filtros"}
+    - {id: rot_anio, tipo: textbox, pos: [16, 54, 96, 32], margen: [8, 0], texto: [{estilo: contexto, t: "Año", alinear: right}], alt: "Rótulo del filtro de año"}
+    - {<<: *seg_anio, pos: [120, 46, 199, 48], compacto: true}
+    - {id: rot_nivel, tipo: textbox, pos: [327, 54, 100, 32], margen: [8, 0], texto: [{estilo: contexto, t: "Nivel de gobierno", alinear: right}], alt: "Rótulo del filtro de nivel de gobierno"}
+    - {<<: *seg_nivel, pos: [435, 46, 199, 48], compacto: true}
+    - {id: rot_provincia, tipo: textbox, pos: [646, 54, 96, 32], margen: [8, 0], texto: [{estilo: contexto, t: "Provincia", alinear: right}], alt: "Rótulo del filtro de provincia"}
+    - {<<: *seg_provincia, pos: [750, 46, 199, 48], compacto: true}
+    - {id: rot_grupo, tipo: textbox, pos: [957, 54, 100, 32], margen: [8, 0], texto: [{estilo: contexto, t: "Grupo de recurso", alinear: right}], alt: "Rótulo del filtro de grupo de recurso"}
+    - {<<: *seg_grupo, pos: [1065, 46, 199, 48], compacto: true}
 
 # ---------------------------------------------------------------------------- páginas
 paginas:
@@ -161,6 +218,7 @@ paginas:
         pos: [640, 524, 624, 180]
         titulo: "Unidades ejecutoras que no cumplen la meta de K1"
         subtitulo: "[Mensaje UE Bajo Meta K1]"     # A11: aviso cuando la tabla queda vacía
+        conservar: [columnHeaders]            # ancho automático que el equipo ajustó en Desktop
         campos:
           Values:
             - {campo: "Dim_Entidad_UE[UE_Nombre]", nombre: "Unidad ejecutora"}
@@ -249,50 +307,123 @@ paginas:
   - id: fuentes
     nombre: "3. Fuentes y transferencias"
     titulo: "Fuentes de financiamiento y transferencias"
-    comunes: [cabecera, segmentadores]
+    comunes: [barra, filtros]
     sin_filtro_de_anio: [composicion, k8_anual, k5_anual]
     visuales:
-      - id: hallazgo3
-        tipo: cardVisual
-        pos: [16, 152, 1248, 44]
-        campos: {Data: ["[Hallazgo Pág 3]"]}
-        estilo: hallazgo
-        alt: "Frase con el peso de las transferencias, la cobertura de la recaudación propia y la concentración en el cuarto trimestre"
-        responde: [P5, K8, K5]
+      - id: caja_transferencias
+        tipo: textbox
+        fondo: true
+        pos: [16, 108, 408, 96]
+        caja: {color: "#FFFFFF", borde: "#E2E8F0", radio: 8}
+        margen: [8, 12]
+        texto:
+          - {estilo: tarjeta, t: "Devengado financiado con transferencias"}
+          - {estilo: contexto, t: "FONCOMUN, FONCOR y canon, sobre el devengado total"}
+        alt: "Devengado financiado con transferencias: FONCOMUN, FONCOR y canon, sobre el devengado total"
+      - {id: transferencias, tipo: cardVisual, pos: [28, 152, 200, 44], campos: {Data: ["[% Transferencias]"]}, estilo: valor, responde: [P5], alt: "Porcentaje del devengado financiado con transferencias"}
+      - id: estado_transferencias
+        tipo: textbox
+        pos: [244, 164, 168, 24]
+        caja: {color: "#F3F4F6", radio: 12}
+        margen: [4, 8]
+        texto: [{estilo: contexto, alinear: center, tramos: [{t: "Sin meta definida", color: "#5F6B7A", negrita: true}]}]
+        alt: "El porcentaje de transferencias no tiene meta definida"
+      - id: caja_k8
+        tipo: textbox
+        fondo: true
+        pos: [436, 108, 408, 96]
+        caja: {color: "#FFFFFF", borde: "#E2E8F0", radio: 8}
+        margen: [8, 12]
+        texto:
+          - {estilo: tarjeta, t: "Cobertura de recaudación propia"}
+          - {estilo: contexto, t: "K8 · Recaudado entre devengado de los rubros propios"}
+        alt: "Cobertura de recaudación propia: K8 · Recaudado entre devengado de los rubros propios"
+      - {id: k8, tipo: cardVisual, pos: [448, 152, 200, 44], campos: {Data: ["[Cobertura Recaudación Propia]"]}, estilo: valor, responde: [K8, P5], alt: "K8, cobertura de la recaudación propia en el periodo del filtro"}
+      - {id: estado_k8, tipo: cardVisual, pos: [664, 164, 168, 24], campos: {Data: ["[Rótulo Estado K8]"]}, estilo: insignia, color_estado: "[Color Estado K8]", responde: [K8], alt: "Estado de K8 en texto y su meta"}
+      - id: caja_k5
+        tipo: textbox
+        fondo: true
+        pos: [856, 108, 408, 96]
+        caja: {color: "#FFFFFF", borde: "#E2E8F0", radio: 8}
+        margen: [8, 12]
+        texto:
+          - {estilo: tarjeta, t: "Gasto del 4.º trimestre (años cerrados)"}
+          - {estilo: contexto, t: "K5 · Parte del gasto anual devengada de octubre a diciembre"}
+        alt: "Gasto del 4.º trimestre (años cerrados): K5 · Parte del gasto anual devengada de octubre a diciembre"
+      - {id: k5, tipo: cardVisual, pos: [868, 152, 200, 44], campos: {Data: ["[% Devengado T4]"]}, estilo: valor, responde: [K5, P2], alt: "K5, gasto del cuarto trimestre de los años cerrados del filtro; no aplica al año en curso"}
+      - {id: estado_k5, tipo: cardVisual, pos: [1084, 164, 168, 24], campos: {Data: ["[Rótulo Estado K5]"]}, estilo: insignia, color_estado: "[Color Estado K5]", responde: [K5], alt: "Estado de K5 en texto y su meta"}
+      - id: caja_composicion
+        tipo: textbox
+        fondo: true
+        pos: [16, 216, 618, 238]
+        caja: {color: "#FFFFFF", borde: "#E2E8F0", radio: 8}
+        margen: [8, 12]
+        texto: [{estilo: tarjeta, t: "Composición del devengado por grupo de recurso y año (%)"}]
+        alt: "Composición del devengado por grupo de recurso y año, en porcentaje"
+      # Leyenda agrupada (la nativa no agrupa): mismos colores que "colores" del gráfico
+      - id: leyenda_grupos
+        tipo: textbox
+        pos: [28, 244, 112, 48]
+        texto:
+          - {estilo: leyenda, tramos: [{t: "Transferencias", negrita: true}]}
+          - {estilo: leyenda, tramos: [{t: "Recaudación propia", negrita: true}]}
+          - {estilo: leyenda, tramos: [{t: "Otros recursos", negrita: true}]}
+        alt: "Leyenda: tipos de recurso"
+      - id: leyenda_composicion
+        tipo: textbox
+        pos: [148, 244, 478, 48]
+        texto:
+          - {estilo: leyenda, tramos: [{t: "■ ", color: "#0F2942"}, {t: "Canon, sobrecanon, regalías y participaciones    "}, {t: "■ ", color: "#2F6DA8"}, {t: "FONCOMUN    "}, {t: "■ ", color: "#9CC3E6"}, {t: "FONCOR"}]}
+          - {estilo: leyenda, tramos: [{t: "■ ", color: "#0E7C86"}, {t: "Impuestos municipales    "}, {t: "■ ", color: "#5DB5B1"}, {t: "Recursos directamente recaudados"}]}
+          - {estilo: leyenda, tramos: [{t: "■ ", color: "#CBD5E1"}, {t: "Recursos ordinarios    "}, {t: "■ ", color: "#E2E8F0"}, {t: "Otros"}]}
+        alt: "Leyenda: color de cada grupo de recurso"
       - id: composicion
         tipo: hundredPercentStackedColumnChart
-        pos: [16, 200, 616, 252]
+        pos: [20, 294, 610, 156]
         titulo: "Composición del devengado por grupo de recurso y año (%)"
+        sin_marco: true
         campos:
           Category: ["Dim_Calendario[Año Rótulo]"]
           Series: [{campo: "Dim_FuenteRubro[GrupoRecurso]", nombre: "Grupo de recurso"}]
           Y: [{campo: "[Devengado Total]", nombre: "Devengado"}]
-        leyenda: true
+        leyenda: false
+        colores:
+          - {campo: "Dim_FuenteRubro[GrupoRecurso]", igual: "Canon, sobrecanon, regalías y participaciones", color: "#0F2942"}
+          - {campo: "Dim_FuenteRubro[GrupoRecurso]", igual: "FONCOMUN", color: "#2F6DA8"}
+          - {campo: "Dim_FuenteRubro[GrupoRecurso]", igual: "FONCOR", color: "#9CC3E6"}
+          - {campo: "Dim_FuenteRubro[GrupoRecurso]", igual: "Impuestos municipales", color: "#0E7C86"}
+          - {campo: "Dim_FuenteRubro[GrupoRecurso]", igual: "Recursos directamente recaudados", color: "#5DB5B1"}
+          - {campo: "Dim_FuenteRubro[GrupoRecurso]", igual: "Recursos ordinarios", color: "#CBD5E1"}
+          - {campo: "Dim_FuenteRubro[GrupoRecurso]", igual: "Otros", color: "#E2E8F0"}
+        etiquetas:                       # solo los dos grupos grandes: en los demás no cabe el número
+          - {campo: "Dim_FuenteRubro[GrupoRecurso]", igual: "Canon, sobrecanon, regalías y participaciones", color: "#FFFFFF"}
+          - {campo: "Dim_FuenteRubro[GrupoRecurso]", igual: "Recursos ordinarios", color: "#0F2942"}
         alt: "Columnas apiladas al 100 por ciento por año con la participación de cada grupo de recurso, incluidos FONCOR, FONCOMUN y canon por separado"
         responde: [P5]
       - id: k8_anual
         tipo: lineClusteredColumnComboChart
-        pos: [640, 200, 416, 252]
+        pos: [646, 216, 618, 238]
         titulo: "K8 · Cobertura de la recaudación propia por año (%)"
+        subtitulo: "Tono claro: 2026 (ene–set), año en curso"
         campos:
           Category: ["Dim_Calendario[Año Rótulo]"]
           Y: [{campo: "[Cobertura Recaudación Propia]", nombre: "Cobertura"}]
           Y2: [{campo: "[Meta K8]", nombre: "Meta K8"}]
         eje_y: [0]                       # la cobertura puede pasar de 100 %: solo se fija el inicio
-        leyenda: true
+        eje_y_oculto: true
+        rotulos_fin: true
+        leyenda: false
+        colores:
+          - {campo: "[Cobertura Recaudación Propia]", color: "#0E7C86"}
+          # rótulo del año en curso con el corte 2026-09 (D2): si cambia el corte, cambiar también este texto
+          - {campo: "Dim_Calendario[Año Rótulo]", igual: "2026 (ene–set)", color: "#5DB5B1"}
         alt: "Columnas con la cobertura de la recaudación propia por año y línea con la meta: línea base 2021 a 2025 más 2 puntos"
         responde: [K8, P5]
-      - id: transferencias
-        tipo: cardVisual
-        pos: [1064, 200, 200, 252]
-        campos: {Data: ["[% Transferencias]"]}
-        etiqueta: "Devengado financiado con transferencias (FONCOMUN, FONCOR y canon)"
-        alt: "Porcentaje del devengado financiado con transferencias"
-        responde: [P5]
       - id: recaudado_devengado
         tipo: lineChart
-        pos: [16, 460, 816, 244]
+        pos: [16, 466, 618, 238]
         titulo: "Recaudado frente a devengado por mes (S/)"
+        subtitulo: "Suma de los años del filtro; oct–dic no incluye 2026 (corte: setiembre)"
         campos:
           Category:
             - "Dim_Calendario[Jerarquía Calendario].Año"
@@ -300,19 +431,27 @@ paginas:
             - "Dim_Calendario[Jerarquía Calendario].Mes*"
           Y: [{campo: "[Recaudación Total]", nombre: "Recaudado"}, {campo: "[Devengado Total]", nombre: "Devengado"}]
         unidades: millones
-        leyenda: true
+        leyenda: false
+        rotulos_fin: true
+        area: true
+        colores:
+          - {campo: "[Recaudación Total]", color: "#0E7C86"}
+          - {campo: "[Devengado Total]", color: "#0F2942"}
         alt: "Líneas por mes del ingreso recaudado y del gasto devengado; se puede subir a trimestre o año"
         responde: [P5, P2]
       - id: k5_anual
         tipo: lineClusteredColumnComboChart
-        pos: [840, 460, 424, 244]
+        pos: [646, 466, 618, 238]
         titulo: "K5 · Gasto del 4.º trimestre por año cerrado (%)"
+        subtitulo: "2026 (ene–set): año en curso; K5 se calcula al cierre"
         campos:
           Category: ["Dim_Calendario[Año Rótulo]"]
           Y: [{campo: "[% Devengado T4]", nombre: "Gasto en T4"}]
           Y2: [{campo: "[Meta K5]", nombre: "Meta K5"}]
-        eje_y: [0, 1]
-        leyenda: true
+        eje_y: [0, 1]                    # misma escala fija para columnas y meta (A5)
+        eje_y_oculto: true
+        rotulos_fin: true
+        leyenda: false
         alt: "Columnas con la parte del gasto anual devengada en el cuarto trimestre, 2021 a 2025, y línea con la meta de 35 por ciento"
         responde: [K5, P2]
 
@@ -457,6 +596,7 @@ paginas:
         pos: [16, 460, 1248, 244]
         titulo: "Proyectos de inversión de la unidad ejecutora"
         subtitulo: "[Mensaje Proyectos]"
+        conservar: [columnHeaders]            # ancho automático que el equipo ajustó en Desktop
         campos:
           Values:
             - {campo: "Dim_Proyecto[CUI_KEY]", nombre: "CUI"}
